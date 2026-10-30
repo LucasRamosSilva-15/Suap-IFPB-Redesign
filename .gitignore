@@ -23,6 +23,9 @@
 # misc
 .DS_Store
 *.pem
+*.sqlite
+*.sqlite3
+suap_dev.sqlite
 
 # debug
 npm-debug.log*
