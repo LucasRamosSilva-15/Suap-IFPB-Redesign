@@ -1,3 +1,4 @@
+import { Op } from 'sequelize';
 import { IAlunoRepository } from '../../domain/repositories/IAlunoRepository';
 import { Aluno, SituacaoAluno } from '../../domain/entities/Aluno';
 import { AlunoModel } from '../models/AlunoModel';
@@ -16,6 +17,7 @@ export class SequelizeAlunoRepository implements IAlunoRepository {
       situacao: model.situacao as SituacaoAluno,
       cursoId: model.cursoId,
       fotoUrl: model.fotoUrl,
+      senhaHash: model.senhaHash,
     });
   }
 
@@ -31,6 +33,7 @@ export class SequelizeAlunoRepository implements IAlunoRepository {
       situacao: aluno.situacao,
       cursoId: aluno.cursoId,
       fotoUrl: aluno.fotoUrl,
+      senhaHash: aluno.senhaHash,
     });
     return this.toDomain(created);
   }
@@ -43,6 +46,23 @@ export class SequelizeAlunoRepository implements IAlunoRepository {
 
   async findByMatricula(matricula: string): Promise<Aluno | null> {
     const found = await AlunoModel.findOne({ where: { matricula }, include: ['curso'] });
+    if (!found) return null;
+    return this.toDomain(found);
+  }
+
+  async findByEmail(email: string): Promise<Aluno | null> {
+    const found = await AlunoModel.findOne({ where: { email }, include: ['curso'] });
+    if (!found) return null;
+    return this.toDomain(found);
+  }
+
+  async findByMatriculaOuEmail(identificador: string): Promise<Aluno | null> {
+    const found = await AlunoModel.findOne({
+      where: {
+        [Op.or]: [{ matricula: identificador }, { email: identificador }],
+      },
+      include: ['curso'],
+    });
     if (!found) return null;
     return this.toDomain(found);
   }
@@ -64,6 +84,7 @@ export class SequelizeAlunoRepository implements IAlunoRepository {
         situacao: aluno.situacao,
         cursoId: aluno.cursoId,
         fotoUrl: aluno.fotoUrl,
+        senhaHash: aluno.senhaHash,
       },
       { where: { id: aluno.id } }
     );
@@ -77,4 +98,3 @@ export class SequelizeAlunoRepository implements IAlunoRepository {
     return deletedCount > 0;
   }
 }
-

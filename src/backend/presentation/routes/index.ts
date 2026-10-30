@@ -21,12 +21,15 @@ import {
   ListRequerimentosUseCase,
   TramitarRequerimentoUseCase,
 } from '../../application/use-cases/requerimento/RequerimentoUseCases';
+import { LoginUseCase } from '../../application/use-cases/auth/LoginUseCase';
+import { RegisterAlunoUseCase } from '../../application/use-cases/auth/RegisterAlunoUseCase';
 
 // Controllers
 import { AlunoController } from '../controllers/AlunoController';
 import { CursoController } from '../controllers/CursoController';
 import { DisciplinaController } from '../controllers/DisciplinaController';
 import { RequerimentoController } from '../controllers/RequerimentoController';
+import { AuthController } from '../controllers/AuthController';
 
 export function createApiRouter(): Router {
   const router = Router();
@@ -56,6 +59,9 @@ export function createApiRouter(): Router {
   const listReqUseCase = new ListRequerimentosUseCase(reqRepo);
   const tramitarReqUseCase = new TramitarRequerimentoUseCase(reqRepo);
 
+  const loginUseCase = new LoginUseCase(alunoRepo);
+  const registerUseCase = new RegisterAlunoUseCase(alunoRepo);
+
   // Controllers
   const alunoController = new AlunoController(
     createAlunoUseCase,
@@ -72,6 +78,12 @@ export function createApiRouter(): Router {
     listReqUseCase,
     tramitarReqUseCase
   );
+  const authController = new AuthController(loginUseCase, registerUseCase);
+
+  // Rotas de Autenticação
+  router.post('/auth/login', authController.login);
+  router.post('/auth/register', authController.register);
+  router.get('/auth/me', authController.me);
 
   // Rotas de Aluno (CRUD + Boletim)
   router.post('/alunos', alunoController.create);
@@ -105,4 +117,3 @@ export function createApiRouter(): Router {
 
   return router;
 }
-

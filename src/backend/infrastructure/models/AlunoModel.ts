@@ -13,9 +13,13 @@ export interface AlunoAttributes {
   situacao: string;
   cursoId?: string;
   fotoUrl?: string;
+  senhaHash?: string;
 }
 
-export type AlunoCreationAttributes = Optional<AlunoAttributes, 'id' | 'periodoAtual' | 'cra' | 'situacao' | 'fotoUrl'>;
+export type AlunoCreationAttributes = Optional<
+  AlunoAttributes,
+  'id' | 'periodoAtual' | 'cra' | 'situacao' | 'fotoUrl' | 'senhaHash'
+>;
 
 export class AlunoModel extends Model<AlunoAttributes, AlunoCreationAttributes> implements AlunoAttributes {
   declare id: string;
@@ -29,6 +33,7 @@ export class AlunoModel extends Model<AlunoAttributes, AlunoCreationAttributes> 
   declare situacao: string;
   declare cursoId?: string;
   declare fotoUrl?: string;
+  declare senhaHash?: string;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }
@@ -84,6 +89,10 @@ AlunoModel.init(
       allowNull: true,
     },
     fotoUrl: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+    },
+    senhaHash: {
       type: DataTypes.STRING(255),
       allowNull: true,
     },

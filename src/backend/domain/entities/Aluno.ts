@@ -12,6 +12,7 @@ export interface AlunoProps {
   situacao: SituacaoAluno;
   cursoId?: string;
   fotoUrl?: string;
+  senhaHash?: string;
 }
 
 export class Aluno {
@@ -26,6 +27,7 @@ export class Aluno {
   public situacao: SituacaoAluno;
   public cursoId?: string;
   public fotoUrl?: string;
+  public senhaHash?: string;
 
   constructor(props: AlunoProps) {
     this.validarMatricula(props.matricula);
@@ -42,6 +44,7 @@ export class Aluno {
     this.situacao = props.situacao ?? 'Matriculado';
     this.cursoId = props.cursoId;
     this.fotoUrl = props.fotoUrl;
+    this.senhaHash = props.senhaHash;
   }
 
   private validarMatricula(matricula: string): void {
@@ -71,4 +74,3 @@ export class Aluno {
     this.situacao = 'Matriculado';
   }
 }
-

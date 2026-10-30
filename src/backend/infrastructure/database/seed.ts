@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import { CursoModel } from '../models/CursoModel';
 import { DisciplinaModel } from '../models/DisciplinaModel';
 import { AlunoModel } from '../models/AlunoModel';
@@ -76,6 +77,7 @@ export async function seedDatabase() {
     cra: 87.5,
     situacao: 'Matriculado',
     cursoId: tsi.id,
+    senhaHash: await bcrypt.hash('senha123', 10),
     fotoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=face',
   });
 
