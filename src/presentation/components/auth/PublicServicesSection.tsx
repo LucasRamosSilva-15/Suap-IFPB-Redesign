@@ -173,11 +173,10 @@ export function PublicServicesSection() {
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 type="button"
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors whitespace-nowrap select-none ${
-                  selectedCategory === cat
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors whitespace-nowrap select-none ${selectedCategory === cat
                     ? 'bg-[#006633] text-white shadow-xs'
                     : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 shadow-2xs'
-                }`}
+                  }`}
               >
                 {cat}
               </motion.button>
