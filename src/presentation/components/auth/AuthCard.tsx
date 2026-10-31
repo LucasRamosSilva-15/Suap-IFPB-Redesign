@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   User,
   Lock,
@@ -15,6 +16,7 @@ import {
   Mail,
   GraduationCap,
   Building,
+  LayoutDashboard,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { loginUser, registerUser } from '../../lib/api';
@@ -24,6 +26,7 @@ interface AuthCardProps {
 }
 
 export function AuthCard({ onSuccessLogin }: AuthCardProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
 
   // Form de Login
@@ -79,12 +82,16 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
 
     try {
       const response = await loginUser({ identificador, senha });
-      setSuccessMessage(`Bem-vindo(a), ${response.usuario.nome}!`);
+      setSuccessMessage(`Bem-vindo(a), ${response.usuario.nome}! Redirecionando...`);
       setLoggedUser(response.usuario);
 
       if (onSuccessLogin) {
         onSuccessLogin(response.usuario);
       }
+
+      setTimeout(() => {
+        router.push('/dashboard');
+      }, 500);
     } catch (err: any) {
       setErrorMessage(err.message || 'Falha ao autenticar.');
     } finally {
@@ -599,8 +606,8 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
           )}
         </AnimatePresence>
 
-        {/* Atalho Demo com Elevação Suave e Hover Spring */}
-        <div className="mt-6 pt-5 border-t border-slate-200">
+        {/* Atalhos Demo com Elevação Suave e Hover Spring */}
+        <div className="mt-6 pt-5 border-t border-slate-200 space-y-2">
           <motion.button
             whileHover={{ scale: 1.015, y: -1 }}
             whileTap={{ scale: 0.99 }}
@@ -614,15 +621,40 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               </div>
               <div>
                 <span className="text-xs font-bold text-slate-900 group-hover:text-[#006633] transition-colors">
-                  Aluno de Teste (Lucas Ramos)
+                  Preencher dados de teste (Lucas Ramos)
                 </span>
                 <p className="text-[11px] text-slate-500">
-                  Matrícula 20241014040001
+                  Matrícula 20241014040001 • senha123
                 </p>
               </div>
             </div>
             <span className="text-xs font-bold text-[#006633] group-hover:translate-x-1 transition-transform">
               Preencher →
+            </span>
+          </motion.button>
+
+          <motion.button
+            whileHover={{ scale: 1.015, y: -1 }}
+            whileTap={{ scale: 0.99 }}
+            type="button"
+            onClick={() => router.push('/dashboard')}
+            className="w-full py-2.5 px-3.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 text-left transition-all flex items-center justify-between group cursor-pointer shadow-xs hover:shadow-sm"
+          >
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-xl bg-[#006633] text-white group-hover:scale-110 transition-transform duration-200">
+                <LayoutDashboard className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="text-xs font-bold text-[#006633] transition-colors">
+                  Acessar Painel do Aluno Diretamente
+                </span>
+                <p className="text-[11px] text-emerald-800">
+                  Visualizar redesenho da tela pós-login
+                </p>
+              </div>
+            </div>
+            <span className="text-xs font-bold text-[#006633] group-hover:translate-x-1 transition-transform">
+              Entrar →
             </span>
           </motion.button>
         </div>
