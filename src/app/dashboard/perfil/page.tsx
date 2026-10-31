@@ -108,7 +108,7 @@ export default function PerfilPage() {
             }}
           />
 
-          {/* Conteúdo da Aba Ativa */}
+          {/* Conteúdo da Aba Ativa em Somente Uma Coluna */}
           <AnimatePresence mode="wait">
             {activeTab === 'dados-pessoais' ? (
               <motion.div

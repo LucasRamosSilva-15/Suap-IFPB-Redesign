@@ -27,7 +27,7 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
   const [copiedMatricula, setCopiedMatricula] = React.useState(false);
 
   const copyMatricula = () => {
-    navigator.clipboard.writeText('202410040002');
+    navigator.clipboard.writeText('202410040007');
     setCopiedMatricula(true);
     setTimeout(() => setCopiedMatricula(false), 2000);
   };
@@ -45,12 +45,12 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
             <span>›</span>
             <span>Alunos</span>
             <span>›</span>
-            <span className="font-semibold text-slate-800">Lucas Ramos Silva (202410040002)</span>
+            <span className="font-semibold text-slate-800">Lucas Ramos Silva (202410040007)</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
             Lucas Ramos Silva
             <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
-              202410040002
+              202410040007
             </span>
           </h1>
         </div>
@@ -121,7 +121,7 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
             <div className="p-2.5 rounded-xl bg-slate-50/70 border border-slate-200/80 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Matrícula</span>
-                <span className="text-xs font-mono font-bold text-slate-900 mt-0.5 block">202410040002</span>
+                <span className="text-xs font-mono font-bold text-slate-900 mt-0.5 block">202410040007</span>
               </div>
               <button
                 type="button"
