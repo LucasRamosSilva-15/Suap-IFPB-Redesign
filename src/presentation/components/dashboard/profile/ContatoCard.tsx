@@ -54,7 +54,7 @@ export function ContatoCard() {
               </button>
             </div>
             <span className="text-xs font-mono font-bold text-slate-900 mt-1 block truncate">
-              lucas.silva.37@academico.ifpb.edu.br
+              lucas.silva.1234@academico.ifpb.edu.br
             </span>
             <span className="text-[10px] text-emerald-700 font-semibold mt-0.5 block">
               Google Workspace for Education Ativo
