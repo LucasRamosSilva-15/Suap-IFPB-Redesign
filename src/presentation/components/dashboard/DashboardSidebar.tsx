@@ -112,11 +112,15 @@ export function DashboardSidebar({
         </button>
       </div>
 
-      {/* Card do Usuário Logado */}
-      <div className="p-3 border-b border-slate-800/60 bg-slate-900/50">
+      {/* Card do Usuário Logado com Link Direto para o Perfil */}
+      <Link
+        href="/dashboard/perfil"
+        className="p-3 border-b border-slate-800/60 bg-slate-900/50 hover:bg-slate-900 transition-colors block group cursor-pointer"
+        title="Visualizar Meus Dados & Perfil Acadêmico"
+      >
         <div className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}>
           <div className="relative">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white font-bold text-sm shadow-md border-2 border-emerald-400/40">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white font-bold text-sm shadow-md border-2 border-emerald-400/40 group-hover:scale-105 transition-transform">
               LR
             </div>
             <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-slate-900 rounded-full" />
@@ -124,9 +128,14 @@ export function DashboardSidebar({
 
           {!collapsed && (
             <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-white truncate leading-tight">
-                Lucas Ramos
-              </h4>
+              <div className="flex items-center justify-between">
+                <h4 className="text-sm font-semibold text-white truncate leading-tight group-hover:text-emerald-400 transition-colors">
+                  Lucas Ramos
+                </h4>
+                <span className="text-[10px] text-emerald-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                  Ver →
+                </span>
+              </div>
               <p className="text-[11px] text-slate-400 truncate">
                 TSI • 4º Período
               </p>
@@ -138,7 +147,7 @@ export function DashboardSidebar({
             </div>
           )}
         </div>
-      </div>
+      </Link>
 
       {/* Campo de Busca de Menus (presente no SUAP original) */}
       {!collapsed && (

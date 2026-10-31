@@ -101,28 +101,32 @@ export function DashboardTopbar({
         {/* Divisor */}
         <div className="h-6 w-px bg-slate-200 mx-1 hidden sm:block" />
 
-        {/* Perfil Compacto */}
-        <div className="flex items-center gap-2.5 pl-1">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#006633] to-emerald-500 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+        {/* Perfil Compacto com Link para a Página de Perfil */}
+        <Link
+          href="/dashboard/perfil"
+          className="flex items-center gap-2.5 pl-1 p-1 rounded-xl hover:bg-slate-100/80 transition-colors group cursor-pointer"
+          title="Ver Meu Perfil (Dados Gerais, Familiares, Documentos)"
+        >
+          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#006633] to-emerald-500 text-white font-bold text-xs flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
             LR
           </div>
           <div className="hidden sm:flex flex-col text-left">
-            <span className="text-xs font-semibold text-slate-800 leading-tight">
+            <span className="text-xs font-semibold text-slate-800 group-hover:text-[#006633] leading-tight transition-colors">
               Lucas Ramos
             </span>
             <span className="text-[10px] text-slate-500 font-medium leading-none">
-              Aluno Regular
+              Meus Dados • Perfil
             </span>
           </div>
+        </Link>
 
-          <Link
-            href="/"
-            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors ml-1 cursor-pointer"
-            title="Sair"
-          >
-            <LogOut className="w-4 h-4" />
-          </Link>
-        </div>
+        <Link
+          href="/"
+          className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors ml-1 cursor-pointer"
+          title="Sair"
+        >
+          <LogOut className="w-4 h-4" />
+        </Link>
       </div>
     </header>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { Clock, MapPin, User, BookOpen, ExternalLink, Calendar, CheckCircle2 } from 'lucide-react';
 
@@ -116,14 +117,24 @@ export function TodayScheduleCard() {
       </div>
 
       {/* Rodapé com botões de acesso */}
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-        <button
-          onClick={() => alert('Abrindo turmas virtuais ativas do período 2026.1')}
-          className="inline-flex items-center gap-1.5 font-semibold text-[#006633] hover:underline cursor-pointer"
-        >
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Ver Turmas Virtuais (4)</span>
-        </button>
+      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/dashboard/perfil"
+            className="inline-flex items-center gap-1.5 font-bold text-[#006633] hover:underline"
+          >
+            <User className="w-3.5 h-3.5" />
+            <span>Meus Dados (Perfil)</span>
+          </Link>
+          <span className="text-slate-300">•</span>
+          <button
+            onClick={() => alert('Abrindo turmas virtuais ativas do período 2026.1')}
+            className="inline-flex items-center gap-1.5 font-semibold text-slate-600 hover:text-[#006633] hover:underline cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Turmas Virtuais (4)</span>
+          </button>
+        </div>
 
         <button
           onClick={() => alert('Grade semanal completa: Seg a Sex, 07:30 às 12:00.')}

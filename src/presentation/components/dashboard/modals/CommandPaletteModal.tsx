@@ -13,6 +13,7 @@ import {
   ArrowRight,
   ShieldCheck,
   Building,
+  User,
 } from 'lucide-react';
 
 interface CommandPaletteModalProps {
@@ -48,6 +49,16 @@ export function CommandPaletteModal({
   }, [isOpen, onClose]);
 
   const items = [
+    {
+      id: 'perfil',
+      title: 'Meus Dados • Perfil Completo do Aluno',
+      category: 'Aluno',
+      icon: User,
+      action: () => {
+        onClose();
+        window.location.href = '/dashboard/perfil';
+      },
+    },
     {
       id: 'boletim',
       title: 'Boletim Escolar 2026.1',
