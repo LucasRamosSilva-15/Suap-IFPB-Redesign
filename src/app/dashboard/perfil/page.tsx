@@ -12,6 +12,8 @@ import { DocumentosCard } from '../../../presentation/components/dashboard/profi
 import { ContatoCard } from '../../../presentation/components/dashboard/profile/ContatoCard';
 import { DadosEscolaresAnterioresCard } from '../../../presentation/components/dashboard/profile/DadosEscolaresAnterioresCard';
 import { EditProfileModal } from '../../../presentation/components/dashboard/profile/EditProfileModal';
+import { BoletimCompletoView } from '../../../presentation/components/dashboard/boletim/BoletimCompletoView';
+import { JustificativaFaltasView } from '../../../presentation/components/dashboard/faltas/JustificativaFaltasView';
 
 // Modais Globais
 import { CommandPaletteModal } from '../../../presentation/components/dashboard/modals/CommandPaletteModal';
@@ -98,9 +100,7 @@ export default function PerfilPage() {
           <ProfileTabsNav
             activeTab={activeTab}
             onTabChange={(tab) => {
-              if (tab === 'boletins') {
-                setIsBoletimOpen(true);
-              } else if (tab === 'historico') {
+              if (tab === 'historico') {
                 setIsDeclaracaoOpen(true);
               } else {
                 setActiveTab(tab);
@@ -108,7 +108,7 @@ export default function PerfilPage() {
             }}
           />
 
-          {/* Conteúdo da Aba Ativa em Somente Uma Coluna */}
+          {/* Conteúdo da Aba Ativa */}
           <AnimatePresence mode="wait">
             {activeTab === 'dados-pessoais' ? (
               <motion.div
@@ -133,6 +133,26 @@ export default function PerfilPage() {
 
                 {/* 5. Dados Escolares Anteriores */}
                 <DadosEscolaresAnterioresCard />
+              </motion.div>
+            ) : activeTab === 'boletins' ? (
+              <motion.div
+                key="boletins"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <BoletimCompletoView />
+              </motion.div>
+            ) : activeTab === 'justificativa-faltas' ? (
+              <motion.div
+                key="justificativa-faltas"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <JustificativaFaltasView onSolicitarNovo={() => setIsRequerimentoOpen(true)} />
               </motion.div>
             ) : (
               <motion.div
