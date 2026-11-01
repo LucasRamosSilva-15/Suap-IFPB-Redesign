@@ -216,18 +216,34 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
         {/* Filtros por Situação */}
         <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] py-0.5">
           <span className="text-slate-400 text-[11px] font-semibold mr-1">Status:</span>
-          {(['todos', 'Sim', 'Em Análise', 'Não'] as const).map((st) => (
-            <button
-              key={st}
-              onClick={() => setStatusFilter(st)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${statusFilter === st
-                ? 'bg-slate-900 text-white font-bold'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+          {(['todos', 'Sim', 'Em Análise', 'Não'] as const).map((st) => {
+            const isActive = statusFilter === st;
+            return (
+              <motion.button
+                key={st}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                type="button"
+                onClick={() => setStatusFilter(st)}
+                className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors ${
+                  isActive
+                    ? 'text-white font-bold'
+                    : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                 }`}
-            >
-              {st === 'todos' ? 'Todos (17)' : st === 'Sim' ? 'Deferidos' : st === 'Em Análise' ? 'Em Análise' : 'Indeferidos'}
-            </button>
-          ))}
+              >
+                <span>
+                  {st === 'todos' ? 'Todos (17)' : st === 'Sim' ? 'Deferidos' : st === 'Em Análise' ? 'Em Análise' : 'Indeferidos'}
+                </span>
+                {isActive && (
+                  <motion.div
+                    layoutId="statusFilterPill"
+                    className="absolute inset-0 bg-slate-900 rounded-lg -z-0 shadow-2xs"
+                    transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                  />
+                )}
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 

@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FileText, ShieldCheck, Eye, EyeOff, Copy, Check, CheckCircle2, Download } from 'lucide-react';
+import { motion } from 'motion/react';
+import { FileText, Eye, EyeOff, Copy, Check, CheckCircle2 } from 'lucide-react';
 
 export function DocumentosCard() {
   const [showCpf, setShowCpf] = useState(false);
@@ -18,9 +19,13 @@ export function DocumentosCard() {
       {/* Cabeçalho */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
+          <motion.div
+            whileHover={{ rotate: 10, scale: 1.1 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+            className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
+          >
             <FileText className="w-5 h-5" />
-          </div>
+          </motion.div>
           <div>
             <h3 className="text-base font-bold text-slate-900">
               Documentos de Identificação
@@ -40,28 +45,36 @@ export function DocumentosCard() {
       {/* Grid com os Documentos Oficiais */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
         {/* CPF */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
               Cadastro de Pessoa Física (CPF)
             </span>
             <div className="flex items-center gap-1">
-              <button
+              <motion.button
+                whileHover={{ scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
                 type="button"
                 onClick={() => setShowCpf(!showCpf)}
                 className="p-1 text-slate-400 hover:text-slate-700 rounded transition-colors cursor-pointer"
                 title={showCpf ? 'Ocultar CPF' : 'Exibir CPF'}
               >
                 {showCpf ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.15 }}
+                whileTap={{ scale: 0.9 }}
                 type="button"
                 onClick={() => copyText('cpf', '08948290422')}
                 className="p-1 text-slate-400 hover:text-[#006633] rounded transition-colors cursor-pointer"
                 title="Copiar CPF"
               >
                 {copied === 'cpf' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-              </button>
+              </motion.button>
             </div>
           </div>
           <span className="text-xs font-mono font-bold text-slate-900 mt-1 block">
@@ -70,22 +83,28 @@ export function DocumentosCard() {
           <span className="text-[10px] text-emerald-700 font-semibold mt-1 block">
             Regular na Receita Federal
           </span>
-        </div>
+        </motion.div>
 
         {/* RG / Carteira de Identidade */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
               Identidade Civil (RG)
             </span>
-            <button
+            <motion.button
+              whileHover={{ scale: 1.15 }}
+              whileTap={{ scale: 0.9 }}
               type="button"
               onClick={() => copyText('rg', '4.198.322')}
               className="p-1 text-slate-400 hover:text-[#006633] rounded transition-colors cursor-pointer"
               title="Copiar RG"
             >
               {copied === 'rg' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-            </button>
+            </motion.button>
           </div>
           <span className="text-xs font-mono font-bold text-slate-900 mt-1 block">
             4.198.322 - SSP/PB
@@ -93,10 +112,14 @@ export function DocumentosCard() {
           <span className="text-[10px] text-slate-500 mt-1 block">
             Expedição: 14/05/2021
           </span>
-        </div>
+        </motion.div>
 
         {/* Título de Eleitor */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Título Eleitoral
           </span>
@@ -106,10 +129,14 @@ export function DocumentosCard() {
           <span className="text-[10px] text-slate-500 mt-1 block">
             Zona: 016 • Seção: 0214 • Campina Grande/PB
           </span>
-        </div>
+        </motion.div>
 
         {/* Certidão de Nascimento */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Certidão de Nascimento
           </span>
@@ -119,10 +146,14 @@ export function DocumentosCard() {
           <span className="text-[10px] text-slate-500 mt-1 block truncate">
             1º Cartório de Registro Civil de Pessoas Naturais
           </span>
-        </div>
+        </motion.div>
 
         {/* Alistamento Militar */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Serviço Militar Obrigatório
           </span>
@@ -132,10 +163,14 @@ export function DocumentosCard() {
           <span className="text-[10px] text-emerald-700 font-semibold mt-1 block">
             Situação Regularizada
           </span>
-        </div>
+        </motion.div>
 
         {/* Cartão Nacional de Saúde (SUS) */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Cartão SUS
           </span>
@@ -145,7 +180,7 @@ export function DocumentosCard() {
           <span className="text-[10px] text-slate-500 mt-1 block">
             Ministério da Saúde
           </span>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

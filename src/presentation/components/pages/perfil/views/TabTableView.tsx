@@ -65,23 +65,29 @@ export function TabTableView({ config }: TabTableViewProps) {
 
         <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
           {botaoAcaoLabel && (
-            <button
+            <motion.button
+              whileHover={{ scale: 1.03, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
               onClick={onBotaoAcao}
               className="px-3 py-1.5 text-xs font-semibold bg-[#006633] hover:bg-emerald-800 text-white rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               <span>{botaoAcaoLabel}</span>
-            </button>
+            </motion.button>
           )}
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             onClick={() => window.print()}
             className="px-2.5 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors flex items-center gap-1 cursor-pointer border border-slate-200"
             title="Imprimir visualização desta tabela"
           >
             <Printer className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Imprimir</span>
-          </button>
+          </motion.button>
         </div>
       </div>
 

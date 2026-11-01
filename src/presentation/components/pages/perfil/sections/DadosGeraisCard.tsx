@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { User, Calendar, Heart, Shield, Flag, MapPin, Activity } from 'lucide-react';
+import { motion } from 'motion/react';
+import { User, Calendar, Heart, Flag, MapPin } from 'lucide-react';
 
 export function DadosGeraisCard() {
   return (
@@ -9,9 +10,13 @@ export function DadosGeraisCard() {
       {/* Cabeçalho */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
+          <motion.div
+            whileHover={{ rotate: 10, scale: 1.1 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+            className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
+          >
             <User className="w-5 h-5" />
-          </div>
+          </motion.div>
           <div>
             <h3 className="text-base font-bold text-slate-900">
               Dados Gerais
@@ -30,17 +35,25 @@ export function DadosGeraisCard() {
       {/* Grade de Informações em Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
         {/* Nome Civil */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Nome Civil Completo
           </span>
           <span className="text-sm font-bold text-slate-900 mt-1 block">
             Lucas Ramos Silva
           </span>
-        </div>
+        </motion.div>
 
         {/* Nome Social */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Nome Social
           </span>
@@ -50,10 +63,14 @@ export function DadosGeraisCard() {
           <span className="text-[10px] text-slate-400 mt-0.5 block">
             Uso em docs oficiais: <strong>Não</strong>
           </span>
-        </div>
+        </motion.div>
 
         {/* Data de Nascimento */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Nascimento / Idade
           </span>
@@ -61,40 +78,56 @@ export function DadosGeraisCard() {
             <Calendar className="w-3.5 h-3.5 text-[#006633]" />
             12/03/2006 (20 anos)
           </span>
-        </div>
+        </motion.div>
 
         {/* Estado Civil */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Estado Civil
           </span>
           <span className="text-xs font-semibold text-slate-800 mt-1 block">
             Solteiro(a)
           </span>
-        </div>
+        </motion.div>
 
         {/* Sexo */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Sexo Biológico
           </span>
           <span className="text-xs font-semibold text-slate-800 mt-1 block">
             Masculino
           </span>
-        </div>
+        </motion.div>
 
         {/* Etnia / Raça */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Cor / Raça / Etnia
           </span>
           <span className="text-xs font-semibold text-slate-800 mt-1 block">
             Branca (Autodeclarada)
           </span>
-        </div>
+        </motion.div>
 
         {/* Tipo Sanguíneo */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Tipo Sanguíneo / Fator RH
           </span>
@@ -102,10 +135,14 @@ export function DadosGeraisCard() {
             <Heart className="w-3.5 h-3.5 fill-red-500 text-red-500" />
             O Positivo (O+)
           </span>
-        </div>
+        </motion.div>
 
         {/* Nacionalidade */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Nacionalidade
           </span>
@@ -113,10 +150,14 @@ export function DadosGeraisCard() {
             <Flag className="w-3.5 h-3.5 text-[#006633]" />
             Brasileira (Nato)
           </span>
-        </div>
+        </motion.div>
 
         {/* Naturalidade */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Naturalidade
           </span>
@@ -124,7 +165,7 @@ export function DadosGeraisCard() {
             <MapPin className="w-3.5 h-3.5 text-emerald-600" />
             Campina Grande - PB
           </span>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

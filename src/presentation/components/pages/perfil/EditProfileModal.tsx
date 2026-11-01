@@ -189,17 +189,22 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
 
                 {/* Ações */}
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     type="button"
                     onClick={onClose}
                     className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
                   >
                     Cancelar
-                  </button>
-                  <button
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
                     type="submit"
                     disabled={isLoading}
-                    className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-md shadow-emerald-900/10 transition-all cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-md shadow-emerald-900/10 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {isLoading ? (
                       <>
@@ -212,7 +217,7 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
                         <span>Salvar Alterações</span>
                       </>
                     )}
-                  </button>
+                  </motion.button>
                 </div>
               </form>
             )}

@@ -119,10 +119,10 @@ export default function PerfilPage() {
             {activeTab === 'dados-pessoais' ? (
               <motion.div
                 key="dados-pessoais"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-6"
               >
                 {/* 1. Dados Gerais */}
@@ -143,30 +143,30 @@ export default function PerfilPage() {
             ) : activeTab === 'boletins' ? (
               <motion.div
                 key="boletins"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
                 <BoletimCompletoView />
               </motion.div>
             ) : activeTab === 'justificativa-faltas' ? (
               <motion.div
                 key="justificativa-faltas"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
                 <JustificativaFaltasView onSolicitarNovo={() => setIsRequerimentoOpen(true)} />
               </motion.div>
             ) : TAB_CONFIGS[activeTab] ? (
               <motion.div
                 key={activeTab}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               >
                 <TabTableView
                   config={{
@@ -178,15 +178,19 @@ export default function PerfilPage() {
             ) : (
               <motion.div
                 key="outra-aba"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4 shadow-sm"
               >
-                <div className="w-12 h-12 rounded-full bg-emerald-100 text-[#006633] flex items-center justify-center mx-auto">
+                <motion.div
+                  whileHover={{ rotate: 10, scale: 1.1 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+                  className="w-12 h-12 rounded-full bg-emerald-100 text-[#006633] flex items-center justify-center mx-auto cursor-pointer"
+                >
                   <BookOpen className="w-6 h-6" />
-                </div>
+                </motion.div>
                 <div>
                   <h3 className="text-base font-bold text-slate-900">
                     Módulo de Consulta: {activeTab.toUpperCase()}
@@ -196,18 +200,22 @@ export default function PerfilPage() {
                   </p>
                 </div>
                 <div className="pt-2 flex justify-center gap-2">
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => setActiveTab('dados-pessoais')}
-                    className="px-4 py-2 bg-[#006633] text-white text-xs font-bold rounded-xl hover:bg-emerald-800 transition-colors cursor-pointer"
+                    className="px-4 py-2 bg-[#006633] text-white text-xs font-bold rounded-xl hover:bg-emerald-800 transition-colors cursor-pointer shadow-2xs"
                   >
                     Voltar aos Dados Pessoais
-                  </button>
-                  <button
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.03, y: -1 }}
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => setIsBoletimOpen(true)}
-                    className="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-200 transition-colors cursor-pointer"
+                    className="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-200 transition-colors cursor-pointer border border-slate-200"
                   >
                     Abrir Boletim
-                  </button>
+                  </motion.button>
                 </div>
               </motion.div>
             )}

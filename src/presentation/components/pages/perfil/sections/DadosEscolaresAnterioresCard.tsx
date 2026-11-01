@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { School, Award, CheckCircle2, Calendar, MapPin, Building2, BookOpen } from 'lucide-react';
+import { motion } from 'motion/react';
+import { School, CheckCircle2, Calendar, MapPin, Building2 } from 'lucide-react';
 
 export function DadosEscolaresAnterioresCard() {
   return (
@@ -9,9 +10,13 @@ export function DadosEscolaresAnterioresCard() {
       {/* Cabeçalho */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
+          <motion.div
+            whileHover={{ rotate: 10, scale: 1.1 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+            className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
+          >
             <School className="w-5 h-5" />
-          </div>
+          </motion.div>
           <div>
             <h3 className="text-base font-bold text-slate-900">
               Dados Escolares Anteriores
@@ -31,7 +36,11 @@ export function DadosEscolaresAnterioresCard() {
       {/* Grid com Dados Escolares */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
         {/* Escola de Origem */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Instituição de Ensino de Origem
           </span>
@@ -41,10 +50,14 @@ export function DadosEscolaresAnterioresCard() {
           <span className="text-[10px] text-slate-500 mt-0.5 block">
             Etapa: Ensino Fundamental Completo
           </span>
-        </div>
+        </motion.div>
 
         {/* Tipo de Rede / Dependência Administrativa */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Dependência Administrativa
           </span>
@@ -52,10 +65,14 @@ export function DadosEscolaresAnterioresCard() {
             <Building2 className="w-3.5 h-3.5 text-emerald-700" />
             Pública (Municipal)
           </span>
-        </div>
+        </motion.div>
 
         {/* Ano de Conclusão */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Ano de Conclusão Anterior
           </span>
@@ -63,10 +80,14 @@ export function DadosEscolaresAnterioresCard() {
             <Calendar className="w-3.5 h-3.5 text-[#006633]" />
             2023
           </span>
-        </div>
+        </motion.div>
 
         {/* Localização da Escola de Origem */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Município / UF de Conclusão
           </span>
@@ -74,10 +95,14 @@ export function DadosEscolaresAnterioresCard() {
             <MapPin className="w-3.5 h-3.5 text-emerald-600" />
             Campina Grande - PB
           </span>
-        </div>
+        </motion.div>
 
         {/* Modalidade de Ingresso */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Forma de Ingresso Institucional
           </span>
@@ -87,10 +112,14 @@ export function DadosEscolaresAnterioresCard() {
           <span className="text-[10px] text-slate-500 mt-0.5 block">
             Cota / Vaga: Ampla Concorrência
           </span>
-        </div>
+        </motion.div>
 
         {/* Histórico Escolar Comprobatório */}
-        <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.01 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 hover:bg-slate-50 transition-colors"
+        >
           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
             Comprovação Documental
           </span>
@@ -101,7 +130,7 @@ export function DadosEscolaresAnterioresCard() {
           <span className="text-[10px] text-slate-400 mt-0.5 block">
             Validado pela CCA do Campus
           </span>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

@@ -411,13 +411,16 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
           </p>
         </div>
 
-        <button
+        <motion.button
+          whileHover={{ scale: 1.03, y: -1 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: 'spring', stiffness: 400, damping: 20 }}
           onClick={onPrint ? onPrint : () => window.print()}
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
         >
           <Printer className="w-3.5 h-3.5" />
           <span>Imprimir</span>
-        </button>
+        </motion.button>
       </div>
 
       {/* 2. Avisos Informativos Oficiais em Azul SUAP */}
@@ -583,22 +586,34 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="etapa-select" className="text-xs font-semibold text-slate-600">
-              Selecione a etapa:
-            </label>
-            <div className="relative">
-              <select
-                id="etapa-select"
-                value={etapaSelecionada}
-                onChange={(e) => setEtapaSelecionada(e.target.value as any)}
-                className="text-xs font-bold pl-3 pr-8 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-hidden focus:border-[#006633] cursor-pointer"
-              >
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-              </select>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <span className="text-xs font-semibold text-slate-600">
+              Etapa:
+            </span>
+            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              {(['1', '2', '3', '4'] as const).map((etp) => {
+                const isActive = etapaSelecionada === etp;
+                return (
+                  <motion.button
+                    key={etp}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    type="button"
+                    onClick={() => setEtapaSelecionada(etp)}
+                    className={`relative px-3 py-1 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+                      isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>{etp}ª</span>
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeEtapaPill"
+                        className="absolute inset-0 bg-[#006633] rounded-lg -z-0 shadow-2xs"
+                        transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                      />
+                    )}
+                  </motion.button>
+                );
+              })}
             </div>
           </div>
         </div>

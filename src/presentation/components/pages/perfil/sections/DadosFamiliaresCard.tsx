@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Users, Phone, ShieldCheck, HeartHandshake, Briefcase, UserCheck } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Users, Phone, Briefcase, UserCheck } from 'lucide-react';
 
 export function DadosFamiliaresCard() {
   return (
@@ -9,9 +10,13 @@ export function DadosFamiliaresCard() {
       {/* Cabeçalho */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
+          <motion.div
+            whileHover={{ rotate: 10, scale: 1.1 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+            className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
+          >
             <Users className="w-5 h-5" />
-          </div>
+          </motion.div>
           <div>
             <h3 className="text-base font-bold text-slate-900">
               Dados Familiares
@@ -30,7 +35,11 @@ export function DadosFamiliaresCard() {
       {/* Grid com 2 colunas principais (Filiação 1 e Filiação 2) + Bloco de Emergência */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
         {/* Filiação 1 (Mãe) */}
-        <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-2.5">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.008 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-2.5 hover:bg-slate-50 transition-colors"
+        >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
               Filiação 1 (Mãe)
@@ -53,10 +62,14 @@ export function DadosFamiliaresCard() {
               <span className="font-mono text-slate-800 font-semibold">(83) 99821-4455</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Filiação 2 (Pai) */}
-        <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-2.5">
+        <motion.div
+          whileHover={{ y: -2, scale: 1.008 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-2.5 hover:bg-slate-50 transition-colors"
+        >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
               Filiação 2 (Pai)
@@ -79,11 +92,15 @@ export function DadosFamiliaresCard() {
               <span className="font-mono text-slate-800 font-semibold">(83) 98842-1190</span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Bloco de Contato de Emergência Familiar */}
-      <div className="mt-4 p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <motion.div
+        whileHover={{ y: -2, scale: 1.005 }}
+        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-4 p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+      >
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-emerald-100 text-[#006633] flex items-center justify-center font-bold shrink-0">
             <UserCheck className="w-4 h-4" />
@@ -101,7 +118,7 @@ export function DadosFamiliaresCard() {
         <span className="text-[11px] text-emerald-800 font-medium">
           Autorizado para comunicados acadêmicos
         </span>
-      </div>
+      </motion.div>
     </div>
   );
 }
