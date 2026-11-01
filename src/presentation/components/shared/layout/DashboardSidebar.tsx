@@ -41,11 +41,11 @@ export function DashboardSidebar({
   const [searchTerm, setSearchTerm] = useState('');
 
   const menuItems = [
-    { id: 'inicio', label: 'Início', icon: Home, badge: undefined },
-    { id: 'administracao', label: 'Administração', icon: Briefcase, badge: undefined },
+    { id: 'inicio', label: 'Início', icon: Home, badge: undefined, href: '/dashboard' },
+    { id: 'administracao', label: 'Administração', icon: Briefcase, badge: undefined, href: '/dashboard/administracao' },
     { id: 'atividades-estudantis', label: 'Atividades Estudantis', icon: GraduationCap, badge: undefined },
     { id: 'central-servicos', label: 'Central de Serviços', icon: Headphones, badge: undefined },
-    { id: 'ensino', label: 'Ensino', icon: BookOpen, badge: '4 turmas' },
+    { id: 'ensino', label: 'Ensino', icon: BookOpen, badge: '4 turmas', href: '/dashboard/perfil' },
     { id: 'extensao', label: 'Extensão', icon: Share2, badge: undefined },
     { id: 'gestao-pessoas', label: 'Gestão de Pessoas', icon: Users, badge: undefined },
     { id: 'pesquisa', label: 'Pesquisa', icon: FlaskConical, badge: undefined },
@@ -171,17 +171,8 @@ export function DashboardSidebar({
           const Icon = item.icon;
           const isActive = activeItem === item.id;
 
-          return (
-            <button
-              key={item.id}
-              onClick={() => onSelectItem(item.id)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all group relative cursor-pointer ${
-                isActive
-                  ? 'bg-white text-[#0b3820] font-extrabold shadow-sm'
-                  : 'text-emerald-100/85 hover:bg-[#12482a] hover:text-white font-medium'
-              } ${collapsed ? 'justify-center px-0' : ''}`}
-              title={collapsed ? item.label : undefined}
-            >
+          const content = (
+            <>
               <Icon
                 className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-105 ${
                   isActive ? 'text-[#0b3820]' : 'text-emerald-300/80 group-hover:text-white'
@@ -203,6 +194,37 @@ export function DashboardSidebar({
                   )}
                 </div>
               )}
+            </>
+          );
+
+          const className = `w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all group relative cursor-pointer ${
+            isActive
+              ? 'bg-white text-[#0b3820] font-extrabold shadow-sm'
+              : 'text-emerald-100/85 hover:bg-[#12482a] hover:text-white font-medium'
+          } ${collapsed ? 'justify-center px-0' : ''}`;
+
+          if (item.href) {
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                onClick={() => onSelectItem(item.id)}
+                className={className}
+                title={collapsed ? item.label : undefined}
+              >
+                {content}
+              </Link>
+            );
+          }
+
+          return (
+            <button
+              key={item.id}
+              onClick={() => onSelectItem(item.id)}
+              className={className}
+              title={collapsed ? item.label : undefined}
+            >
+              {content}
             </button>
           );
         })}
