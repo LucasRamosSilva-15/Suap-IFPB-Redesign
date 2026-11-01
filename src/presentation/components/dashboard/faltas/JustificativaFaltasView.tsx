@@ -221,8 +221,8 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
               key={st}
               onClick={() => setStatusFilter(st)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${statusFilter === st
-                  ? 'bg-slate-900 text-white font-bold'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                ? 'bg-slate-900 text-white font-bold'
+                : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                 }`}
             >
               {st === 'todos' ? 'Todos (17)' : st === 'Sim' ? 'Deferidos' : st === 'Em Análise' ? 'Em Análise' : 'Indeferidos'}
