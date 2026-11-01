@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from django.utils import timezone
 from rest_framework import status
+from rest_framework.exceptions import AuthenticationFailed
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -25,11 +26,14 @@ class LoginView(APIView):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        resultado = AuthService.autenticar_aluno(
-            identificador=serializer.validated_data["identificador"],
-            senha=serializer.validated_data["senha"]
-        )
-        return Response(resultado, status=status.HTTP_200_OK)
+        try:
+            resultado = AuthService.autenticar_aluno(
+                identificador=serializer.validated_data["identificador"],
+                senha=serializer.validated_data["senha"]
+            )
+            return Response(resultado, status=status.HTTP_200_OK)
+        except AuthenticationFailed as exc:
+            return Response({"error": str(exc.detail)}, status=status.HTTP_401_UNAUTHORIZED)
 
 
 class RegisterView(APIView):

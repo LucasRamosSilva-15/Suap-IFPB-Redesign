@@ -188,7 +188,8 @@ export async function getRequerimentosAluno(matricula: string) {
   try {
     const res = await fetch(`${API_BASE_URL}/requerimentos?matricula=${matricula}`);
     if (res.ok) {
-      return await res.json();
+      const data = await res.json();
+      return Array.isArray(data) ? data : (data.results || []);
     }
   } catch (e) {
     // fallback

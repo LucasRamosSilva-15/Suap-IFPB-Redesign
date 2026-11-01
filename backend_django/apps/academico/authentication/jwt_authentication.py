@@ -47,6 +47,13 @@ class JWTAuthentication(BaseAuthentication):
 
     keyword = "bearer"
 
+    def authenticate_header(self, request: Request) -> str:
+        """
+        Retorna o header de desafio HTTP 401 conforme RFC 6750.
+        Garante que exceções de autenticação retornem HTTP 401 em vez de 403.
+        """
+        return 'Bearer realm="api"'
+
     def authenticate(self, request: Request) -> Optional[Tuple[AlunoAutenticado, str]]:
         auth_header = get_authorization_header(request).split()
 

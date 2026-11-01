@@ -25,6 +25,13 @@ class AlunoViewSet(viewsets.ModelViewSet):
     serializer_class = AlunoSerializer
     permission_classes = [AllowAny]
 
+    def update(self, request: Request, *args, **kwargs) -> Response:
+        """
+        Permite atualização parcial em PUT/PATCH para compatibilidade direta com a API Node.js.
+        """
+        kwargs["partial"] = True
+        return super().update(request, *args, **kwargs)
+
     def get_object(self) -> Aluno:
         """
         Permite lookup polimórfico: busca por UUIDv4 ou por Matrícula institucional.
