@@ -58,12 +58,12 @@ export function DashboardSidebar({
 
   return (
     <aside
-      className={`fixed top-0 left-0 bottom-0 z-40 bg-[#0f172a] text-slate-200 transition-all duration-300 ease-in-out flex flex-col border-r border-slate-800 shadow-xl ${
+      className={`fixed top-0 left-0 bottom-0 z-40 bg-[#0b3820] text-emerald-50 transition-all duration-300 ease-in-out flex flex-col border-r border-[#082a17] shadow-lg ${
         collapsed ? 'w-20' : 'w-64'
       }`}
     >
       {/* Topo do Sidebar: Logo SUAP IFPB & Botão Recolher */}
-      <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800/80 bg-slate-950/40">
+      <div className="h-16 flex items-center justify-between px-4 border-b border-[#062413] bg-[#082d19]">
         {!collapsed && (
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-white p-1 flex items-center justify-center shadow-xs">
@@ -79,7 +79,7 @@ export function DashboardSidebar({
               <span className="font-extrabold tracking-tight text-white text-base leading-none">
                 suap<span className="text-emerald-400">.</span>
               </span>
-              <span className="text-[10px] uppercase font-bold text-emerald-400 tracking-wider">
+              <span className="text-[10px] uppercase font-bold text-emerald-300 tracking-wider">
                 IFPB João Pessoa
               </span>
             </div>
@@ -103,8 +103,8 @@ export function DashboardSidebar({
         {/* Botão de Toggle Expand/Collapse */}
         <button
           onClick={onToggleCollapse}
-          className={`p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer ${
-            collapsed ? 'hidden sm:block absolute -right-3 top-5 bg-slate-900 border border-slate-700 shadow-md rounded-full' : ''
+          className={`p-1.5 rounded-lg text-emerald-200/80 hover:text-white hover:bg-[#0e4827] transition-colors cursor-pointer ${
+            collapsed ? 'hidden sm:block absolute -right-3 top-5 bg-[#0b3820] border border-emerald-700/60 shadow-md rounded-full text-white' : ''
           }`}
           title={collapsed ? 'Expandir Menu' : 'Recolher Menu'}
         >
@@ -115,32 +115,32 @@ export function DashboardSidebar({
       {/* Card do Usuário Logado com Link Direto para o Perfil */}
       <Link
         href="/dashboard/perfil"
-        className="p-3 border-b border-slate-800/60 bg-slate-900/50 hover:bg-slate-900 transition-colors block group cursor-pointer"
+        className="p-3 border-b border-[#062413] bg-[#082d19]/80 hover:bg-[#072716] transition-colors block group cursor-pointer"
         title="Visualizar Meus Dados & Perfil Acadêmico"
       >
         <div className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}>
           <div className="relative">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white font-bold text-sm shadow-md border-2 border-emerald-400/40 group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-full bg-[#006633] text-white font-bold text-sm shadow-xs border border-emerald-400/40 flex items-center justify-center group-hover:scale-105 transition-transform">
               LR
             </div>
-            <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-slate-900 rounded-full" />
+            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#0b3820] rounded-full" />
           </div>
 
           {!collapsed && (
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between">
-                <h4 className="text-sm font-semibold text-white truncate leading-tight group-hover:text-emerald-400 transition-colors">
+                <h4 className="text-sm font-semibold text-white truncate leading-tight group-hover:text-emerald-200 transition-colors">
                   Lucas Ramos
                 </h4>
-                <span className="text-[10px] text-emerald-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="text-[10px] text-emerald-300 font-bold opacity-0 group-hover:opacity-100 transition-opacity">
                   Ver →
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-emerald-200/80 truncate">
                 TSI • 4º Período
               </p>
               <div className="mt-1 flex items-center gap-1.5">
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 font-medium border border-emerald-800/60">
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#051d0f] text-emerald-200 font-medium border border-[#0e4827]">
                   Matrícula 20241014040001
                 </span>
               </div>
@@ -149,17 +149,17 @@ export function DashboardSidebar({
         </div>
       </Link>
 
-      {/* Campo de Busca de Menus (presente no SUAP original) */}
+      {/* Campo de Busca de Menus Institucional */}
       {!collapsed && (
         <div className="px-3 pt-3 pb-2">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-emerald-300/60 absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar item de menu..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-900/80 border border-slate-800 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-hidden focus:border-emerald-500 transition-colors"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#072615] border border-[#0e4827] rounded-lg text-white placeholder-emerald-300/40 focus:outline-hidden focus:border-emerald-400 focus:bg-[#051d0f] transition-colors"
             />
           </div>
         </div>
@@ -175,62 +175,61 @@ export function DashboardSidebar({
             <button
               key={item.id}
               onClick={() => onSelectItem(item.id)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all group relative cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs transition-all group relative cursor-pointer ${
                 isActive
-                  ? 'bg-[#006633] text-white shadow-md shadow-emerald-900/30 font-bold'
-                  : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                  ? 'bg-white text-[#0b3820] font-extrabold shadow-sm'
+                  : 'text-emerald-100/85 hover:bg-[#12482a] hover:text-white font-medium'
               } ${collapsed ? 'justify-center px-0' : ''}`}
               title={collapsed ? item.label : undefined}
             >
               <Icon
-                className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
-                  isActive ? 'text-white' : 'text-slate-400 group-hover:text-emerald-400'
+                className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-105 ${
+                  isActive ? 'text-[#0b3820]' : 'text-emerald-300/80 group-hover:text-white'
                 }`}
               />
               {!collapsed && (
                 <div className="flex-1 flex items-center justify-between text-left">
                   <span>{item.label}</span>
                   {item.badge && (
-                    <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span
+                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold border ${
+                        isActive
+                          ? 'bg-emerald-100 text-[#0b3820] border-emerald-300'
+                          : 'bg-[#051d0f] text-emerald-200 border-[#0e4827]'
+                      }`}
+                    >
                       {item.badge}
                     </span>
                   )}
                 </div>
-              )}
-              {/* Barra lateral ativa sutil */}
-              {isActive && (
-                <motion.div
-                  layoutId="activeSidebarIndicator"
-                  className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-emerald-300 rounded-r"
-                />
               )}
             </button>
           );
         })}
 
         {filteredItems.length === 0 && !collapsed && (
-          <div className="p-4 text-center text-xs text-slate-500">
+          <div className="p-4 text-center text-xs text-emerald-300/60">
             Nenhum item encontrado.
           </div>
         )}
       </div>
 
-      {/* Widget de Sessão Segura / Logout Automático (Inspirado no SUAP) */}
+      {/* Widget de Sessão Segura Institucional */}
       {!collapsed && (
-        <div className="mx-3 mb-2 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/80 text-[11px] text-slate-400 flex items-center gap-2">
-          <Clock className="w-4 h-4 text-emerald-400 shrink-0 animate-pulse" />
+        <div className="mx-3 mb-2 p-2.5 rounded-xl bg-[#082d19]/80 border border-[#0e4827] text-[11px] text-emerald-200/80 flex items-center gap-2">
+          <Clock className="w-4 h-4 text-emerald-300 shrink-0" />
           <div className="flex-1 leading-tight">
-            <span className="font-semibold text-slate-200">Sessão Segura</span>
-            <p className="text-[10px] text-slate-400">4 horas de inatividade</p>
+            <span className="font-semibold text-white">Sessão Segura</span>
+            <p className="text-[10px] text-emerald-300/70">4 horas de inatividade</p>
           </div>
         </div>
       )}
 
       {/* Rodapé do Sidebar: Sair do Sistema */}
-      <div className="p-2 border-t border-slate-800/80 bg-slate-950/60">
+      <div className="p-2 border-t border-[#062413] bg-[#072615]/70">
         <Link
           href="/"
-          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors ${
+          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-200/80 hover:bg-rose-950/40 hover:text-rose-200 transition-colors ${
             collapsed ? 'justify-center px-0' : ''
           }`}
           title="Sair do SUAP"
@@ -242,4 +241,3 @@ export function DashboardSidebar({
     </aside>
   );
 }
-
