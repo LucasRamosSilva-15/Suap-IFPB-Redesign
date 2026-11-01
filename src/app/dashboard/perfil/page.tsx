@@ -2,26 +2,30 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { DashboardSidebar } from '../../../presentation/components/dashboard/DashboardSidebar';
-import { DashboardTopbar } from '../../../presentation/components/dashboard/DashboardTopbar';
-import { ProfileHeaderCard } from '../../../presentation/components/dashboard/profile/ProfileHeaderCard';
-import { ProfileTabsNav } from '../../../presentation/components/dashboard/profile/ProfileTabsNav';
-import { DadosGeraisCard } from '../../../presentation/components/dashboard/profile/DadosGeraisCard';
-import { DadosFamiliaresCard } from '../../../presentation/components/dashboard/profile/DadosFamiliaresCard';
-import { DocumentosCard } from '../../../presentation/components/dashboard/profile/DocumentosCard';
-import { ContatoCard } from '../../../presentation/components/dashboard/profile/ContatoCard';
-import { DadosEscolaresAnterioresCard } from '../../../presentation/components/dashboard/profile/DadosEscolaresAnterioresCard';
-import { EditProfileModal } from '../../../presentation/components/dashboard/profile/EditProfileModal';
-import { BoletimCompletoView } from '../../../presentation/components/dashboard/boletim/BoletimCompletoView';
-import { JustificativaFaltasView } from '../../../presentation/components/dashboard/faltas/JustificativaFaltasView';
-
-// Modais Globais
-import { CommandPaletteModal } from '../../../presentation/components/dashboard/modals/CommandPaletteModal';
-import { NotificationsDrawer } from '../../../presentation/components/dashboard/modals/NotificationsDrawer';
-import { BoletimModal } from '../../../presentation/components/dashboard/modals/BoletimModal';
-import { DeclaracaoMatriculaModal } from '../../../presentation/components/dashboard/modals/DeclaracaoMatriculaModal';
-import { NovoRequerimentoModal } from '../../../presentation/components/dashboard/modals/NovoRequerimentoModal';
-import { getBoletimAluno } from '../../../presentation/lib/api';
+import {
+  DashboardSidebar,
+  DashboardTopbar,
+  NotificationsDrawer,
+  CommandPaletteModal,
+} from '@/presentation/components/shared';
+import {
+  ProfileHeaderCard,
+  ProfileTabsNav,
+  EditProfileModal,
+  DadosGeraisCard,
+  DadosFamiliaresCard,
+  DocumentosCard,
+  ContatoCard,
+  DadosEscolaresAnterioresCard,
+  BoletimCompletoView,
+  JustificativaFaltasView,
+} from '@/presentation/components/pages/perfil';
+import {
+  BoletimModal,
+  DeclaracaoMatriculaModal,
+  NovoRequerimentoModal,
+} from '@/presentation/components/pages/dashboard';
+import { getBoletimAluno } from '@/presentation/lib/api';
 import { ShieldCheck, BookOpen, GraduationCap, History, Layers } from 'lucide-react';
 
 export default function PerfilPage() {

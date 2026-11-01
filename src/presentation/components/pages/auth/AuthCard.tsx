@@ -19,7 +19,7 @@ import {
   LayoutDashboard,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { loginUser, registerUser } from '../../lib/api';
+import { loginUser, registerUser } from '@/presentation/lib/api';
 
 interface AuthCardProps {
   onSuccessLogin?: (userData: any) => void;

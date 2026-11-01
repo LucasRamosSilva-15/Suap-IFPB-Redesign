@@ -2,9 +2,8 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
-import { BrandLogo } from '../presentation/components/ui/BrandLogo';
-import { AuthCard } from '../presentation/components/auth/AuthCard';
-import { PublicServicesSection } from '../presentation/components/auth/PublicServicesSection';
+import { BrandLogo } from '@/presentation/components/shared';
+import { AuthCard, PublicServicesSection } from '@/presentation/components/pages/auth';
 import {
   ChevronDown,
   ShieldCheck,

@@ -26,7 +26,24 @@
 
 O sistema adota uma arquitetura em camadas desacoplada, separando a experiência de usuário rica no cliente do núcleo de regras acadêmicas e persistência:
 
-- **Frontend (`src/`)**: Next.js 16 (App Router, Turbopack, React 19) com componentes modulares, Bento Grid institucional, paleta de cores oficial verde IFPB, painel de perfil com 5 seções personalizadas, visualização de faltas e atalho global `Ctrl+K`.
+- **Frontend (`src/`)**: Next.js 16 (App Router, Turbopack, React 19) estruturado em **Clean Architecture por Páginas e Domínios**:
+  ```text
+  src/presentation/components/
+  ├── shared/                         # Componentes Globais / Cross-cutting
+  │   ├── ui/                         # Primitivas visuais atômicas (BrandLogo, etc.)
+  │   ├── layout/                     # Shell compartilhado (Sidebar, Topbar, Notificações)
+  │   └── modals/                     # Modais utilitários globais (Command Palette Ctrl+K)
+  └── pages/                          # Componentes organizados estritamente pela rota de página
+      ├── auth/                       # Utilizados em src/app/page.tsx (Login)
+      │   ├── AuthCard.tsx
+      │   └── PublicServicesSection.tsx
+      ├── dashboard/                  # Utilizados em src/app/dashboard/page.tsx
+      │   ├── cards/                  # Os 10 cards do Bento Grid do Dashboard
+      │   └── modals/                 # Modais contextuais (Boletim, Declaração, Novo Requerimento)
+      └── perfil/                     # Utilizados em src/app/dashboard/perfil/page.tsx
+          ├── sections/               # As 5 seções de dados pessoais
+          └── views/                  # Abas completas (Boletim com 16 matérias, Justificativa de Faltas)
+  ```
 - **Backend (`backend_django/`)**: Django 6.1.2 + Django REST Framework (DRF) estruturado em Clean Architecture (`models`, `validators`, `services`, `serializers`, `views`, `authentication`), com validação matemática de documentos, autenticação stateless JWT e banco de dados SQLite com migrações gerenciadas.
 
 ---

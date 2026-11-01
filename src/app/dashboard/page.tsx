@@ -2,28 +2,30 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { DashboardSidebar } from '../../presentation/components/dashboard/DashboardSidebar';
-import { DashboardTopbar } from '../../presentation/components/dashboard/DashboardTopbar';
-import { DashboardHero } from '../../presentation/components/dashboard/DashboardHero';
-import { TodayScheduleCard } from '../../presentation/components/dashboard/TodayScheduleCard';
-import { QuickDocumentsCard } from '../../presentation/components/dashboard/QuickDocumentsCard';
-import { RequestsProcessesCard } from '../../presentation/components/dashboard/RequestsProcessesCard';
-import { VirtualEnvironmentsCard } from '../../presentation/components/dashboard/VirtualEnvironmentsCard';
-import { InternshipTccCard } from '../../presentation/components/dashboard/InternshipTccCard';
-import { SocialAssistanceCard } from '../../presentation/components/dashboard/SocialAssistanceCard';
-import { AcademicCalendarCard } from '../../presentation/components/dashboard/AcademicCalendarCard';
-import { InstitutionalNewsCard } from '../../presentation/components/dashboard/InstitutionalNewsCard';
-import { SystemManualsAndSessionCard } from '../../presentation/components/dashboard/SystemManualsAndSessionCard';
-
-// Modals
-import { BoletimModal } from '../../presentation/components/dashboard/modals/BoletimModal';
-import { DeclaracaoMatriculaModal } from '../../presentation/components/dashboard/modals/DeclaracaoMatriculaModal';
-import { NovoRequerimentoModal } from '../../presentation/components/dashboard/modals/NovoRequerimentoModal';
-import { CommandPaletteModal } from '../../presentation/components/dashboard/modals/CommandPaletteModal';
-import { NotificationsDrawer } from '../../presentation/components/dashboard/modals/NotificationsDrawer';
+import {
+  DashboardSidebar,
+  DashboardTopbar,
+  NotificationsDrawer,
+  CommandPaletteModal,
+} from '@/presentation/components/shared';
+import {
+  DashboardHero,
+  TodayScheduleCard,
+  QuickDocumentsCard,
+  RequestsProcessesCard,
+  VirtualEnvironmentsCard,
+  InternshipTccCard,
+  SocialAssistanceCard,
+  AcademicCalendarCard,
+  InstitutionalNewsCard,
+  SystemManualsAndSessionCard,
+  BoletimModal,
+  DeclaracaoMatriculaModal,
+  NovoRequerimentoModal,
+} from '@/presentation/components/pages/dashboard';
 
 // Dados da API Clean Architecture
-import { getBoletimAluno, getRequerimentosAluno } from '../../presentation/lib/api';
+import { getBoletimAluno, getRequerimentosAluno } from '@/presentation/lib/api';
 import { ShieldCheck, Heart } from 'lucide-react';
 
 export default function DashboardPage() {

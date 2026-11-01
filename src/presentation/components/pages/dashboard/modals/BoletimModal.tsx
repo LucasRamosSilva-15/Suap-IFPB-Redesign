@@ -4,7 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Printer, Award, ShieldCheck } from 'lucide-react';
-import { BoletimCompletoView } from '../boletim/BoletimCompletoView';
+import { BoletimCompletoView } from '@/presentation/components/pages/perfil/views/BoletimCompletoView';
 
 interface BoletimModalProps {
   isOpen: boolean;
