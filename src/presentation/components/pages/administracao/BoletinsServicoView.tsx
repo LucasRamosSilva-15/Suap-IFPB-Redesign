@@ -95,7 +95,7 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 overflow-hidden">
       {/* Topo: Título & Abas Boletins / Boletins Programados */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
@@ -123,11 +123,11 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
               tab === 'boletins' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span>Boletins Publicados</span>
+            <span className="relative z-10">Boletins Publicados</span>
             {tab === 'boletins' && (
               <motion.div
                 layoutId="boletinsTabPill"
-                className="absolute inset-0 bg-[#006633] rounded-lg -z-0 shadow-2xs"
+                className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               />
             )}
@@ -142,11 +142,11 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
               tab === 'boletins-programados' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span>Boletins Programados</span>
+            <span className="relative z-10">Boletins Programados</span>
             {tab === 'boletins-programados' && (
               <motion.div
                 layoutId="boletinsTabPill"
-                className="absolute inset-0 bg-[#006633] rounded-lg -z-0 shadow-2xs"
+                className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               />
             )}

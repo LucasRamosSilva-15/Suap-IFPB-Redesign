@@ -93,7 +93,7 @@ export function ProcessosEletronicosView({
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 overflow-hidden">
       {/* Topo: Título & Seletor de Tipo */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
@@ -121,11 +121,11 @@ export function ProcessosEletronicosView({
               tab === 'processos' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span>Processos</span>
+            <span className="relative z-10">Processos</span>
             {tab === 'processos' && (
               <motion.div
                 layoutId="processosTabPill"
-                className="absolute inset-0 bg-[#006633] rounded-lg -z-0 shadow-2xs"
+                className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               />
             )}
@@ -140,11 +140,11 @@ export function ProcessosEletronicosView({
               tab === 'processos-requerimentos' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            <span>Requerimentos</span>
+            <span className="relative z-10">Requerimentos</span>
             {tab === 'processos-requerimentos' && (
               <motion.div
                 layoutId="processosTabPill"
-                className="absolute inset-0 bg-[#006633] rounded-lg -z-0 shadow-2xs"
+                className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
               />
             )}
