@@ -76,46 +76,54 @@ export function RequestsProcessesCard({
             </div>
           </div>
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => onOpenNovoRequerimento()}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Novo Requerimento</span>
-          </button>
+          </motion.button>
         </div>
 
-        {/* Botões Rápidos de Solicitação (+ Justificativa de falta / + Aproveitamento de estudo) */}
+        {/* Botões Rápidos de Solicitação com Micro-Interações (+ Justificativa de falta / + Aproveitamento de estudo) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 pb-3">
-          <button
+          <motion.button
+            whileHover={{ scale: 1.015, y: -1 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ duration: 0.15 }}
             onClick={() => onOpenNovoRequerimento('Justificativa de Falta')}
-            className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-300 text-left transition-all flex items-center justify-between group cursor-pointer"
+            className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-300 text-left transition-all flex items-center justify-between group cursor-pointer shadow-2xs"
           >
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-emerald-100 text-[#006633] flex items-center justify-center font-bold text-xs">
+              <span className="w-6 h-6 rounded-lg bg-emerald-100 text-[#006633] flex items-center justify-center font-bold text-xs group-hover:scale-110 transition-transform">
                 +
               </span>
-              <span className="text-xs font-bold text-slate-800 group-hover:text-[#006633]">
+              <span className="text-xs font-bold text-slate-800 group-hover:text-[#006633] transition-colors">
                 Justificativa de Falta
               </span>
             </div>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-          </button>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 group-hover:text-emerald-700 transition-all" />
+          </motion.button>
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.015, y: -1 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ duration: 0.15 }}
             onClick={() => onOpenNovoRequerimento('Aproveitamento de Estudos')}
-            className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-300 text-left transition-all flex items-center justify-between group cursor-pointer"
+            className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50/50 hover:border-emerald-300 text-left transition-all flex items-center justify-between group cursor-pointer shadow-2xs"
           >
             <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-lg bg-emerald-100 text-[#006633] flex items-center justify-center font-bold text-xs">
+              <span className="w-6 h-6 rounded-lg bg-emerald-100 text-[#006633] flex items-center justify-center font-bold text-xs group-hover:scale-110 transition-transform">
                 +
               </span>
-              <span className="text-xs font-bold text-slate-800 group-hover:text-[#006633]">
+              <span className="text-xs font-bold text-slate-800 group-hover:text-[#006633] transition-colors">
                 Aproveitamento de Estudo
               </span>
             </div>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-          </button>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:translate-x-1 group-hover:text-emerald-700 transition-all" />
+          </motion.button>
         </div>
 
         {/* Lista de Requerimentos Ativos */}
@@ -125,9 +133,11 @@ export function RequestsProcessesCard({
           </span>
 
           {requerimentos.map((req) => (
-            <div
+            <motion.div
               key={req.id}
-              className="p-3 rounded-xl border border-slate-200/90 bg-slate-50/40 hover:bg-slate-50 transition-colors"
+              whileHover={{ scale: 1.01, x: 2 }}
+              transition={{ duration: 0.2 }}
+              className="p-3 rounded-xl border border-slate-200/90 bg-slate-50/40 hover:bg-slate-50/80 hover:border-slate-300 transition-all cursor-pointer shadow-2xs"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -149,7 +159,7 @@ export function RequestsProcessesCard({
 
                 <div className="shrink-0">{getStatusBadge(req.status)}</div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -80,24 +80,25 @@ export function QuickDocumentsCard({
           </span>
         </div>
 
-        {/* Grade de 4 Documentos */}
+        {/* Grade de 4 Documentos com Micro-Animações */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-4">
           {documents.map((doc) => {
             const Icon = doc.icon;
             return (
               <motion.button
                 key={doc.id}
-                whileHover={{ y: -2, scale: 1.01 }}
+                whileHover={{ y: -3, scale: 1.018 }}
                 whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
                 onClick={doc.action}
-                className="p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/50 hover:bg-emerald-50/40 hover:border-emerald-300 text-left transition-all group flex flex-col justify-between cursor-pointer"
+                className="p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/50 hover:bg-emerald-50/40 hover:border-emerald-300 text-left transition-all shadow-2xs hover:shadow-xs group flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#006633] group-hover:bg-[#006633] group-hover:text-white transition-colors">
+                    <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#006633] group-hover:bg-[#006633] group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-2xs">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 group-hover:border-emerald-200 group-hover:text-emerald-800 transition-colors">
                       {doc.badge}
                     </span>
                   </div>
@@ -112,7 +113,7 @@ export function QuickDocumentsCard({
 
                 <div className="mt-3 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-bold text-[#006633]">
                   <span>Visualizar & Baixar</span>
-                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
               </motion.button>
             );

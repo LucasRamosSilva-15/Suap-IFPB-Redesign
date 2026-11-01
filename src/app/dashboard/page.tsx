@@ -104,52 +104,192 @@ export default function DashboardPage() {
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
         />
 
-        {/* Canvas da Dashboard com Animação de Entrada Orquestrada */}
+        {/* Canvas da Dashboard com Animação de Entrada Orquestrada e Escalonada */}
         <motion.main
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          initial="hidden"
+          animate="show"
+          variants={{
+            hidden: { opacity: 0 },
+            show: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.07,
+                delayChildren: 0.05,
+              },
+            },
+          }}
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"
         >
           {/* Card Hero com Saudação e Resumo Acadêmico */}
-          <DashboardHero
-            onOpenBoletim={() => setIsBoletimOpen(true)}
-            onOpenDeclaracao={() => setIsDeclaracaoOpen(true)}
-            onOpenRequerimento={() => handleOpenRequerimento('Justificativa de Falta')}
-          />
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 16 },
+              show: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+              },
+            }}
+          >
+            <DashboardHero
+              onOpenBoletim={() => setIsBoletimOpen(true)}
+              onOpenDeclaracao={() => setIsDeclaracaoOpen(true)}
+              onOpenRequerimento={() => handleOpenRequerimento('Justificativa de Falta')}
+            />
+          </motion.div>
 
           {/* Bento Grid: Linha 1 (Aulas de Hoje & Documentos Oficiais) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <TodayScheduleCard />
-            <QuickDocumentsCard
-              onOpenBoletim={() => setIsBoletimOpen(true)}
-              onOpenDeclaracao={() => setIsDeclaracaoOpen(true)}
-            />
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className="h-full"
+            >
+              <TodayScheduleCard />
+            </motion.div>
+
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className="h-full"
+            >
+              <QuickDocumentsCard
+                onOpenBoletim={() => setIsBoletimOpen(true)}
+                onOpenDeclaracao={() => setIsDeclaracaoOpen(true)}
+              />
+            </motion.div>
           </div>
 
           {/* Bento Grid: Linha 2 (Processos/Requerimentos & Ambientes Virtuais) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <RequestsProcessesCard
-              requerimentos={requerimentos}
-              onOpenNovoRequerimento={handleOpenRequerimento}
-            />
-            <VirtualEnvironmentsCard />
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className="h-full"
+            >
+              <RequestsProcessesCard
+                requerimentos={requerimentos}
+                onOpenNovoRequerimento={handleOpenRequerimento}
+              />
+            </motion.div>
+
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className="h-full"
+            >
+              <VirtualEnvironmentsCard />
+            </motion.div>
           </div>
 
           {/* Bento Grid: Linha 3 (Estágio e TCC & Assistência Estudantil) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <InternshipTccCard />
-            <SocialAssistanceCard />
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className="h-full"
+            >
+              <InternshipTccCard />
+            </motion.div>
+
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className="h-full"
+            >
+              <SocialAssistanceCard />
+            </motion.div>
           </div>
 
           {/* Bento Grid: Linha 4 (Calendário Acadêmico & Notícias do Portal) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <AcademicCalendarCard />
-            <InstitutionalNewsCard />
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className="h-full"
+            >
+              <AcademicCalendarCard />
+            </motion.div>
+
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              whileHover={{ y: -3, transition: { duration: 0.2 } }}
+              className="h-full"
+            >
+              <InstitutionalNewsCard />
+            </motion.div>
           </div>
 
           {/* Bento Grid: Linha 5 (Manuais do Sistema & Logout Automático) */}
-          <SystemManualsAndSessionCard />
+          <motion.div
+            variants={{
+              hidden: { opacity: 0, y: 16 },
+              show: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+              },
+            }}
+            whileHover={{ y: -2, transition: { duration: 0.2 } }}
+          >
+            <SystemManualsAndSessionCard />
+          </motion.div>
         </motion.main>
 
         {/* Rodapé da Dashboard (Fiel ao rodapé oficial do SUAP) */}

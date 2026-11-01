@@ -1,21 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Calendar, ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Calendar } from 'lucide-react';
 
 export function AcademicCalendarCard() {
   const [selectedDay, setSelectedDay] = useState<number | null>(30); // Dia 30 selecionado como hoje
 
-  // Estrutura do mês de Outubro 2026 (conforme o SUAP oficial do print)
-  // Dom Seg Ter Qua Qui Sex Sab
-  //               1   2   3
-  // 4   5   6   7   8   9   10
-  // 11  12  13  14  15  16  17
-  // 18  19  20  21  22  23  24
-  // 25  26  27  28  29  30  31
-
   const emptyPrefixSlots = 4; // Qui = dia 1 (Dom=0, Seg=1, Ter=2, Qua=3, Qui=4)
-
   const diasLetivos = [1, 2, 5, 6, 7, 8, 9, 13, 14, 15, 16, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30];
   const feriados = [12]; // N. Sra Aparecida
   const totalDias = 31;
@@ -26,9 +18,13 @@ export function AcademicCalendarCard() {
         {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
+            <motion.div
+              whileHover={{ rotate: 10, scale: 1.1 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+              className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
+            >
               <Calendar className="w-4 h-4" />
-            </div>
+            </motion.div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">
                 Calendário Acadêmico
@@ -80,16 +76,27 @@ export function AcademicCalendarCard() {
               }
 
               return (
-                <button
+                <motion.button
                   key={day}
                   type="button"
+                  whileHover={{ scale: 1.15, y: -1 }}
+                  whileTap={{ scale: 0.92 }}
+                  transition={{ type: 'spring', stiffness: 500, damping: 25 }}
                   onClick={() => setSelectedDay(day)}
-                  className={`h-8 rounded-lg flex items-center justify-center text-xs transition-colors cursor-pointer ${bgClasses} ${
-                    isSelected && !isToday ? 'ring-2 ring-emerald-500' : ''
+                  className={`relative h-8 rounded-lg flex items-center justify-center text-xs transition-colors cursor-pointer ${bgClasses} ${
+                    isSelected && !isToday ? 'ring-2 ring-emerald-500 shadow-xs' : ''
                   }`}
                 >
-                  {day}
-                </button>
+                  {isToday && (
+                    <motion.span
+                      layoutId="todayRing"
+                      className="absolute -inset-0.5 rounded-lg border-2 border-emerald-500/50 pointer-events-none"
+                      animate={{ scale: [1, 1.05, 1], opacity: [0.8, 0.4, 0.8] }}
+                      transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
+                    />
+                  )}
+                  <span>{day}</span>
+                </motion.button>
               );
             })}
           </div>
@@ -116,12 +123,14 @@ export function AcademicCalendarCard() {
 
       <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
         <span className="text-slate-400">Total no mês: 21 dias letivos</span>
-        <button
+        <motion.button
+          whileHover={{ scale: 1.03, x: 2 }}
+          whileTap={{ scale: 0.97 }}
           onClick={() => alert('Abrindo calendário acadêmico completo 2026 aprovado pelo CONSUPER.')}
           className="text-[#006633] font-semibold hover:underline cursor-pointer"
         >
           Baixar Calendário Completo
-        </button>
+        </motion.button>
       </div>
     </div>
   );

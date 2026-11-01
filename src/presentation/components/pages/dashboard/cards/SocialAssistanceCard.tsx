@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { motion } from 'motion/react';
 import { HeartHandshake, CheckSquare, Accessibility, ChevronRight, Info } from 'lucide-react';
 
 export function SocialAssistanceCard() {
@@ -37,9 +38,13 @@ export function SocialAssistanceCard() {
         {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
+            <motion.div
+              whileHover={{ rotate: 10, scale: 1.1 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+              className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
+            >
               <HeartHandshake className="w-4 h-4" />
-            </div>
+            </motion.div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">
                 Assistência Estudantil & Serviço Social
@@ -59,12 +64,14 @@ export function SocialAssistanceCard() {
           {actions.map((act) => {
             const Icon = act.icon;
             return (
-              <div
+              <motion.div
                 key={act.id}
-                className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3"
+                whileHover={{ scale: 1.012, x: 2.5 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-emerald-100 text-[#006633] flex items-center justify-center font-bold shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-lg bg-emerald-100 text-[#006633] flex items-center justify-center font-bold shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                     <Icon className="w-4 h-4" />
                   </div>
                   <div>
@@ -82,14 +89,16 @@ export function SocialAssistanceCard() {
                   </div>
                 </div>
 
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.15, x: 2 }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => alert(`Acessando ${act.title}.`)}
                   className="p-2 text-slate-400 hover:text-[#006633] hover:bg-emerald-50 rounded-lg transition-colors shrink-0 cursor-pointer"
                   title="Acessar"
                 >
                   <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
+                </motion.button>
+              </motion.div>
             );
           })}
         </div>

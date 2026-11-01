@@ -64,15 +64,17 @@ export function TodayScheduleCard() {
           </span>
         </div>
 
-        {/* Lista de Aulas */}
+        {/* Lista de Aulas com Micro-Interações Motion */}
         <div className="py-4 space-y-3">
           {aulasHoje.map((aula) => (
-            <div
+            <motion.div
               key={aula.id}
-              className={`p-3.5 rounded-xl border transition-all ${
+              whileHover={{ scale: 1.012, x: 3 }}
+              transition={{ duration: 0.2 }}
+              className={`p-3.5 rounded-xl border transition-all cursor-pointer ${
                 aula.isCurrent
-                  ? 'bg-emerald-50/40 border-emerald-300 shadow-xs'
-                  : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-50'
+                  ? 'bg-emerald-50/40 border-emerald-300 shadow-xs ring-1 ring-emerald-300/50'
+                  : 'bg-slate-50/60 border-slate-200/80 hover:bg-slate-50 hover:border-slate-300'
               }`}
             >
               <div className="flex items-start justify-between gap-2">
@@ -111,7 +113,7 @@ export function TodayScheduleCard() {
                   <span>({aula.bloco})</span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -127,21 +129,25 @@ export function TodayScheduleCard() {
             <span>Meus Dados (Perfil)</span>
           </Link>
           <span className="text-slate-300">•</span>
-          <button
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => alert('Abrindo turmas virtuais ativas do período 2026.1')}
             className="inline-flex items-center gap-1.5 font-semibold text-slate-600 hover:text-[#006633] hover:underline cursor-pointer"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Turmas Virtuais (4)</span>
-          </button>
+          </motion.button>
         </div>
 
-        <button
+        <motion.button
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
           onClick={() => alert('Grade semanal completa: Seg a Sex, 07:30 às 12:00.')}
           className="text-slate-500 hover:text-slate-800 text-[11px] font-medium cursor-pointer"
         >
           Horário Completo
-        </button>
+        </motion.button>
       </div>
     </div>
   );

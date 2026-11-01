@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Newspaper, ExternalLink, Calendar, ChevronRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Newspaper, ExternalLink } from 'lucide-react';
 
 export function InstitutionalNewsCard() {
   const news = [
@@ -37,9 +38,13 @@ export function InstitutionalNewsCard() {
         {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
+            <motion.div
+              whileHover={{ rotate: 10, scale: 1.1 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+              className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
+            >
               <Newspaper className="w-4 h-4" />
-            </div>
+            </motion.div>
             <div>
               <h3 className="text-sm font-bold text-slate-900">
                 Notícias do Portal do IFPB
@@ -50,25 +55,29 @@ export function InstitutionalNewsCard() {
             </div>
           </div>
 
-          <a
+          <motion.a
             href="https://www.ifpb.edu.br/noticias"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold text-[#006633] hover:underline flex items-center gap-1"
+            whileHover={{ x: 2 }}
+            className="text-xs font-semibold text-[#006633] hover:underline flex items-center gap-1 group"
           >
             <span>Ver Todas</span>
-            <ExternalLink className="w-3 h-3 text-[#006633]" />
-          </a>
+            <ExternalLink className="w-3 h-3 text-[#006633] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </motion.a>
         </div>
 
         {/* Lista de Notícias */}
         <div className="py-4 space-y-3">
           {news.map((item) => (
-            <a
+            <motion.a
               key={item.id}
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={{ y: -2, scale: 1.01 }}
+              whileTap={{ scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="block p-3 rounded-xl border border-slate-200/90 bg-slate-50/40 hover:bg-emerald-50/30 hover:border-emerald-300 transition-all group"
             >
               <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -82,7 +91,7 @@ export function InstitutionalNewsCard() {
               <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#006633] transition-colors line-clamp-2 leading-snug">
                 {item.title}
               </h4>
-            </a>
+            </motion.a>
           ))}
         </div>
       </div>

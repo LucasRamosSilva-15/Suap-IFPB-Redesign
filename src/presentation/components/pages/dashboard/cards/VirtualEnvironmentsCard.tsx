@@ -48,7 +48,11 @@ export function VirtualEnvironmentsCard() {
         {/* 2 Blocos: Google Sala de Aula & Moodle */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
           {/* Card Google Classroom */}
-          <div className="p-4 rounded-xl border border-slate-200/90 bg-gradient-to-br from-slate-50 to-white flex flex-col justify-between space-y-3">
+          <motion.div
+            whileHover={{ y: -4, scale: 1.015 }}
+            transition={{ duration: 0.2 }}
+            className="p-4 rounded-xl border border-slate-200/90 bg-gradient-to-br from-slate-50 to-white flex flex-col justify-between space-y-3 shadow-2xs hover:shadow-xs hover:border-amber-300 transition-all cursor-pointer"
+          >
             <div>
               <div className="flex items-center justify-between">
                 <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 font-bold">
@@ -74,7 +78,9 @@ export function VirtualEnvironmentsCard() {
                     {emailAcademico}
                   </span>
                 </div>
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.15 }}
+                  whileTap={{ scale: 0.9 }}
                   type="button"
                   onClick={copyEmail}
                   className="p-1 text-slate-400 hover:text-emerald-700 rounded transition-colors shrink-0 cursor-pointer"
@@ -85,11 +91,13 @@ export function VirtualEnvironmentsCard() {
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
-                </button>
+                </motion.button>
               </div>
             </div>
 
-            <a
+            <motion.a
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href="https://classroom.google.com"
               target="_blank"
               rel="noopener noreferrer"
@@ -97,11 +105,15 @@ export function VirtualEnvironmentsCard() {
             >
               <span>Abrir Classroom</span>
               <ExternalLink className="w-3 h-3 text-slate-400" />
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
 
           {/* Card Moodle IFPB */}
-          <div className="p-4 rounded-xl border border-slate-200/90 bg-gradient-to-br from-slate-50 to-white flex flex-col justify-between space-y-3">
+          <motion.div
+            whileHover={{ y: -4, scale: 1.015 }}
+            transition={{ duration: 0.2 }}
+            className="p-4 rounded-xl border border-slate-200/90 bg-gradient-to-br from-slate-50 to-white flex flex-col justify-between space-y-3 shadow-2xs hover:shadow-xs hover:border-emerald-300 transition-all cursor-pointer"
+          >
             <div>
               <div className="flex items-center justify-between">
                 <div className="w-8 h-8 rounded-lg bg-orange-50 border border-orange-200 flex items-center justify-center text-orange-700 font-bold">
@@ -131,7 +143,9 @@ export function VirtualEnvironmentsCard() {
               </div>
             </div>
 
-            <a
+            <motion.a
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               href="https://presencial.ead.ifpb.edu.br"
               target="_blank"
               rel="noopener noreferrer"
@@ -139,8 +153,8 @@ export function VirtualEnvironmentsCard() {
             >
               <span>Acessar Moodle IFPB</span>
               <ExternalLink className="w-3 h-3 text-emerald-200" />
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
         </div>
       </div>
 
