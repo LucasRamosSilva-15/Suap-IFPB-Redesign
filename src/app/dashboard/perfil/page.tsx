@@ -19,6 +19,8 @@ import {
   DadosEscolaresAnterioresCard,
   BoletimCompletoView,
   JustificativaFaltasView,
+  TabTableView,
+  TAB_CONFIGS,
 } from '@/presentation/components/pages/perfil';
 import {
   BoletimModal,
@@ -157,6 +159,21 @@ export default function PerfilPage() {
                 transition={{ duration: 0.25 }}
               >
                 <JustificativaFaltasView onSolicitarNovo={() => setIsRequerimentoOpen(true)} />
+              </motion.div>
+            ) : TAB_CONFIGS[activeTab] ? (
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <TabTableView
+                  config={{
+                    ...TAB_CONFIGS[activeTab],
+                    onBotaoAcao: () => setIsRequerimentoOpen(true),
+                  }}
+                />
               </motion.div>
             ) : (
               <motion.div

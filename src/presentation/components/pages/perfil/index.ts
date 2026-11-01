@@ -10,7 +10,8 @@ export { DocumentosCard } from './sections/DocumentosCard';
 export { ContatoCard } from './sections/ContatoCard';
 export { DadosEscolaresAnterioresCard } from './sections/DadosEscolaresAnterioresCard';
 
-// Visualizações Completas das Abas
+// Visualizações Completas das Abas e Tabelas Oficiais
 export { BoletimCompletoView } from './views/BoletimCompletoView';
 export { JustificativaFaltasView } from './views/JustificativaFaltasView';
-
+export { TabTableView } from './views/TabTableView';
+export { TAB_CONFIGS } from './views/tabConfigurations';
