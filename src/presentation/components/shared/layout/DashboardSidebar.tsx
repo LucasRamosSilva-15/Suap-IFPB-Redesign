@@ -43,8 +43,8 @@ export function DashboardSidebar({
   const menuItems = [
     { id: 'inicio', label: 'Início', icon: Home, badge: undefined, href: '/dashboard' },
     { id: 'administracao', label: 'Administração', icon: Briefcase, badge: undefined, href: '/dashboard/administracao' },
-    { id: 'atividades-estudantis', label: 'Atividades Estudantis', icon: GraduationCap, badge: undefined },
-    { id: 'central-servicos', label: 'Central de Serviços', icon: Headphones, badge: undefined },
+    { id: 'atividades-estudantis', label: 'Atividades Estudantis', icon: GraduationCap, badge: undefined, href: '/dashboard/atividades-estudantis' },
+    { id: 'central-servicos', label: 'Central de Serviços', icon: Headphones, badge: undefined, href: '/dashboard/central-servicos' },
     { id: 'ensino', label: 'Ensino', icon: BookOpen, badge: '4 turmas', href: '/dashboard/perfil' },
     { id: 'extensao', label: 'Extensão', icon: Share2, badge: undefined },
     { id: 'gestao-pessoas', label: 'Gestão de Pessoas', icon: Users, badge: undefined },
