@@ -1,5 +1,11 @@
 # 🏛️ SUAP IFPB Redesign
 
+> [!IMPORTANT]
+> **AVISO LEGAL E ISENÇÃO DE RESPONSABILIDADE (DISCLAIMER):**
+> - **Projeto Não Oficial / Sem Vínculo:** Este projeto é uma recriação conceitual e protótipo experimental de interface, desenvolvido exclusivamente para fins de **estudo, testes, experimentação de UI/UX e prática de engenharia de software ("para testar e brincar")**. Não possui nenhum vínculo, afiliação, representação ou relação com a Coordenação, Diretoria, Reitoria ou qualquer departamento do **Instituto Federal da Paraíba (IFPB)**.
+> - **Não é uma recriação 1 por 1:** Esta aplicação **NÃO é uma réplica idêntica (1:1) do SUAP oficial**, uma vez que os desenvolvedores **não possuem nem tiveram acesso ao código-fonte original proprietário do frontend do SUAP**. O projeto trata-se de uma reimaginação visual independente baseada em referências visuais de telas e boas práticas modernas de usabilidade, responsividade e motion.
+> - **Sem dados reais de produção:** Nenhum dado acadêmico real, credencial de servidor ou registro confidencial de produção é acessado ou armazenado por este sistema.
+
 > Redesign contemporâneo, responsivo e seguro do **Sistema Unificado de Administração Pública (SUAP)** do **Instituto Federal da Paraíba (IFPB)**.  
 > Desenvolvido com frontend de alta fidelidade visual em **Next.js 16 (React 19)** e backend robusto e fortemente tipado em **Python (Django REST Framework)**, rigorosamente alinhado às salvaguardas de segurança do **CIS Controls IG1 (Implementation Group 1)** e aos padrões da **Clean Architecture**.
 
@@ -7,18 +13,21 @@
 
 ## 📑 Sumário
 
+- [Aviso Legal & Isenção de Responsabilidade](#️-suap-ifpb-redesign)
 - [Visão Geral da Arquitetura](#-visão-geral-da-arquitetura)
 - [Diagramas de Engenharia de Software](#-diagramas-de-engenharia-de-software)
   - [1. Arquitetura de Componentes & Salvaguardas CIS Controls IG1](#1-arquitetura-de-componentes--salvaguardas-cis-controls-ig1)
   - [2. Diagrama de Entidade-Relacionamento (ERD / Banco de Dados)](#2-diagrama-de-entidade-relacionamento-erd--banco-de-dados)
   - [3. Diagrama de Sequência (Autenticação JWT & Emissão de Boletim)](#3-diagrama-de-sequência-autenticação-jwt--emissão-de-boletim)
   - [4. Diagrama de Casos de Uso](#4-diagrama-de-casos-de-uso)
+- [Módulos Implementados](#-módulos-implementados)
 - [Módulo Acadêmico & Regras Oficiais do IFPB](#-módulo-acadêmico--regras-oficiais-do-ifpb)
 - [Segurança da Informação (CIS Controls IG1)](#-segurança-da-informação-cis-controls-ig1)
 - [Catálogo de Endpoints RESTful](#-catálogo-de-endpoints-restful)
 - [Garantia de Qualidade & Testes Automatizados](#-garantia-de-qualidade--testes-automatizados)
 - [Stack Tecnológica](#-stack-tecnológica)
 - [Guia de Instalação e Execução](#-guia-de-instalação-e-execução)
+- [Informações Legais & Créditos](#-isenção-de-responsabilidade--créditos)
 
 ---
 
@@ -40,9 +49,24 @@ O sistema adota uma arquitetura em camadas desacoplada, separando a experiência
       ├── dashboard/                  # Utilizados em src/app/dashboard/page.tsx
       │   ├── cards/                  # Os 10 cards do Bento Grid do Dashboard
       │   └── modals/                 # Modais contextuais (Boletim, Declaração, Novo Requerimento)
-      └── perfil/                     # Utilizados em src/app/dashboard/perfil/page.tsx
-          ├── sections/               # As 5 seções de dados pessoais
-          └── views/                  # Abas completas (Boletim com 16 matérias, Justificativa de Faltas)
+      ├── perfil/                     # Utilizados em src/app/dashboard/perfil/page.tsx
+      │   ├── sections/               # As 5 seções de dados pessoais
+      │   └── views/                  # Abas completas (Boletim com 16 matérias, Justificativa de Faltas)
+      ├── administracao/              # Utilizados em src/app/dashboard/administracao/page.tsx
+      │   ├── AdministracaoNavTree.tsx
+      │   ├── BoletinsServicoView.tsx
+      │   └── DocumentosEletronicosView.tsx
+      ├── atividades-estudantis/      # Utilizados em src/app/dashboard/atividades-estudantis/page.tsx
+      ├── central-servicos/           # Utilizados em src/app/dashboard/central-servicos/page.tsx
+      └── ensino/                     # Utilizados em src/app/dashboard/ensino/page.tsx
+          ├── EnsinoNavTree.tsx       # Árvore institucional com paleta verde SUAP
+          ├── CaixaMensagensView.tsx  # Caixa de mensagens e avisos
+          ├── DadosAlunoView.tsx      # Prontuário e integralização
+          ├── EgressosView.tsx        # Pesquisas de egresso respondidas
+          ├── EstagiosAfinsView.tsx   # Estágios e Jovem Aprendiz
+          ├── LocaisHorariosAulaView.tsx # Grade horária semanal por salas/labs
+          ├── ProjetosFinaisView.tsx  # TCC e bancas examinadoras
+          └── TurmasVirtuaisView.tsx  # Turmas ativas no período letivo
   ```
 - **Backend (`backend_django/`)**: Django 6.1.2 + Django REST Framework (DRF) estruturado em Clean Architecture (`models`, `validators`, `services`, `serializers`, `views`, `authentication`), com validação matemática de documentos, autenticação stateless JWT e banco de dados SQLite com migrações gerenciadas.
 
@@ -416,6 +440,8 @@ Acesse o sistema no navegador: **[http://localhost:3000](http://localhost:3000)*
 
 ---
 
-## 🏛️ Sobre o IFPB
+## 🏛️ Isenção de Responsabilidade & Créditos
 
-O **Instituto Federal de Educação, Ciência e Tecnologia da Paraíba (IFPB)** é uma autarquia federal vinculada ao Ministério da Educação, referência em ensino técnico, graduação e pesquisa científica. Este projeto é uma contribuição de engenharia de software e design de interfaces para aprimorar a experiência cotidiana dos estudantes e servidores.
+- **Caráter Experimental e Educacional:** Este software é um protótipo conceitual desenvolvido para estudo, testes de usabilidade, pesquisa de arquitetura de software e experimentação prática ("testar e brincar").
+- **Ausência de Vínculo Institucional:** Este projeto **não é oficial** e não possui qualquer relação direta ou indireta, patrocínio ou vínculo com a **Coordenação, Diretoria de TI, Reitoria ou qualquer instância administrativa do Instituto Federal de Educação, Ciência e Tecnologia da Paraíba (IFPB)**. O nome SUAP e a identidade visual do IFPB pertencem aos seus respectivos detentores de direitos.
+- **Não é uma recriação 1 por 1:** Esta aplicação **não é uma cópia exata ou réplica 1:1** do sistema original, tendo em vista que foi desenvolvida **sem acesso ao código-fonte original proprietário do frontend do SUAP**. Todo o código de componentes, estilos e fluxos foi escrito do zero com base em engenharia reversa visual de capturas de tela e padrões contemporâneos de desenvolvimento web.
