@@ -7,7 +7,6 @@ from rest_framework import serializers
 from apps.academico.validators import validar_cpf, validar_matricula
 from apps.academico.serializers.sanitization import sanitizar_string
 
-
 class LoginSerializer(serializers.Serializer):
     identificador = serializers.CharField(required=True, min_length=3)
     senha = serializers.CharField(required=True, write_only=True)
@@ -17,7 +16,6 @@ class LoginSerializer(serializers.Serializer):
         if not identificador:
             raise serializers.ValidationError("Informe a matrícula ou e-mail institucional.")
         return identificador
-
 
 class RegisterSerializer(serializers.Serializer):
     matricula = serializers.CharField(required=True)

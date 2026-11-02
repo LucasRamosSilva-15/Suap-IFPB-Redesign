@@ -26,7 +26,6 @@ interface DadosAlunoViewProps {
 export function DadosAlunoView({ onOpenDeclaracao, onOpenBoletim }: DadosAlunoViewProps) {
   return (
     <div className="space-y-6">
-      {/* Header do Módulo */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -67,7 +66,6 @@ export function DadosAlunoView({ onOpenDeclaracao, onOpenBoletim }: DadosAlunoVi
         </div>
       </div>
 
-      {/* Cartão de Identificação Principal */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
         <div className="flex flex-col md:flex-row items-start md:items-center gap-5 pb-6 border-b border-slate-100">
           <div className="w-16 h-16 rounded-2xl bg-[#006633] text-white font-black text-xl flex items-center justify-center shrink-0 shadow-md">
@@ -106,7 +104,6 @@ export function DadosAlunoView({ onOpenDeclaracao, onOpenBoletim }: DadosAlunoVi
           </div>
         </div>
 
-        {/* Grade de Informações Cadastrais */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 pt-6">
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
@@ -182,7 +179,6 @@ export function DadosAlunoView({ onOpenDeclaracao, onOpenBoletim }: DadosAlunoVi
         </div>
       </div>
 
-      {/* Integralização Curricular e Progresso */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
@@ -220,7 +216,6 @@ export function DadosAlunoView({ onOpenDeclaracao, onOpenBoletim }: DadosAlunoVi
           </div>
         </div>
 
-        {/* Estrutura de Gestão Acadêmica */}
         <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-3.5">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <Building className="w-4 h-4 text-[#006633]" />
@@ -248,7 +243,6 @@ export function DadosAlunoView({ onOpenDeclaracao, onOpenBoletim }: DadosAlunoVi
         </div>
       </div>
 
-      {/* Documentos Pessoais Arquivados */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs">
         <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-[#006633]" />

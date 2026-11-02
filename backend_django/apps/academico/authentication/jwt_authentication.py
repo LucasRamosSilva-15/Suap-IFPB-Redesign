@@ -13,7 +13,6 @@ from rest_framework.request import Request
 from apps.academico.models import Aluno
 from apps.academico.authentication.jwt_service import JWTService
 
-
 class AlunoAutenticado(AnonymousUser):
     """
     Wrapper para manter compatibilidade com o ecossistema de autenticação do Django,
@@ -38,7 +37,6 @@ class AlunoAutenticado(AnonymousUser):
 
     def __str__(self) -> str:
         return f"AlunoAutenticado({self.matricula} - {self.nome})"
-
 
 class JWTAuthentication(BaseAuthentication):
     """

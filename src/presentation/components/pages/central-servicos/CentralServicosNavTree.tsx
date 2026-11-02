@@ -23,7 +23,6 @@ export function CentralServicosNavTree({
 
   return (
     <div className="w-full bg-[#0b3820] text-emerald-50 rounded-2xl p-4 sm:p-5 border border-[#0e4827] shadow-xl overflow-hidden">
-      {/* Título Principal com Ícone em Paleta Verde SUAP */}
       <div className="flex items-center gap-2.5 pb-4 border-b border-[#062413] mb-3">
         <motion.div
           whileHover={{ rotate: 90 }}
@@ -37,7 +36,6 @@ export function CentralServicosNavTree({
         </h2>
       </div>
 
-      {/* Subitens da Central de Serviços */}
       <div className="space-y-1 text-xs">
         {items.map((item) => {
           const isActive = activeId === item.id;
@@ -55,7 +53,6 @@ export function CentralServicosNavTree({
                   : 'text-emerald-200/80 hover:text-white hover:bg-[#0e4827]/60'
               }`}
             >
-              {/* Ponto (bullet) único à esquerda */}
               <div className="flex items-center gap-2.5">
                 <span
                   className={`w-1.5 h-1.5 rounded-full shrink-0 transition-all ${

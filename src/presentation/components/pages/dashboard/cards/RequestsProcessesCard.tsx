@@ -60,7 +60,6 @@ export function RequestsProcessesCard({
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
       <div>
-        {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
@@ -87,7 +86,6 @@ export function RequestsProcessesCard({
           </motion.button>
         </div>
 
-        {/* Botões Rápidos de Solicitação com Micro-Interações (+ Justificativa de falta / + Aproveitamento de estudo) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-4 pb-3">
           <motion.button
             whileHover={{ scale: 1.015, y: -1 }}
@@ -126,7 +124,6 @@ export function RequestsProcessesCard({
           </motion.button>
         </div>
 
-        {/* Lista de Requerimentos Ativos */}
         <div className="py-2 space-y-2.5">
           <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
             Processos em Andamento
@@ -164,7 +161,6 @@ export function RequestsProcessesCard({
         </div>
       </div>
 
-      {/* Rodapé */}
       <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
         <button
           onClick={() => alert('Visualizando histórico de todos os processos eletrônicos protocolados.')}

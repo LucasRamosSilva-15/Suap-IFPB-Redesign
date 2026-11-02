@@ -6,7 +6,6 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 from apps.academico.models import Aluno, Curso
 
-
 class AuthAPITests(APITestCase):
     def setUp(self):
         self.curso = Curso.objects.create(
@@ -122,7 +121,7 @@ class AuthAPITests(APITestCase):
         self.assertEqual(response.data["usuario"]["matricula"], "20251014040111")
 
     def test_me_sem_token_retorna_401(self):
-        self.client.credentials()  # Remove credenciais
+        self.client.credentials()
         response = self.client.get("/api/auth/me")
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 

@@ -91,7 +91,6 @@ export function DocumentosEletronicosView({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 overflow-hidden">
-      {/* Topo: Título & Sub-Abas (Cadastros, Dashboard, Documentos, Minhas Permissões) */}
       <div className="pb-4 border-b border-slate-200 space-y-4">
         <div>
           <div className="flex items-center gap-2">
@@ -107,7 +106,6 @@ export function DocumentosEletronicosView({
           </p>
         </div>
 
-        {/* 4 Abas Acomodadas Perfeitamente Dentro dos Limites do Card */}
         <div className="w-fit max-w-full overflow-x-auto [scrollbar-width:none] bg-slate-100 p-1 rounded-xl border border-slate-200">
           <div className="flex items-center gap-1 sm:gap-1.5 min-w-max">
             {(
@@ -145,10 +143,8 @@ export function DocumentosEletronicosView({
         </div>
       </div>
 
-      {/* Conteúdo da Sub-Aba Ativa */}
       {subTab === 'documentos' && (
         <div className="space-y-4">
-          {/* Barra de Ações: Busca & Novo Documento */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
             <div className="relative flex-1 max-w-md">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -173,7 +169,6 @@ export function DocumentosEletronicosView({
             </motion.button>
           </div>
 
-          {/* Tabela de Documentos Eletrônicos */}
           <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
             <table className="w-full text-left text-xs border-collapse min-w-[780px]">
               <thead>

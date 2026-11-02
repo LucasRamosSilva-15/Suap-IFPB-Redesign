@@ -34,7 +34,6 @@ export default function PerfilPage() {
   const [collapsed, setCollapsed] = useState(false);
   const [activeTab, setActiveTab] = useState('dados-pessoais');
 
-  // Modais
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -51,7 +50,6 @@ export default function PerfilPage() {
     });
   }, []);
 
-  // Atalho de Teclado Global: Ctrl+K / Cmd+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -65,7 +63,6 @@ export default function PerfilPage() {
 
   return (
     <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex">
-      {/* Sidebar */}
       <DashboardSidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed(!collapsed)}
@@ -75,13 +72,11 @@ export default function PerfilPage() {
         }}
       />
 
-      {/* Conteúdo Principal */}
       <div
         className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out ${
           collapsed ? 'ml-20' : 'ml-64'
         }`}
       >
-        {/* Topbar */}
         <DashboardTopbar
           collapsed={collapsed}
           onOpenNotifications={() => setIsNotificationsOpen(true)}
@@ -89,20 +84,17 @@ export default function PerfilPage() {
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
         />
 
-        {/* Main Content */}
         <motion.main
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"
         >
-          {/* Card Hero com Foto e Metadados do Aluno */}
           <ProfileHeaderCard
             onEdit={() => setIsEditModalOpen(true)}
             onPrint={() => window.print()}
           />
 
-          {/* Navegação por Abas do SUAP */}
           <ProfileTabsNav
             activeTab={activeTab}
             onTabChange={(tab) => {
@@ -114,7 +106,6 @@ export default function PerfilPage() {
             }}
           />
 
-          {/* Conteúdo da Aba Ativa */}
           <AnimatePresence mode="wait">
             {activeTab === 'dados-pessoais' ? (
               <motion.div
@@ -125,19 +116,14 @@ export default function PerfilPage() {
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-6"
               >
-                {/* 1. Dados Gerais */}
                 <DadosGeraisCard />
 
-                {/* 2. Dados Familiares */}
                 <DadosFamiliaresCard />
 
-                {/* 3. Documentos */}
                 <DocumentosCard />
 
-                {/* 4. Contato & Endereço */}
                 <ContatoCard />
 
-                {/* 5. Dados Escolares Anteriores */}
                 <DadosEscolaresAnterioresCard />
               </motion.div>
             ) : activeTab === 'boletins' ? (
@@ -222,7 +208,6 @@ export default function PerfilPage() {
           </AnimatePresence>
         </motion.main>
 
-        {/* Rodapé Institucional */}
         <footer className="border-t border-slate-200 bg-white py-6 px-4 sm:px-8 text-xs text-slate-500 mt-auto">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
@@ -246,7 +231,6 @@ export default function PerfilPage() {
         </footer>
       </div>
 
-      {/* Modais */}
       <EditProfileModal
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}

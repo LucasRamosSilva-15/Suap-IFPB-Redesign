@@ -14,7 +14,6 @@ from rest_framework.views import APIView
 from apps.academico.serializers import LoginSerializer, RegisterSerializer
 from apps.academico.services import AuthService
 
-
 class LoginView(APIView):
     """
     POST /api/auth/login
@@ -34,7 +33,6 @@ class LoginView(APIView):
             return Response(resultado, status=status.HTTP_200_OK)
         except AuthenticationFailed as exc:
             return Response({"error": str(exc.detail)}, status=status.HTTP_401_UNAUTHORIZED)
-
 
 class RegisterView(APIView):
     """
@@ -58,7 +56,6 @@ class RegisterView(APIView):
         )
         return Response(resultado, status=status.HTTP_201_CREATED)
 
-
 class MeView(APIView):
     """
     GET /api/auth/me
@@ -75,7 +72,6 @@ class MeView(APIView):
             "message": "Autenticado",
             "usuario": AuthService.formatar_usuario_dto(aluno)
         }, status=status.HTTP_200_OK)
-
 
 class StatusView(APIView):
     """

@@ -62,7 +62,6 @@ export function DashboardSidebar({
         collapsed ? 'w-20' : 'w-64'
       }`}
     >
-      {/* Topo do Sidebar: Logo SUAP IFPB & Botão Recolher */}
       <div className="h-16 flex items-center justify-between px-4 border-b border-[#062413] bg-[#082d19]">
         {!collapsed && (
           <div className="flex items-center gap-3">
@@ -100,7 +99,6 @@ export function DashboardSidebar({
           </div>
         )}
 
-        {/* Botão de Toggle Expand/Collapse */}
         <button
           onClick={onToggleCollapse}
           className={`p-1.5 rounded-lg text-emerald-200/80 hover:text-white hover:bg-[#0e4827] transition-colors cursor-pointer ${
@@ -112,7 +110,6 @@ export function DashboardSidebar({
         </button>
       </div>
 
-      {/* Card do Usuário Logado com Link Direto para o Perfil */}
       <Link
         href="/dashboard/perfil"
         className="p-3 border-b border-[#062413] bg-[#082d19]/80 hover:bg-[#072716] transition-colors block group cursor-pointer"
@@ -149,7 +146,6 @@ export function DashboardSidebar({
         </div>
       </Link>
 
-      {/* Campo de Busca de Menus Institucional */}
       {!collapsed && (
         <div className="px-3 pt-3 pb-2">
           <div className="relative">
@@ -165,7 +161,6 @@ export function DashboardSidebar({
         </div>
       )}
 
-      {/* Lista de Navegação Principal */}
       <div className="flex-1 overflow-y-auto px-2 py-2 space-y-1 custom-scrollbar">
         {filteredItems.map((item) => {
           const Icon = item.icon;
@@ -236,7 +231,6 @@ export function DashboardSidebar({
         )}
       </div>
 
-      {/* Widget de Sessão Segura Institucional */}
       {!collapsed && (
         <div className="mx-3 mb-2 p-2.5 rounded-xl bg-[#082d19]/80 border border-[#0e4827] text-[11px] text-emerald-200/80 flex items-center gap-2">
           <Clock className="w-4 h-4 text-emerald-300 shrink-0" />
@@ -247,7 +241,6 @@ export function DashboardSidebar({
         </div>
       )}
 
-      {/* Rodapé do Sidebar: Sair do Sistema */}
       <div className="p-2 border-t border-[#062413] bg-[#072615]/70">
         <Link
           href="/"

@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import { BookOpen, Clock, RefreshCw, FileText, ExternalLink, ShieldCheck } from 'lucide-react';
 
 export function SystemManualsAndSessionCard() {
-  const [minutesRemaining, setMinutesRemaining] = useState(238); // ~4 horas
+  const [minutesRemaining, setMinutesRemaining] = useState(238);
   const [isRenewing, setIsRenewing] = useState(false);
 
   const handleRenewSession = () => {
@@ -23,7 +23,6 @@ export function SystemManualsAndSessionCard() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
       <div>
-        {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <motion.div
@@ -44,9 +43,7 @@ export function SystemManualsAndSessionCard() {
           </div>
         </div>
 
-        {/* 2 Colunas Internas: Manuais e Widget de Logout Automático */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
-          {/* Manuais */}
           <div className="space-y-2">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
               Manuais & Tutoriais
@@ -95,7 +92,6 @@ export function SystemManualsAndSessionCard() {
             </motion.a>
           </div>
 
-          {/* Widget de Logout Automático */}
           <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between text-center">
             <div>
               <motion.div

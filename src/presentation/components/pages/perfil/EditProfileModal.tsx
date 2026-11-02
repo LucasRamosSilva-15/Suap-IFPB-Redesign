@@ -39,7 +39,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -48,7 +47,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
           />
 
-          {/* Modal Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -56,7 +54,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
             transition={{ type: 'spring', damping: 25, stiffness: 260 }}
             className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10 flex flex-col"
           >
-            {/* Header */}
             <div className="p-5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#006633] flex items-center justify-center font-bold">
@@ -80,7 +77,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
               </button>
             </div>
 
-            {/* Sucesso */}
             {success ? (
               <div className="p-8 text-center space-y-3">
                 <div className="w-12 h-12 rounded-full bg-emerald-100 text-[#006633] flex items-center justify-center mx-auto animate-in zoom-in-75">
@@ -95,7 +91,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="p-6 space-y-4">
-                {/* E-mail Pessoal */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     E-mail Pessoal de Notificações
@@ -112,7 +107,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
                   </div>
                 </div>
 
-                {/* Telefones */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -143,7 +137,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
                   </div>
                 </div>
 
-                {/* Contato de Emergência e Tipo Sanguíneo */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
@@ -179,7 +172,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
                   </div>
                 </div>
 
-                {/* Aviso sobre dados civis oficiais */}
                 <div className="p-3 bg-amber-50 rounded-xl border border-amber-200/80 text-[11px] text-amber-800 flex items-start gap-2">
                   <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span>
@@ -187,7 +179,6 @@ export function EditProfileModal({ isOpen, onClose, onSaved }: EditProfileModalP
                   </span>
                 </div>
 
-                {/* Ações */}
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
                   <motion.button
                     whileHover={{ scale: 1.02 }}

@@ -74,7 +74,6 @@ export function ProjetosFinaisView() {
 
   return (
     <div className="space-y-6">
-      {/* Alerta Sucesso */}
       <AnimatePresence>
         {uploadSucesso && (
           <motion.div
@@ -89,7 +88,6 @@ export function ProjetosFinaisView() {
         )}
       </AnimatePresence>
 
-      {/* Header do Módulo */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -117,7 +115,6 @@ export function ProjetosFinaisView() {
         </motion.button>
       </div>
 
-      {/* Cartão de Apresentação do Projeto */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs space-y-6">
         <div className="space-y-2 pb-6 border-b border-slate-100">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -140,7 +137,6 @@ export function ProjetosFinaisView() {
           )}
         </div>
 
-        {/* Detalhes de Orientação e Linha de Pesquisa */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
@@ -172,7 +168,6 @@ export function ProjetosFinaisView() {
           </div>
         </div>
 
-        {/* Banca Examinadora */}
         <div className="space-y-3 pt-2">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <Users className="w-4 h-4 text-[#006633]" />
@@ -197,7 +192,6 @@ export function ProjetosFinaisView() {
           </div>
         </div>
 
-        {/* Agendamento de Defesa */}
         <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-50 to-emerald-100/40 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
@@ -216,7 +210,6 @@ export function ProjetosFinaisView() {
           </span>
         </div>
 
-        {/* Histórico de Arquivos e Versões Submetidas */}
         <div className="space-y-3 pt-2">
           <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
             <BookMarked className="w-4 h-4 text-[#006633]" />
@@ -254,7 +247,6 @@ export function ProjetosFinaisView() {
         </div>
       </div>
 
-      {/* Modal Upload */}
       <AnimatePresence>
         {isUploadModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">

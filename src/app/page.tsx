@@ -22,7 +22,6 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex flex-col selection:bg-[#006633] selection:text-white">
-      {/* Barra Governamental / Institucional no Topo */}
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -48,7 +47,6 @@ export default function Home() {
         </div>
       </motion.div>
 
-      {/* Header Institucional IFPB */}
       <motion.header
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -59,7 +57,6 @@ export default function Home() {
           <BrandLogo size="sm" />
 
           <div className="flex items-center gap-3 sm:gap-4">
-            {/* Status do Sistema com Pulse Suave */}
             <div className="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-bold text-[#006633] shadow-2xs">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -68,7 +65,6 @@ export default function Home() {
               <span>Sistemas SUAP Online</span>
             </div>
 
-            {/* Link Portal IFPB */}
             <motion.a
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -82,7 +78,6 @@ export default function Home() {
               <ExternalLink className="w-3 h-3 text-slate-400" />
             </motion.a>
 
-            {/* Ajuda */}
             <motion.a
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -100,10 +95,8 @@ export default function Home() {
         </div>
       </motion.header>
 
-      {/* Seção Principal / Hero com Card de Login */}
       <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-12 sm:py-16">
         <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
-          {/* Logo e Título Hero Orquestrado */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -116,12 +109,10 @@ export default function Home() {
             </p>
           </motion.div>
 
-          {/* Card Central com Entrada Dinâmica e Sombra Multicamada */}
           <div className="w-full flex justify-center">
             <AuthCard />
           </div>
 
-          {/* Âncora com Microinteração para Serviços Públicos */}
           <motion.button
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -142,12 +133,10 @@ export default function Home() {
         </div>
       </main>
 
-      {/* Seção Inferior: Serviços de Acesso Público */}
       <div className="border-t border-slate-200/90 bg-white/70 backdrop-blur-xs">
         <PublicServicesSection />
       </div>
 
-      {/* Rodapé Institucional */}
       <footer className="border-t border-slate-200 bg-slate-100 py-8 px-4 sm:px-6 text-center text-xs text-slate-600">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-slate-600 font-medium">

@@ -25,7 +25,6 @@ export function VirtualEnvironmentsCard() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
       <div>
-        {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
@@ -45,9 +44,7 @@ export function VirtualEnvironmentsCard() {
           </span>
         </div>
 
-        {/* 2 Blocos: Google Sala de Aula & Moodle */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
-          {/* Card Google Classroom */}
           <motion.div
             whileHover={{ y: -4, scale: 1.015 }}
             transition={{ duration: 0.2 }}
@@ -70,7 +67,6 @@ export function VirtualEnvironmentsCard() {
                 Acesse suas turmas, materiais de aula e entregue trabalhos com sua conta Google for Education.
               </p>
 
-              {/* Box de E-mail Acadêmico com Copiar */}
               <div className="mt-3 p-2 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-2 shadow-2xs">
                 <div className="flex items-center gap-1.5 min-w-0">
                   <Mail className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -108,7 +104,6 @@ export function VirtualEnvironmentsCard() {
             </motion.a>
           </motion.div>
 
-          {/* Card Moodle IFPB */}
           <motion.div
             whileHover={{ y: -4, scale: 1.015 }}
             transition={{ duration: 0.2 }}

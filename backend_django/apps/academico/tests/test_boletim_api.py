@@ -6,7 +6,6 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 from apps.academico.models import Curso, Disciplina, Aluno, MatriculaDisciplina
 
-
 class BoletimAPITests(APITestCase):
     def setUp(self):
         self.curso = Curso.objects.create(
@@ -40,7 +39,6 @@ class BoletimAPITests(APITestCase):
             curso=self.curso,
         )
 
-        # Matrícula 1: Aprovada por Média (80 e 90, 4 faltas em 80 aulas = 95% frequência)
         self.m1 = MatriculaDisciplina.objects.create(
             aluno=self.aluno,
             disciplina=self.d1,
@@ -51,7 +49,6 @@ class BoletimAPITests(APITestCase):
             faltas=4,
         )
 
-        # Matrícula 2: Em Risco de Faltas (60 aulas -> 25% = 15 faltas permitidas; aluna tem 14 faltas!)
         self.m2 = MatriculaDisciplina.objects.create(
             aluno=self.aluno,
             disciplina=self.d2,
@@ -68,20 +65,17 @@ class BoletimAPITests(APITestCase):
         self.assertEqual(response.data["alunoId"], str(self.aluno.id))
         self.assertEqual(len(response.data["disciplinas"]), 2)
 
-        # Validação Disciplina 1
         d1_dto = next(d for d in response.data["disciplinas"] if d["disciplinaId"] == str(self.d1.id))
         self.assertEqual(d1_dto["mediaParcial"], 85.0)
         self.assertEqual(d1_dto["percentualFrequencia"], 95.0)
         self.assertFalse(d1_dto["estaEmRiscoFaltas"])
         self.assertEqual(d1_dto["situacao"], "Aprovado por Média")
 
-        # Validação Disciplina 2 (Regra dos 25% de faltas acionada)
         d2_dto = next(d for d in response.data["disciplinas"] if d["disciplinaId"] == str(self.d2.id))
         self.assertEqual(d2_dto["limiteMaximoFaltas"], 15)
         self.assertEqual(d2_dto["faltasRestantes"], 1)
         self.assertTrue(d2_dto["estaEmRiscoFaltas"])
 
-        # Resumo Estatístico do Período
         resumo = response.data["resumo"]
         self.assertEqual(resumo["totalDisciplinas"], 2)
         self.assertEqual(resumo["aprovadas"], 1)

@@ -60,7 +60,6 @@ export function QuickDocumentsCard({
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
       <div>
-        {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
@@ -80,7 +79,6 @@ export function QuickDocumentsCard({
           </span>
         </div>
 
-        {/* Grade de 4 Documentos com Micro-Animações */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-4">
           {documents.map((doc) => {
             const Icon = doc.icon;
@@ -121,7 +119,6 @@ export function QuickDocumentsCard({
         </div>
       </div>
 
-      {/* Dica de Autenticidade */}
       <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
         <span>Assinatura eletrônica em conformidade com ICP-Brasil</span>
         <button

@@ -30,8 +30,6 @@ export async function loginUser(payload: LoginPayload) {
 
     return data;
   } catch (error: any) {
-    // Caso o servidor backend não esteja ligado na porta 3001 durante a navegação direta do front,
-    // garantimos uma validação de demonstração transparente para testes imediatos:
     if (
       payload.identificador === '20241014040001' ||
       payload.identificador === 'lucas.ramos@academico.ifpb.edu.br'
@@ -73,7 +71,6 @@ export async function registerUser(payload: RegisterPayload) {
 
     return data;
   } catch (error: any) {
-    // Simulação de sucesso offline caso a porta 3001 esteja offline
     if (error.message.includes('fetch failed') || error.message.includes('Failed to fetch')) {
       return {
         token: 'demo-token-created',
@@ -99,11 +96,8 @@ export async function getBoletimAluno(matricula: string) {
     if (res.ok) {
       return await res.json();
     }
-  } catch (e) {
-    // fallback
-  }
+  } catch (e) {}
 
-  // Dados completos e autênticos para demonstração
   return {
     aluno: {
       matricula: '20241014040001',
@@ -191,9 +185,7 @@ export async function getRequerimentosAluno(matricula: string) {
       const data = await res.json();
       return Array.isArray(data) ? data : (data.results || []);
     }
-  } catch (e) {
-    // fallback
-  }
+  } catch (e) {}
 
   return [
     {

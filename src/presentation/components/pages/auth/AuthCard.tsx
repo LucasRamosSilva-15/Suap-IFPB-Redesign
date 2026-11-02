@@ -29,13 +29,11 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
 
-  // Form de Login
   const [identificador, setIdentificador] = useState('');
   const [senha, setSenha] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [lembrarUsuario, setLembrarUsuario] = useState(true);
 
-  // Form de Registro / Primeiro Acesso
   const [regMatricula, setRegMatricula] = useState('');
   const [regNome, setRegNome] = useState('');
   const [regEmail, setRegEmail] = useState('');
@@ -44,13 +42,11 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
   const [regSenha, setRegSenha] = useState('');
   const [showRegPassword, setShowRegPassword] = useState(false);
 
-  // Estados de Operação
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [loggedUser, setLoggedUser] = useState<any | null>(null);
 
-  // Preenchimento com Credenciais de Teste
   const fillDemoCredentials = () => {
     setActiveTab('login');
     setIdentificador('20241014040001');
@@ -60,7 +56,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
     setTimeout(() => setSuccessMessage(null), 3000);
   };
 
-  // Medidor de Força da Senha
   const calculatePasswordStrength = (pass: string) => {
     if (!pass) return 0;
     let score = 0;
@@ -73,7 +68,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
 
   const passwordStrength = calculatePasswordStrength(regSenha);
 
-  // Handler de Login
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
@@ -99,7 +93,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
     }
   };
 
-  // Handler de Registro
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
@@ -129,7 +122,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
     }
   };
 
-  // Se já autenticado no protótipo, exibe card institucional com animação rica
   if (loggedUser) {
     return (
       <motion.div
@@ -200,14 +192,12 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
 
   return (
     <div className="w-full max-w-md mx-auto">
-      {/* Card Principal com Animação de Entrada e Sombra Elevada */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="relative rounded-3xl bg-white border border-slate-200/90 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.08),0_4px_16px_-2px_rgba(0,0,0,0.04)] p-6 sm:p-8"
       >
-        {/* Abas Alternáveis com Mola Spring Fluida */}
         <div className="relative flex rounded-xl bg-slate-100/90 p-1 mb-6 border border-slate-200/80 shadow-inner">
           <button
             type="button"
@@ -250,7 +240,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
           </button>
         </div>
 
-        {/* Mensagens de Alerta com Animação Fluida */}
         <AnimatePresence mode="wait">
           {errorMessage && (
             <motion.div
@@ -279,7 +268,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
           )}
         </AnimatePresence>
 
-        {/* Conteúdo da Aba: LOGIN com Animação Deslizante */}
         <AnimatePresence mode="wait" initial={false}>
           {activeTab === 'login' ? (
             <motion.form
@@ -371,7 +359,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                 </label>
               </div>
 
-              {/* Botão de Ação com Microinteração Tátil */}
               <motion.button
                 whileHover={{ scale: 1.015, y: -1 }}
                 whileTap={{ scale: 0.985 }}
@@ -393,7 +380,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               </motion.button>
             </motion.form>
           ) : (
-            /* Conteúdo da Aba: REGISTRO / PRIMEIRO ACESSO */
             <motion.form
               key="register-form"
               initial={{ opacity: 0, x: 12 }}
@@ -606,7 +592,6 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
           )}
         </AnimatePresence>
 
-        {/* Atalhos Demo com Elevação Suave e Hover Spring */}
         <div className="mt-6 pt-5 border-t border-slate-200 space-y-2">
           <motion.button
             whileHover={{ scale: 1.015, y: -1 }}

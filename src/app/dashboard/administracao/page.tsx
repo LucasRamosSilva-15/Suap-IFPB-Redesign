@@ -30,7 +30,6 @@ export default function AdministracaoPage() {
   const [collapsed, setCollapsed] = useState(false);
   const [activeSection, setActiveSection] = useState<AdminSubmenuId>('boletins');
 
-  // Modais
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isBoletimOpen, setIsBoletimOpen] = useState(false);
@@ -46,7 +45,6 @@ export default function AdministracaoPage() {
     });
   }, []);
 
-  // Atalho de Teclado Global: Ctrl+K / Cmd+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -60,7 +58,6 @@ export default function AdministracaoPage() {
 
   return (
     <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex">
-      {/* Sidebar do SUAP */}
       <DashboardSidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed(!collapsed)}
@@ -71,13 +68,11 @@ export default function AdministracaoPage() {
         }}
       />
 
-      {/* Conteúdo Principal */}
       <div
         className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out ${
           collapsed ? 'ml-20' : 'ml-64'
         }`}
       >
-        {/* Topbar */}
         <DashboardTopbar
           collapsed={collapsed}
           onOpenNotifications={() => setIsNotificationsOpen(true)}
@@ -85,14 +80,12 @@ export default function AdministracaoPage() {
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
         />
 
-        {/* Main Content com Animação Orquestrada */}
         <motion.main
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"
         >
-          {/* Header Card de Administração */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -128,7 +121,6 @@ export default function AdministracaoPage() {
                 </div>
               </div>
 
-              {/* Ações Rápidas */}
               <div className="flex items-center gap-2 shrink-0">
                 <motion.button
                   whileHover={{ scale: 1.03, y: -1 }}
@@ -155,12 +147,9 @@ export default function AdministracaoPage() {
             </div>
           </motion.div>
 
-          {/* Bento Grid Stats */}
           <AdministracaoStatsCards />
 
-          {/* Layout Principal em 2 Colunas: Menu Tree Oficial (à esquerda) + Visualização do Módulo (à direita) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Coluna da Esquerda: Menu Tree idêntico à imagem enviada */}
             <div className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20">
               <AdministracaoNavTree
                 activeId={activeSection}
@@ -168,7 +157,6 @@ export default function AdministracaoPage() {
               />
             </div>
 
-            {/* Coluna da Direita: Módulo Ativo com Transições Fluidas */}
             <div className="lg:col-span-8 xl:col-span-9">
               <AnimatePresence mode="wait">
                 {activeSection === 'boletins' || activeSection === 'boletins-programados' ? (
@@ -240,7 +228,6 @@ export default function AdministracaoPage() {
           </div>
         </motion.main>
 
-        {/* Rodapé Institucional */}
         <footer className="border-t border-slate-200 bg-white py-6 px-4 sm:px-8 text-xs text-slate-500 mt-auto">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
@@ -264,7 +251,6 @@ export default function AdministracaoPage() {
         </footer>
       </div>
 
-      {/* Modais Globais */}
       <CommandPaletteModal
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}

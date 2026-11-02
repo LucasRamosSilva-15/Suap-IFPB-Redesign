@@ -32,7 +32,6 @@ interface TreeSection {
 }
 
 export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTreeProps) {
-  // Estado para controlar quais seções estão abertas (por padrão, todas abertas como no print)
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     'boletins-servico': true,
     cadastros: true,
@@ -89,7 +88,6 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
 
   return (
     <div className="w-full bg-[#0b3820] text-emerald-50 rounded-2xl p-4 sm:p-5 border border-[#0e4827] shadow-xl overflow-hidden">
-      {/* Título Principal com Ícone Segmentado em Paleta Verde SUAP */}
       <div className="flex items-center gap-2.5 pb-4 border-b border-[#062413] mb-3">
         <motion.div
           whileHover={{ rotate: 90 }}
@@ -103,7 +101,6 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
         </h2>
       </div>
 
-      {/* Árvore Hierárquica em Verde Institucional */}
       <div className="space-y-1.5 text-xs">
         {sections.map((section) => {
           const isOpen = openSections[section.id] ?? true;
@@ -111,7 +108,6 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
 
           return (
             <div key={section.id} className="border-b border-[#062413]/70 pb-2 last:border-b-0 last:pb-0">
-              {/* Botão do Cabeçalho da Seção com Chevron */}
               <button
                 type="button"
                 onClick={() => toggleSection(section.id)}
@@ -130,7 +126,6 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
                 </div>
               </button>
 
-              {/* Subitens colapsáveis com AnimatePresence */}
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
@@ -157,7 +152,6 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
                               : 'text-emerald-200/80 hover:text-white hover:bg-[#0e4827]/60'
                           }`}
                         >
-                          {/* Apenas um ponto (bullet) à esquerda padronizado em todos os itens */}
                           <div className="flex items-center gap-2.5">
                             <span
                               className={`w-1.5 h-1.5 rounded-full shrink-0 transition-all ${

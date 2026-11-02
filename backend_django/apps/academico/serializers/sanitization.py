@@ -8,7 +8,6 @@ import html
 import re
 from typing import Optional
 
-
 def sanitizar_string(valor: Optional[str]) -> str:
     """
     Remove tags HTML perigosas, scripts inline e normaliza caracteres especiais.
@@ -19,14 +18,11 @@ def sanitizar_string(valor: Optional[str]) -> str:
     if not isinstance(valor, str):
         valor = str(valor)
 
-    # 1. Strip whitespace
     texto_limpo = valor.strip()
 
-    # 2. Remover tags <script> e eventos onerror/onclick/etc.
     texto_limpo = re.sub(r'<script.*?>.*?</script>', '', texto_limpo, flags=re.IGNORECASE | re.DOTALL)
-    texto_limpo = re.sub(r'<[^>]*>', '', texto_limpo)  # Remove qualquer tag HTML
+    texto_limpo = re.sub(r'<[^>]*>', '', texto_limpo)
 
-    # 3. Escapar entidades HTML perigosas
     texto_limpo = html.escape(texto_limpo)
 
     return texto_limpo

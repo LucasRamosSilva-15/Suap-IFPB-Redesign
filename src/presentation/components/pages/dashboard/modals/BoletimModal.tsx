@@ -21,7 +21,6 @@ export function BoletimModal({ isOpen, onClose }: BoletimModalProps) {
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -30,7 +29,6 @@ export function BoletimModal({ isOpen, onClose }: BoletimModalProps) {
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
           />
 
-          {/* Modal Card Expansivo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -38,7 +36,6 @@ export function BoletimModal({ isOpen, onClose }: BoletimModalProps) {
             transition={{ type: 'spring', damping: 25, stiffness: 260 }}
             className="relative w-full max-w-6xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10 flex flex-col max-h-[92vh]"
           >
-            {/* Header da Barra do Modal */}
             <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/90 flex items-center justify-between no-print shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#006633] flex items-center justify-center font-bold">
@@ -71,9 +68,7 @@ export function BoletimModal({ isOpen, onClose }: BoletimModalProps) {
               </div>
             </div>
 
-            {/* Conteúdo com a Tabela e Gráfico das Imagens do SUAP */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 print:p-0 print:m-0">
-              {/* Cabeçalho Formal do Discente */}
               <div className="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <div className="w-11 h-11 relative shrink-0">
@@ -105,10 +100,8 @@ export function BoletimModal({ isOpen, onClose }: BoletimModalProps) {
                 </div>
               </div>
 
-              {/* Tabela Completa e Gráfico das Imagens */}
               <BoletimCompletoView onPrint={handlePrint} />
 
-              {/* Rodapé de Autenticação Digital */}
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span className="flex items-center gap-1.5 font-medium">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#006633]" />

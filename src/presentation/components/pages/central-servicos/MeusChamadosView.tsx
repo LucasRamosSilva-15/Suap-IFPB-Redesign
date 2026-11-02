@@ -27,7 +27,6 @@ interface MeusChamadosViewProps {
 }
 
 export function MeusChamadosView({ onAbrirNovo }: MeusChamadosViewProps) {
-  // Filtros conforme imagem do SUAP
   const [filterId, setFilterId] = useState('');
   const [dataInicio, setDataInicio] = useState('');
   const [dataFim, setDataFim] = useState('');
@@ -35,7 +34,6 @@ export function MeusChamadosView({ onAbrirNovo }: MeusChamadosViewProps) {
   const [papel, setPapel] = useState<'requisitante' | 'interessado' | 'outros' | 'qualquer'>('qualquer');
   const [patrimonio, setPatrimonio] = useState('');
 
-  // Lista com chamados simulados
   const [chamados, setChamados] = useState<ChamadoItem[]>([
     {
       id: 'CHAM-2026-0814',
@@ -70,7 +68,6 @@ export function MeusChamadosView({ onAbrirNovo }: MeusChamadosViewProps) {
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-      {/* Topo Oficial SUAP */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -93,14 +90,12 @@ export function MeusChamadosView({ onAbrirNovo }: MeusChamadosViewProps) {
         </motion.button>
       </div>
 
-      {/* Seção - Filtros (conforme imagem oficial do SUAP) */}
       <div className="space-y-3">
         <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
           <span>- Filtros</span>
         </h3>
 
         <form onSubmit={handleFiltrar} className="p-4 sm:p-5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-4 text-xs">
-          {/* Linha 1: ID, Data Inicial, Data Final, Situação */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
               <label className="block text-[11px] font-semibold text-slate-600 mb-1">
@@ -156,7 +151,6 @@ export function MeusChamadosView({ onAbrirNovo }: MeusChamadosViewProps) {
             </div>
           </div>
 
-          {/* Linha 2: Considerar apenas quando eu for (Radio buttons) */}
           <div className="pt-2 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center gap-3">
             <span className="text-[11px] font-semibold text-slate-600">
               Considerar apenas quando eu for:
@@ -213,7 +207,6 @@ export function MeusChamadosView({ onAbrirNovo }: MeusChamadosViewProps) {
             </div>
           </div>
 
-          {/* Linha 3: Patrimônio e Botão Enviar */}
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2 max-w-xs">
               <label className="text-[11px] font-semibold text-slate-600 shrink-0">
@@ -240,13 +233,11 @@ export function MeusChamadosView({ onAbrirNovo }: MeusChamadosViewProps) {
         </form>
       </div>
 
-      {/* Seção - Meus Chamados (Resultados) */}
       <div className="space-y-3 pt-2">
         <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
           <span>- Meus Chamados</span>
         </h3>
 
-        {/* Alerta Amarelo Oficial SUAP quando a busca não retorna itens ou lista vazia */}
         {filteredChamados.length === 0 ? (
           <div className="p-3.5 rounded-xl bg-[#fcf8e3] border border-[#faebcc] text-[#8a6d3b] text-xs font-medium">
             Nenhum chamado encontrado.

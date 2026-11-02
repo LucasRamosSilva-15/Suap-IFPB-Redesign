@@ -3,7 +3,6 @@
 import re
 from django.core.exceptions import ValidationError
 
-
 def validar_matricula(matricula: str) -> str:
     """Valida se a matrícula institucional atende ao padrão do SUAP/IFPB.
     

@@ -15,7 +15,6 @@ from apps.academico.models import (
     StatusRequerimento,
 )
 
-
 class Command(BaseCommand):
     help = "Popula a base de dados com registros acadêmicos iniciais para paridade com o Node.js."
 
@@ -26,7 +25,6 @@ class Command(BaseCommand):
 
         self.stdout.write("🌱 Populando dados acadêmicos iniciais do IFPB...")
 
-        # 1. Cursos
         tsi = Curso.objects.create(
             codigo="CST-TSI-JP",
             nome="Curso Superior de Tecnologia em Sistemas para Internet",
@@ -45,7 +43,6 @@ class Command(BaseCommand):
             total_periodos=10,
         )
 
-        # 2. Disciplinas
         d1 = Disciplina.objects.create(
             codigo="TSI-POO",
             nome="Programação Orientada a Objetos",
@@ -75,7 +72,6 @@ class Command(BaseCommand):
             curso=tsi,
         )
 
-        # 3. Aluno Protótipo
         aluno = Aluno.objects.create(
             matricula="20241014040001",
             nome="Lucas Ramos",
@@ -91,7 +87,6 @@ class Command(BaseCommand):
         aluno.set_password("senha123")
         aluno.save()
 
-        # 4. Matrículas no Período Letivo Vigente (2026.1)
         MatriculaDisciplina.objects.create(
             aluno=aluno,
             disciplina=d1,
@@ -117,7 +112,7 @@ class Command(BaseCommand):
             nota1=75.0,
             nota2=70.0,
             total_aulas=60,
-            faltas=14,  # Limite é 15 (25% de 60). Aluno tem 14 faltas: está em risco!
+            faltas=14,
         )
         MatriculaDisciplina.objects.create(
             aluno=aluno,
@@ -129,7 +124,6 @@ class Command(BaseCommand):
             faltas=2,
         )
 
-        # 5. Requerimentos
         Requerimento.objects.create(
             protocolo="REQ-2026-104928",
             aluno=aluno,

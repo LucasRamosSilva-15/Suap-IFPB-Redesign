@@ -32,14 +32,12 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 relative overflow-hidden"
     >
-      {/* Gradiente institucional sutil de fundo com pulso suave */}
       <motion.div
         animate={{ scale: [1, 1.08, 1], opacity: [0.6, 0.8, 0.6] }}
         transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
         className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-emerald-100/50 via-teal-50/30 to-transparent pointer-events-none rounded-full blur-3xl -z-0"
       />
 
-      {/* Topo: Breadcrumb / Título do Aluno & Ações */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 relative z-10">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
@@ -60,7 +58,6 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
           </h1>
         </div>
 
-        {/* Botões de Ação estilo SUAP Pro */}
         <div className="flex items-center gap-2 shrink-0">
           <motion.button
             whileHover={{ scale: 1.03, y: -1 }}
@@ -88,9 +85,7 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
         </div>
       </div>
 
-      {/* Corpo Principal: Foto + Metadados Institucionais Oficiais */}
       <div className="pt-6 flex flex-col md:flex-row items-start gap-6 relative z-10">
-        {/* Bloco da Foto do Aluno */}
         <motion.div
           whileHover={{ y: -3 }}
           transition={{ type: 'spring', stiffness: 350, damping: 22 }}
@@ -98,7 +93,6 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
         >
           <div className="relative group cursor-pointer">
             <div className="w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-100 to-slate-200 border-2 border-slate-200 overflow-hidden shadow-sm flex items-center justify-center text-slate-400 group-hover:border-emerald-500 transition-colors">
-              {/* Avatar Estilizado Institucional */}
               <div className="w-full h-full flex flex-col items-center justify-center bg-slate-800 text-white p-2 text-center">
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 5 }}
@@ -124,9 +118,7 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
           </span>
         </motion.div>
 
-        {/* Grade de Metadados Institucionais */}
         <div className="flex-1 w-full space-y-4">
-          {/* Linha 1: Nome, CPF, Matrícula */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <motion.div
               whileHover={{ y: -2, borderColor: 'rgb(16 185 129 / 0.4)' }}
@@ -168,7 +160,6 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
             </motion.div>
           </div>
 
-          {/* Linha 2: Situação, Último Período, Vínculo */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <motion.div
               whileHover={{ y: -2 }}
@@ -205,7 +196,6 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
             </motion.div>
           </div>
 
-          {/* Linha 3: Ingresso, Período de Referência, CRE/CRA */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <motion.div
               whileHover={{ y: -2 }}
@@ -240,7 +230,6 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
             </motion.div>
           </div>
 
-          {/* Linha 4: Curso & Matriz Curricular */}
           <motion.div
             whileHover={{ y: -1.5 }}
             transition={{ duration: 0.2 }}
@@ -260,7 +249,6 @@ export function ProfileHeaderCard({ onEdit, onPrint }: ProfileHeaderCardProps) {
             </div>
           </motion.div>
 
-          {/* Badges Sistêmicos (Situação Sistêmica, Adaptação, Diploma) */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
             <motion.span
               whileHover={{ scale: 1.04 }}

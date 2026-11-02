@@ -6,13 +6,11 @@ from typing import Optional
 from django.db import models
 from ..validators import validar_cpf, validar_matricula
 
-
 class SituacaoAluno(models.TextChoices):
     MATRICULADO = 'Matriculado', 'Matriculado'
     TRANCADO = 'Trancado', 'Trancado'
     FORMADO = 'Formado', 'Formado'
     EVADIDO = 'Evadido', 'Evadido'
-
 
 class Aluno(models.Model):
     """Representa um discente com vínculo acadêmico ativo ou histórico no SUAP."""

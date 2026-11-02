@@ -5,17 +5,16 @@ import { motion } from 'motion/react';
 import { Calendar } from 'lucide-react';
 
 export function AcademicCalendarCard() {
-  const [selectedDay, setSelectedDay] = useState<number | null>(30); // Dia 30 selecionado como hoje
+  const [selectedDay, setSelectedDay] = useState<number | null>(30);
 
-  const emptyPrefixSlots = 4; // Qui = dia 1 (Dom=0, Seg=1, Ter=2, Qua=3, Qui=4)
+  const emptyPrefixSlots = 4;
   const diasLetivos = [1, 2, 5, 6, 7, 8, 9, 13, 14, 15, 16, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30];
-  const feriados = [12]; // N. Sra Aparecida
+  const feriados = [12];
   const totalDias = 31;
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
       <div>
-        {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <motion.div
@@ -40,7 +39,6 @@ export function AcademicCalendarCard() {
           </div>
         </div>
 
-        {/* Grade do Calendário Mensal */}
         <div className="pt-4">
           <div className="grid grid-cols-7 text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
             <span>Dom</span>
@@ -53,12 +51,10 @@ export function AcademicCalendarCard() {
           </div>
 
           <div className="grid grid-cols-7 gap-1 text-xs text-center">
-            {/* Espaços vazios do início do mês */}
             {Array.from({ length: emptyPrefixSlots }).map((_, i) => (
               <div key={`empty-${i}`} className="h-8" />
             ))}
 
-            {/* Dias do mês */}
             {Array.from({ length: totalDias }, (_, i) => i + 1).map((day) => {
               const isLetivo = diasLetivos.includes(day);
               const isFeriado = feriados.includes(day);
@@ -102,7 +98,6 @@ export function AcademicCalendarCard() {
           </div>
         </div>
 
-        {/* Legenda dos Dias */}
         <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
           <div className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded bg-amber-100 border border-amber-300" />

@@ -96,7 +96,6 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 overflow-hidden">
-      {/* Topo: Título & Abas Boletins / Boletins Programados */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
@@ -112,7 +111,6 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
           </p>
         </div>
 
-        {/* Chaveador de Abas */}
         <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
           <motion.button
             whileHover={{ scale: 1.03 }}
@@ -154,7 +152,6 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
         </div>
       </div>
 
-      {/* Busca */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
         <div className="relative flex-1 max-w-md">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -172,7 +169,6 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
         </div>
       </div>
 
-      {/* Lista de Boletins */}
       <div className="space-y-3">
         {filteredBoletins.map((item) => (
           <motion.div
@@ -211,7 +207,6 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
               </div>
             </div>
 
-            {/* Ações */}
             <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
               <motion.button
                 whileHover={{ scale: 1.05 }}

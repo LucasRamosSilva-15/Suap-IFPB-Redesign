@@ -4,13 +4,11 @@ import uuid
 from typing import ClassVar
 from django.db import models
 
-
 class ModalidadeCurso(models.TextChoices):
     SUPERIOR = 'Superior', 'Superior'
     TECNICO_INTEGRADO = 'Técnico Integrado', 'Técnico Integrado'
     SUBSEQUENTE = 'Subsequente', 'Subsequente'
     POS_GRADUACAO = 'Pós-Graduação', 'Pós-Graduação'
-
 
 class Curso(models.Model):
     """Representa a oferta de curso em um campus do Instituto Federal."""

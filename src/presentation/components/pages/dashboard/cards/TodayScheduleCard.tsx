@@ -43,7 +43,6 @@ export function TodayScheduleCard() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
       <div>
-        {/* Cabeçalho do Card */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
@@ -64,7 +63,6 @@ export function TodayScheduleCard() {
           </span>
         </div>
 
-        {/* Lista de Aulas com Micro-Interações Motion */}
         <div className="py-4 space-y-3">
           {aulasHoje.map((aula) => (
             <motion.div
@@ -118,7 +116,6 @@ export function TodayScheduleCard() {
         </div>
       </div>
 
-      {/* Rodapé com botões de acesso */}
       <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-3">
           <Link

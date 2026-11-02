@@ -131,7 +131,6 @@ export function ListarAreasServicoView({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-      {/* Topo Oficial SUAP */}
       <div className="pb-4 border-b border-slate-200 space-y-1">
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
           Listar Áreas do Serviço
@@ -144,7 +143,6 @@ export function ListarAreasServicoView({
         </p>
       </div>
 
-      {/* Busca */}
       <div className="relative max-w-md">
         <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
         <input
@@ -156,7 +154,6 @@ export function ListarAreasServicoView({
         />
       </div>
 
-      {/* Lista Numerada de Áreas de Serviço (conforme o SUAP oficial do print) */}
       <div className="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100 bg-white shadow-2xs">
         {filteredAreas.map((area) => {
           const isFaqOpen = selectedAreaFaq === area.id;
@@ -174,7 +171,6 @@ export function ListarAreasServicoView({
                 className="p-3.5 sm:p-4 flex items-center justify-between gap-3 cursor-pointer group"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  {/* Número indicador estilizado */}
                   <div className="w-6 h-6 rounded-full bg-slate-100 text-slate-600 group-hover:bg-emerald-100 group-hover:text-[#006633] font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
                     {area.id}
                   </div>
@@ -208,7 +204,6 @@ export function ListarAreasServicoView({
                 </div>
               </div>
 
-              {/* Accordion de Perguntas Frequentes quando no modo FAQ */}
               <AnimatePresence>
                 {modo === 'perguntas-frequentes' && isFaqOpen && area.faqs && (
                   <motion.div

@@ -1,7 +1,6 @@
 import { TabTableConfig } from './TabTableView';
 
 export const TAB_CONFIGS: Record<string, TabTableConfig> = {
-  // 1. Atividades Complementares (Badge: 0)
   'atividades-comp': {
     id: 'atividades-comp',
     titulo: 'Atividades Complementares',
@@ -29,7 +28,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     },
   },
 
-  // 2. Aproveitamento de Estudo (Badge: 0)
   'aproveitamento': {
     id: 'aproveitamento',
     titulo: 'Solicitações de Aproveitamento de Estudo',
@@ -51,7 +49,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     mensagemVazio: 'Nenhuma solicitação de aproveitamento de estudos cadastrada.',
   },
 
-  // 3. TCC (Badge: 0)
   'tcc': {
     id: 'tcc',
     titulo: 'Trabalho de Conclusão de Curso (TCC)',
@@ -73,7 +70,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     mensagemVazio: 'Nenhum Trabalho de Conclusão de Curso (TCC) registrado para esta matrícula.',
   },
 
-  // 4. Diplomas / Certificados (Badge: 0)
   'diplomas': {
     id: 'diplomas',
     titulo: 'Diplomas e Certificados Expedidos',
@@ -95,7 +91,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     mensagemVazio: 'Nenhum diploma, certificado ou certidão de conclusão expedido até o momento.',
   },
 
-  // 5. Renovação de Matrícula (Badge: 0)
   'renovacao': {
     id: 'renovacao',
     titulo: 'Pedidos de Renovação de Matrícula',
@@ -116,7 +111,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     mensagemVazio: 'Nenhum pedido de renovação de matrícula cadastrado para o período selecionado.',
   },
 
-  // 6. Estágios e Afins (Badge: 0)
   'estagios': {
     id: 'estagios',
     titulo: 'Estágios e Atividades Profissionais',
@@ -138,7 +132,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     mensagemVazio: 'Nenhum termo de estágio, convênio ou atividade profissional cadastrado.',
   },
 
-  // 7. Requisitos de Conclusão (Badge: 4)
   'requisitos': {
     id: 'requisitos',
     titulo: 'Requisitos para Conclusão de Curso',
@@ -195,7 +188,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     },
   },
 
-  // 8. Orientações TCC (Badge: 1)
   'orientacoes-tcc': {
     id: 'orientacoes-tcc',
     titulo: 'Orientações de TCC Registradas',
@@ -226,7 +218,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     mensagemVazio: 'Nenhuma orientação de TCC cadastrada.',
   },
 
-  // 9. Dados Acadêmicos
   'dados-academicos': {
     id: 'dados-academicos',
     titulo: 'Indicadores e Histórico Acadêmico Institucional',
@@ -274,7 +265,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     mensagemVazio: 'Nenhum indicador acadêmico encontrado.',
   },
 
-  // 10. Histórico
   'historico': {
     id: 'historico',
     titulo: 'Histórico Escolar Analítico',
@@ -336,7 +326,6 @@ export const TAB_CONFIGS: Record<string, TabTableConfig> = {
     },
   },
 
-  // 11. Caracterização Socioeconômica
   'socioeconomica': {
     id: 'socioeconomica',
     titulo: 'Caracterização Socioeconômica e Assistência Estudantil',

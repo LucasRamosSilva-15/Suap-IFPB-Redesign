@@ -53,7 +53,6 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -62,7 +61,6 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
             className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 transition-opacity"
           />
 
-          {/* Drawer Panel */}
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -70,7 +68,6 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
             transition={{ type: 'spring', damping: 25, stiffness: 220 }}
             className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 flex flex-col border-l border-slate-200"
           >
-            {/* Header */}
             <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-emerald-100/80 text-[#006633] flex items-center justify-center">
@@ -90,7 +87,6 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
               </button>
             </div>
 
-            {/* List */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3 divide-y divide-slate-100">
               {notifications.map((item) => {
                 const Icon = item.icon;
@@ -127,7 +123,6 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
               })}
             </div>
 
-            {/* Footer */}
             <div className="p-4 border-t border-slate-200 bg-slate-50 text-center">
               <button
                 onClick={() => alert('Todas as notificações foram marcadas como lidas.')}

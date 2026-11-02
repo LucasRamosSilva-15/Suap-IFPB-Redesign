@@ -39,7 +39,6 @@ export function ProfileTabsNav({ activeTab, onTabChange }: ProfileTabsNavProps) 
       transition={{ duration: 0.3, delay: 0.05 }}
       className="w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-2 sm:p-2.5 overflow-hidden"
     >
-      {/* Abas distribuídas em duas linhas flexíveis e organizadas para nunca cortar itens */}
       <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;

@@ -35,7 +35,6 @@ export function SocialAssistanceCard() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
       <div>
-        {/* Cabeçalho */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
             <motion.div
@@ -59,7 +58,6 @@ export function SocialAssistanceCard() {
           </span>
         </div>
 
-        {/* 3 Ações Principais */}
         <div className="py-4 space-y-3">
           {actions.map((act) => {
             const Icon = act.icon;

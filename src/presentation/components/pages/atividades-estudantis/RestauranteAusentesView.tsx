@@ -21,7 +21,6 @@ export function RestauranteAusentesView({ activeSubmenu = 'ausentes' }: { active
 
   return (
     <div className="space-y-6">
-      {/* 1. Visão Oficial do SUAP (conforme imagem enviada pelo usuário) */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -29,7 +28,6 @@ export function RestauranteAusentesView({ activeSubmenu = 'ausentes' }: { active
           </h2>
         </div>
 
-        {/* Caixa de Aviso Azul Oficial do SUAP */}
         <div className="bg-[#d9edf7] border border-[#bce8f1] text-[#31708f] rounded-xl px-4 py-3 text-xs leading-relaxed flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Info className="w-4 h-4 text-[#31708f] shrink-0" />
@@ -54,7 +52,6 @@ export function RestauranteAusentesView({ activeSubmenu = 'ausentes' }: { active
         </div>
       </div>
 
-      {/* 2. Módulo Acadêmico do Restaurante Universitário (RU) Integrado */}
       {showStudentModule && (
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -79,7 +76,6 @@ export function RestauranteAusentesView({ activeSubmenu = 'ausentes' }: { active
             </div>
           </div>
 
-          {/* Cards de Status */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
               <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block">
@@ -118,7 +114,6 @@ export function RestauranteAusentesView({ activeSubmenu = 'ausentes' }: { active
             </div>
           </div>
 
-          {/* Cardápio do Dia */}
           <div className="p-4 rounded-xl bg-slate-50/70 border border-slate-200 space-y-2">
             <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
               <Calendar className="w-4 h-4 text-[#006633]" />

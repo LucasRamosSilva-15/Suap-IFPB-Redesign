@@ -94,7 +94,6 @@ export function ProcessosEletronicosView({
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 overflow-hidden">
-      {/* Topo: Título & Seletor de Tipo */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
@@ -110,7 +109,6 @@ export function ProcessosEletronicosView({
           </p>
         </div>
 
-        {/* Chaveador de Abas */}
         <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
           <motion.button
             whileHover={{ scale: 1.03 }}
@@ -152,7 +150,6 @@ export function ProcessosEletronicosView({
         </div>
       </div>
 
-      {/* Busca & Novo Processo */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
         <div className="relative flex-1 max-w-md">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -177,7 +174,6 @@ export function ProcessosEletronicosView({
         </motion.button>
       </div>
 
-      {/* Lista de Processos */}
       <div className="space-y-3">
         {filteredItems.map((item) => (
           <motion.div

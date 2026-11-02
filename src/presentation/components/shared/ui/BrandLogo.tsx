@@ -16,7 +16,6 @@ export function BrandLogo({ className = '', size = 'md' }: BrandLogoProps) {
 
   return (
     <div className={`flex items-center gap-3 select-none ${className}`}>
-      {/* Logotipo Oficial do IFPB */}
       <div className="relative flex items-center justify-center p-1 rounded-xl bg-white border border-slate-200/90 shadow-sm shrink-0">
         <Image
           src="/2523928.png"
@@ -28,7 +27,6 @@ export function BrandLogo({ className = '', size = 'md' }: BrandLogoProps) {
         />
       </div>
 
-      {/* Tipografia Institucional SUAP */}
       <div className="flex flex-col text-left">
         <div className="flex items-baseline gap-1.5">
           <span className="font-extrabold tracking-tight text-slate-900 text-2xl sm:text-3xl leading-none">

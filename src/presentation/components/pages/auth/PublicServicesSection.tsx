@@ -27,7 +27,6 @@ interface ServiceItem {
 }
 
 const PUBLIC_SERVICES: ServiceItem[] = [
-  // Acesso
   {
     id: 'resp-conta',
     title: 'Criar Conta do Responsável',
@@ -47,7 +46,6 @@ const PUBLIC_SERVICES: ServiceItem[] = [
     actionText: 'Consultar por CPF',
   },
 
-  // Consultas
   {
     id: 'diploma-digital',
     title: 'Validação de Diploma Digital',
@@ -83,7 +81,6 @@ const PUBLIC_SERVICES: ServiceItem[] = [
     actionText: 'Ver Cursos',
   },
 
-  // Estágios
   {
     id: 'avaliacao-estagio',
     title: 'Avaliação de Estágio Supervisionado',
@@ -94,7 +91,6 @@ const PUBLIC_SERVICES: ServiceItem[] = [
     actionText: 'Acessar Avaliação',
   },
 
-  // Diárias
   {
     id: 'diarias-relatorio',
     title: 'Diárias, Passagens & Prestação de Contas',
@@ -130,7 +126,6 @@ export function PublicServicesSection() {
 
   return (
     <section id="servicos-publicos" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-14">
-      {/* Cabeçalho da seção */}
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -151,7 +146,6 @@ export function PublicServicesSection() {
           Consulte documentos, autentique diplomas, acompanhe processos administrativos ou acesse a área de responsáveis sem precisar de login.
         </p>
 
-        {/* Busca e Filtros com Barra Sem Scrollbar Cinza */}
         <div className="w-full max-w-xl mt-6 flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1 group">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#006633] transition-colors" />
@@ -164,7 +158,6 @@ export function PublicServicesSection() {
             />
           </div>
 
-          {/* Botões de Categoria sem a barra cinza de scroll horizontal */}
           <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap justify-center [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {categories.map((cat) => (
               <motion.button
@@ -185,7 +178,6 @@ export function PublicServicesSection() {
         </div>
       </motion.div>
 
-      {/* Grid com Animação Fluida de Filtro (AnimatePresence popLayout) */}
       <motion.div
         layout
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"
@@ -248,7 +240,6 @@ export function PublicServicesSection() {
         </AnimatePresence>
       </motion.div>
 
-      {/* Fallback de Busca Vazia */}
       {filteredServices.length === 0 && (
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
@@ -271,7 +262,6 @@ export function PublicServicesSection() {
         </motion.div>
       )}
 
-      {/* Modal Interativo com Animação Spring e Backdrop Blur */}
       <AnimatePresence>
         {activeModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">

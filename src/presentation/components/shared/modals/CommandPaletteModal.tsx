@@ -33,12 +33,10 @@ export function CommandPaletteModal({
 }: CommandPaletteModalProps) {
   const [query, setQuery] = useState('');
 
-  // Listener para Ctrl+K ou Cmd+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
-        // Toggle
       }
       if (e.key === 'Escape' && isOpen) {
         onClose();
@@ -151,7 +149,6 @@ export function CommandPaletteModal({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 sm:px-6">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -160,14 +157,12 @@ export function CommandPaletteModal({
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"
           />
 
-          {/* Dialog Container */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}
             className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10"
           >
-            {/* Search Input */}
             <div className="p-4 border-b border-slate-200 flex items-center gap-3 bg-slate-50">
               <Search className="w-5 h-5 text-slate-400" />
               <input
@@ -186,7 +181,6 @@ export function CommandPaletteModal({
               </button>
             </div>
 
-            {/* Results */}
             <div className="max-h-80 overflow-y-auto p-2 space-y-1">
               {filtered.map((item) => {
                 const Icon = item.icon;
@@ -221,7 +215,6 @@ export function CommandPaletteModal({
               )}
             </div>
 
-            {/* Footer */}
             <div className="p-2.5 border-t border-slate-100 bg-slate-50/60 px-4 text-[11px] text-slate-400 flex items-center justify-between">
               <span>Navegue usando o mouse ou teclado</span>
               <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded text-[10px]">ESC para fechar</kbd>

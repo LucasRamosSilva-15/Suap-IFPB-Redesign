@@ -11,7 +11,6 @@ from rest_framework.exceptions import NotFound
 
 from apps.academico.models import Aluno, MatriculaDisciplina
 
-
 class BoletimService:
     """
     Consolidador das notas, faltas e situação acadêmica das disciplinas do aluno.
@@ -23,14 +22,12 @@ class BoletimService:
         Localiza o aluno por UUID ou Matrícula e consolida o boletim do período letivo.
         """
         aluno = None
-        # Verifica se o identificador é um UUID válido
         try:
             val_uuid = uuid.UUID(identificador)
             aluno = Aluno.objects.filter(id=val_uuid).first()
         except (ValueError, TypeError):
             pass
 
-        # Se não encontrou por UUID, busca por matrícula
         if not aluno:
             aluno = Aluno.objects.filter(matricula=identificador).first()
 

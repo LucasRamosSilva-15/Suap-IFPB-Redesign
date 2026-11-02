@@ -10,7 +10,6 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
-
 class TipoRequerimento(models.TextChoices):
     TRANCAMENTO = 'Trancamento de Matrícula', 'Trancamento de Matrícula'
     JUSTIFICATIVA_FALTA = 'Justificativa de Falta', 'Justificativa de Falta'
@@ -19,7 +18,6 @@ class TipoRequerimento(models.TextChoices):
     DECLARACAO_VINCULO = 'Declaração de Vínculo', 'Declaração de Vínculo'
     REVISAO_NOTA = 'Revisão de Nota', 'Revisão de Nota'
 
-
 class StatusRequerimento(models.TextChoices):
     PENDENTE = 'Pendente', 'Pendente'
     EM_ANALISE = 'Em Análise', 'Em Análise'
@@ -27,13 +25,11 @@ class StatusRequerimento(models.TextChoices):
     INDEFERIDO = 'Indeferido', 'Indeferido'
     CANCELADO = 'Cancelado', 'Cancelado'
 
-
 def gerar_novo_protocolo() -> str:
     """Gera um protocolo único no padrão REQ-YYYY-XXXXXX."""
     ano = timezone.now().year
     sufixo = random.randint(100000, 999999)
     return f"REQ-{ano}-{sufixo}"
-
 
 class Requerimento(models.Model):
     """

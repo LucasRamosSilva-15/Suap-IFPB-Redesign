@@ -6,7 +6,6 @@ estabelecendo limites estritos por página.
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 
-
 class StandardResultsSetPagination(PageNumberPagination):
     """
     Paginação padrão com limite máximo para proteção de memória e CPU.

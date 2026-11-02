@@ -56,7 +56,6 @@ export function TabTableView({ config }: TabTableViewProps) {
 
   return (
     <div className="space-y-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs">
-      {/* Cabeçalho do Módulo (Padrão SUAP) */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
         <h2 className="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5">
           <span className="text-slate-400">-</span>
@@ -91,13 +90,11 @@ export function TabTableView({ config }: TabTableViewProps) {
         </div>
       </div>
 
-      {/* Caixa Informativa Azul Oficial SUAP */}
       <div className="bg-[#d9edf7] border border-[#bce8f1] text-[#31708f] rounded-lg px-3 py-2 text-[11px] leading-relaxed flex items-center gap-2">
         <Info className="w-4 h-4 text-[#31708f] shrink-0" />
         <span>{avisoInformativo}</span>
       </div>
 
-      {/* Tabela de Dados Oficial */}
       <div className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs bg-white">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[11px]">
@@ -189,7 +186,6 @@ export function TabTableView({ config }: TabTableViewProps) {
               )}
             </tbody>
 
-            {/* Rodapé Totalizador */}
             {resumoRodape && (
               <tfoot>
                 <tr className="bg-slate-100/80 font-bold border-t border-slate-300 text-slate-800">

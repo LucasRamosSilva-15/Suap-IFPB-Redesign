@@ -6,7 +6,6 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 from apps.academico.models import Aluno, Curso, Requerimento, StatusRequerimento
 
-
 class RequerimentoAPITests(APITestCase):
     def setUp(self):
         self.curso = Curso.objects.create(
@@ -56,7 +55,6 @@ class RequerimentoAPITests(APITestCase):
         )
         response = self.client.get(f"/api/requerimentos?alunoId={self.aluno.id}")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        # Suporta paginação estruturada (CIS IG1)
         results = response.data["results"] if "results" in response.data else response.data
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0]["id"], str(req.id))

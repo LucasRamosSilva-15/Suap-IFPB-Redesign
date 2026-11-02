@@ -21,7 +21,6 @@ export function DeclaracaoMatriculaModal({ isOpen, onClose }: DeclaracaoMatricul
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -30,7 +29,6 @@ export function DeclaracaoMatriculaModal({ isOpen, onClose }: DeclaracaoMatricul
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
           />
 
-          {/* Modal Container */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -38,7 +36,6 @@ export function DeclaracaoMatriculaModal({ isOpen, onClose }: DeclaracaoMatricul
             transition={{ type: 'spring', damping: 25, stiffness: 260 }}
             className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10 flex flex-col max-h-[90vh]"
           >
-            {/* Modal Header */}
             <div className="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between no-print">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#006633] flex items-center justify-center font-bold">
@@ -71,9 +68,7 @@ export function DeclaracaoMatriculaModal({ isOpen, onClose }: DeclaracaoMatricul
               </div>
             </div>
 
-            {/* Document Body (Printable Formal Document) */}
             <div className="flex-1 overflow-y-auto p-8 sm:p-12 space-y-8 bg-white text-slate-800 font-serif leading-relaxed">
-              {/* Header Timbrado */}
               <div className="text-center space-y-1 font-sans border-b border-slate-300 pb-6">
                 <div className="w-14 h-14 mx-auto mb-2 relative">
                   <Image
@@ -95,14 +90,12 @@ export function DeclaracaoMatriculaModal({ isOpen, onClose }: DeclaracaoMatricul
                 </p>
               </div>
 
-              {/* Título */}
               <div className="text-center py-2">
                 <h1 className="text-xl font-bold uppercase tracking-widest text-slate-900 font-sans">
                   Declaração de Matrícula
                 </h1>
               </div>
 
-              {/* Texto Formal */}
               <div className="text-justify text-sm sm:text-base space-y-4 indent-8 leading-8 text-slate-700">
                 <p>
                   Declaramos, para os devidos fins de direito e comprovação institucional, que o(a) discente{' '}
@@ -121,12 +114,10 @@ export function DeclaracaoMatriculaModal({ isOpen, onClose }: DeclaracaoMatricul
                 </p>
               </div>
 
-              {/* Local e Data */}
               <div className="text-right text-xs sm:text-sm font-sans pt-6 text-slate-600">
                 <p>João Pessoa - PB, 30 de Outubro de 2026.</p>
               </div>
 
-              {/* Bloco de Autenticação Digital e QR Code */}
               <div className="mt-8 pt-6 border-t-2 border-dashed border-slate-200 font-sans flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 p-4 rounded-xl">
                 <div className="space-y-1 text-xs text-slate-600">
                   <p className="font-bold text-slate-800 flex items-center gap-1.5">

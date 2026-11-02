@@ -15,7 +15,6 @@ from apps.academico.models import Aluno
 from apps.academico.serializers import AlunoSerializer
 from apps.academico.services import BoletimService
 
-
 class AlunoViewSet(viewsets.ModelViewSet):
     """
     CRUD completo de Alunos e emissão de boletim oficial.

@@ -20,7 +20,6 @@ interface EnsinoNavTreeProps {
 }
 
 export function EnsinoNavTree({ activeId, onSelect }: EnsinoNavTreeProps) {
-  // Controle de pastas abertas
   const [openFolders, setOpenFolders] = useState<Record<string, boolean>>({
     egressos: true,
     'estagios-afins': true,
@@ -65,7 +64,6 @@ export function EnsinoNavTree({ activeId, onSelect }: EnsinoNavTreeProps) {
 
   return (
     <div className="w-full bg-[#0b3820] text-emerald-50 rounded-2xl p-4 sm:p-5 border border-[#0e4827] shadow-xl overflow-hidden">
-      {/* Título Principal com Ícone em Paleta Verde SUAP */}
       <div className="flex items-center gap-2.5 pb-4 border-b border-[#062413] mb-3">
         <motion.div
           whileHover={{ rotate: 90 }}
@@ -79,15 +77,11 @@ export function EnsinoNavTree({ activeId, onSelect }: EnsinoNavTreeProps) {
         </h2>
       </div>
 
-      {/* Árvore Hierárquica */}
       <div className="space-y-1 text-xs">
-        {/* 1. Caixa de Mensagens */}
         {renderBulletButton('caixa-mensagens', 'Caixa de Mensagens')}
 
-        {/* 2. Dados do Aluno */}
         {renderBulletButton('dados-aluno', 'Dados do Aluno')}
 
-        {/* 3. Pasta: Egressos */}
         <div className="border-t border-[#062413]/70 pt-1 mt-1">
           <button
             type="button"
@@ -122,7 +116,6 @@ export function EnsinoNavTree({ activeId, onSelect }: EnsinoNavTreeProps) {
           </AnimatePresence>
         </div>
 
-        {/* 4. Pasta: Estágios e Afins */}
         <div className="border-t border-[#062413]/70 pt-1 mt-1">
           <button
             type="button"
@@ -158,7 +151,6 @@ export function EnsinoNavTree({ activeId, onSelect }: EnsinoNavTreeProps) {
           </AnimatePresence>
         </div>
 
-        {/* 5. Locais e horários de aula */}
         <div className="border-t border-[#062413]/70 pt-1 mt-1 space-y-1">
           {renderBulletButton('locais-horarios', 'Locais e horários de aula')}
           {renderBulletButton('projetos-finais', 'Projetos Finais')}

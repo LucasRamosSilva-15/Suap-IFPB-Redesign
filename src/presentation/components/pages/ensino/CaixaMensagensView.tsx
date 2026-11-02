@@ -181,7 +181,6 @@ export function CaixaMensagensView() {
 
   return (
     <div className="space-y-6">
-      {/* Alerta de Sucesso */}
       <AnimatePresence>
         {alertaSucesso && (
           <motion.div
@@ -198,7 +197,6 @@ export function CaixaMensagensView() {
         )}
       </AnimatePresence>
 
-      {/* Header do Módulo */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -231,9 +229,7 @@ export function CaixaMensagensView() {
         </motion.button>
       </div>
 
-      {/* Barra de Filtros e Busca */}
       <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-        {/* Tabs de Filtro */}
         <div className="flex items-center gap-1.5 p-1 bg-slate-100/80 rounded-xl w-full sm:w-auto overflow-x-auto [scrollbar-width:none]">
           {[
             { id: 'todas', label: 'Todas' },
@@ -263,7 +259,6 @@ export function CaixaMensagensView() {
           ))}
         </div>
 
-        {/* Input de Busca */}
         <div className="relative w-full sm:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -276,7 +271,6 @@ export function CaixaMensagensView() {
         </div>
       </div>
 
-      {/* Lista de Mensagens */}
       <div className="space-y-3">
         {mensagensFiltradas.length === 0 ? (
           <div className="bg-white rounded-2xl p-12 text-center border border-slate-200/80">
@@ -366,7 +360,6 @@ export function CaixaMensagensView() {
         )}
       </div>
 
-      {/* Modal / Painel de Leitura da Mensagem */}
       <AnimatePresence>
         {selectedMessage && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
@@ -464,7 +457,6 @@ export function CaixaMensagensView() {
         )}
       </AnimatePresence>
 
-      {/* Modal de Nova Mensagem */}
       <AnimatePresence>
         {isNovoModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">

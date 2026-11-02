@@ -15,7 +15,6 @@ export function ContatoCard() {
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
-      {/* Cabeçalho */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
         <div className="flex items-center gap-3">
           <motion.div
@@ -41,9 +40,7 @@ export function ContatoCard() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        {/* Bloco de E-mails e Telefones */}
         <div className="space-y-3">
-          {/* E-mail Institucional */}
           <motion.div
             whileHover={{ y: -2, scale: 1.01 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -72,7 +69,6 @@ export function ContatoCard() {
             </span>
           </motion.div>
 
-          {/* E-mail Pessoal */}
           <motion.div
             whileHover={{ y: -2, scale: 1.01 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -98,7 +94,6 @@ export function ContatoCard() {
             </span>
           </motion.div>
 
-          {/* Telefones */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <motion.div
               whileHover={{ y: -2, scale: 1.01 }}
@@ -130,7 +125,6 @@ export function ContatoCard() {
           </div>
         </div>
 
-        {/* Bloco de Endereço Residencial */}
         <motion.div
           whileHover={{ y: -2, scale: 1.006 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}

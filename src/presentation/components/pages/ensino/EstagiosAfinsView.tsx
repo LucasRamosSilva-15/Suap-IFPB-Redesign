@@ -116,7 +116,6 @@ export function EstagiosAfinsView({ activeTab = 'estagios' }: EstagiosAfinsViewP
 
   return (
     <div className="space-y-6">
-      {/* Header do Módulo */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -132,7 +131,6 @@ export function EstagiosAfinsView({ activeTab = 'estagios' }: EstagiosAfinsViewP
           </p>
         </div>
 
-        {/* Tab Switcher com Z-index Seguro */}
         <div className="flex items-center gap-1.5 p-1 bg-slate-100/90 rounded-xl w-fit border border-slate-200/60">
           <button
             type="button"
@@ -178,7 +176,6 @@ export function EstagiosAfinsView({ activeTab = 'estagios' }: EstagiosAfinsViewP
 
       {tab === 'estagios' ? (
         <div className="space-y-6">
-          {/* Ações e Estatísticas */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
@@ -199,7 +196,6 @@ export function EstagiosAfinsView({ activeTab = 'estagios' }: EstagiosAfinsViewP
             </motion.button>
           </div>
 
-          {/* Cards de Estágios */}
           <div className="space-y-4">
             {estagios.map((est) => (
               <motion.div
@@ -276,7 +272,6 @@ export function EstagiosAfinsView({ activeTab = 'estagios' }: EstagiosAfinsViewP
                   </div>
                 </div>
 
-                {/* Barra de Progresso de Horas */}
                 <div className="space-y-1.5 pt-1">
                   <div className="flex justify-between text-[11px] font-semibold text-slate-500">
                     <span>Cumprimento de Carga: {est.horasCumpridas}h de {est.totalHoras}h</span>
@@ -294,7 +289,6 @@ export function EstagiosAfinsView({ activeTab = 'estagios' }: EstagiosAfinsViewP
           </div>
         </div>
       ) : (
-        /* Aba Jovem Aprendiz */
         <div className="bg-white rounded-2xl p-8 border border-slate-200/80 shadow-xs space-y-6">
           <div className="flex items-start gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200">
             <div className="w-10 h-10 rounded-xl bg-[#006633] text-white flex items-center justify-center shrink-0">
@@ -332,7 +326,6 @@ export function EstagiosAfinsView({ activeTab = 'estagios' }: EstagiosAfinsViewP
         </div>
       )}
 
-      {/* Modal Novo Termo */}
       <AnimatePresence>
         {isNovoModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">

@@ -65,7 +65,6 @@ export function EgressosView() {
 
   return (
     <div className="space-y-6">
-      {/* Header do Módulo */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -89,7 +88,6 @@ export function EgressosView() {
         </div>
       </div>
 
-      {/* Banner Informativo Institucional */}
       <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50/40 border border-emerald-200/80 shadow-2xs flex items-start gap-4">
         <div className="w-10 h-10 rounded-xl bg-[#006633] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
           <GraduationCap className="w-5 h-5" />
@@ -104,7 +102,6 @@ export function EgressosView() {
         </div>
       </div>
 
-      {/* Tabela de Pesquisas */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -178,7 +175,6 @@ export function EgressosView() {
         </div>
       </div>
 
-      {/* Modal de Comprovante de Pesquisa */}
       <AnimatePresence>
         {selectedPesquisa && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">

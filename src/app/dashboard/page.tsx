@@ -24,7 +24,6 @@ import {
   NovoRequerimentoModal,
 } from '@/presentation/components/pages/dashboard';
 
-// Dados da API Clean Architecture
 import { getBoletimAluno, getRequerimentosAluno } from '@/presentation/lib/api';
 import { ShieldCheck, Heart } from 'lucide-react';
 
@@ -32,7 +31,6 @@ export default function DashboardPage() {
   const [collapsed, setCollapsed] = useState(false);
   const [activeItem, setActiveItem] = useState('inicio');
 
-  // Modals & Drawers
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isBoletimOpen, setIsBoletimOpen] = useState(false);
   const [isDeclaracaoOpen, setIsDeclaracaoOpen] = useState(false);
@@ -40,12 +38,10 @@ export default function DashboardPage() {
   const [reqModalType, setReqModalType] = useState('Justificativa de Falta');
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
-  // Dados do Aluno
   const [disciplinas, setDisciplinas] = useState<any[]>([]);
   const [requerimentos, setRequerimentos] = useState<any[]>([]);
 
   useEffect(() => {
-    // Carrega boletim e requerimentos
     getBoletimAluno('20241014040001').then((res) => {
       if (res && res.disciplinas) {
         setDisciplinas(res.disciplinas);
@@ -59,7 +55,6 @@ export default function DashboardPage() {
     });
   }, []);
 
-  // Atalho de Teclado Global: Ctrl+K / Cmd+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -82,7 +77,6 @@ export default function DashboardPage() {
 
   return (
     <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex">
-      {/* Barra Lateral / Sidebar */}
       <DashboardSidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed(!collapsed)}
@@ -90,13 +84,11 @@ export default function DashboardPage() {
         onSelectItem={(item) => setActiveItem(item)}
       />
 
-      {/* Conteúdo Principal */}
       <div
         className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out ${
           collapsed ? 'ml-20' : 'ml-64'
         }`}
       >
-        {/* Barra Superior / Topbar */}
         <DashboardTopbar
           collapsed={collapsed}
           onOpenNotifications={() => setIsNotificationsOpen(true)}
@@ -104,7 +96,6 @@ export default function DashboardPage() {
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
         />
 
-        {/* Canvas da Dashboard com Animação de Entrada Orquestrada e Escalonada */}
         <motion.main
           initial="hidden"
           animate="show"
@@ -120,7 +111,6 @@ export default function DashboardPage() {
           }}
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"
         >
-          {/* Card Hero com Saudação e Resumo Acadêmico */}
           <motion.div
             variants={{
               hidden: { opacity: 0, y: 16 },
@@ -138,7 +128,6 @@ export default function DashboardPage() {
             />
           </motion.div>
 
-          {/* Bento Grid: Linha 1 (Aulas de Hoje & Documentos Oficiais) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <motion.div
               variants={{
@@ -174,7 +163,6 @@ export default function DashboardPage() {
             </motion.div>
           </div>
 
-          {/* Bento Grid: Linha 2 (Processos/Requerimentos & Ambientes Virtuais) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <motion.div
               variants={{
@@ -210,7 +198,6 @@ export default function DashboardPage() {
             </motion.div>
           </div>
 
-          {/* Bento Grid: Linha 3 (Estágio e TCC & Assistência Estudantil) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <motion.div
               variants={{
@@ -243,7 +230,6 @@ export default function DashboardPage() {
             </motion.div>
           </div>
 
-          {/* Bento Grid: Linha 4 (Calendário Acadêmico & Notícias do Portal) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <motion.div
               variants={{
@@ -276,7 +262,6 @@ export default function DashboardPage() {
             </motion.div>
           </div>
 
-          {/* Bento Grid: Linha 5 (Manuais do Sistema & Logout Automático) */}
           <motion.div
             variants={{
               hidden: { opacity: 0, y: 16 },
@@ -292,7 +277,6 @@ export default function DashboardPage() {
           </motion.div>
         </motion.main>
 
-        {/* Rodapé da Dashboard (Fiel ao rodapé oficial do SUAP) */}
         <footer className="border-t border-slate-200 bg-white py-6 px-4 sm:px-8 text-xs text-slate-500 mt-auto">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
@@ -316,7 +300,6 @@ export default function DashboardPage() {
         </footer>
       </div>
 
-      {/* Modais Globais Interativos */}
       <BoletimModal
         isOpen={isBoletimOpen}
         onClose={() => setIsBoletimOpen(false)}

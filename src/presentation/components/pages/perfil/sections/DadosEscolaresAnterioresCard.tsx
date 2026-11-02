@@ -7,7 +7,6 @@ import { School, CheckCircle2, Calendar, MapPin, Building2 } from 'lucide-react'
 export function DadosEscolaresAnterioresCard() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
-      {/* Cabeçalho */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
         <div className="flex items-center gap-3">
           <motion.div
@@ -33,9 +32,7 @@ export function DadosEscolaresAnterioresCard() {
         </span>
       </div>
 
-      {/* Grid com Dados Escolares */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-        {/* Escola de Origem */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -52,7 +49,6 @@ export function DadosEscolaresAnterioresCard() {
           </span>
         </motion.div>
 
-        {/* Tipo de Rede / Dependência Administrativa */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -67,7 +63,6 @@ export function DadosEscolaresAnterioresCard() {
           </span>
         </motion.div>
 
-        {/* Ano de Conclusão */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -82,7 +77,6 @@ export function DadosEscolaresAnterioresCard() {
           </span>
         </motion.div>
 
-        {/* Localização da Escola de Origem */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -97,7 +91,6 @@ export function DadosEscolaresAnterioresCard() {
           </span>
         </motion.div>
 
-        {/* Modalidade de Ingresso */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -114,7 +107,6 @@ export function DadosEscolaresAnterioresCard() {
           </span>
         </motion.div>
 
-        {/* Histórico Escolar Comprobatório */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}

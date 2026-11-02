@@ -8,7 +8,6 @@ from rest_framework import serializers
 from apps.academico.models import Curso
 from apps.academico.serializers.sanitization import sanitizar_string
 
-
 class CursoSerializer(serializers.ModelSerializer):
     cargaHorariaTotal = serializers.IntegerField(source="carga_horaria_total", default=2400)
     totalPeriodos = serializers.IntegerField(source="total_periodos", default=6)

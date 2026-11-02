@@ -6,7 +6,6 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 from apps.academico.models import Aluno, Curso
 
-
 class AlunoAPITests(APITestCase):
     def setUp(self):
         self.curso = Curso.objects.create(
@@ -52,7 +51,7 @@ class AlunoAPITests(APITestCase):
 
     def test_create_aluno_matricula_duplicada_retorna_400(self):
         payload = {
-            "matricula": "20241014040088",  # Já existente no setUp
+            "matricula": "20241014040088",
             "nome": "Outro Aluno",
             "email": "outro.aluno@academico.ifpb.edu.br",
             "cpf": "52998224725",
@@ -64,7 +63,6 @@ class AlunoAPITests(APITestCase):
     def test_list_alunos_com_paginacao_retorna_200(self):
         response = self.client.get("/api/alunos")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        # Salvaguarda CIS Controls IG1: retorno paginado estruturado
         self.assertIn("results", response.data)
         self.assertIn("count", response.data)
         self.assertGreaterEqual(response.data["count"], 1)
@@ -96,7 +94,6 @@ class AlunoAPITests(APITestCase):
         response = self.client.delete(f"/api/alunos/{aluno_id}")
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
-        # Consulta subsequente deve retornar 404 Not Found
         get_res = self.client.get(f"/api/alunos/{aluno_id}")
         self.assertEqual(get_res.status_code, status.HTTP_404_NOT_FOUND)
 

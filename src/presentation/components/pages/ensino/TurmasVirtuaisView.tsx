@@ -131,7 +131,6 @@ export function TurmasVirtuaisView() {
 
   return (
     <div className="space-y-6">
-      {/* Header do Módulo */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -159,7 +158,6 @@ export function TurmasVirtuaisView() {
         </div>
       </div>
 
-      {/* Grid de Cards de Turmas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {turmasFiltradas.map((turma) => (
           <motion.div
@@ -168,7 +166,6 @@ export function TurmasVirtuaisView() {
             transition={{ type: 'spring', stiffness: 400, damping: 25 }}
             className="bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:border-emerald-300 transition-all overflow-hidden flex flex-col justify-between"
           >
-            {/* Header com Gradiente */}
             <div className={`p-5 bg-gradient-to-r ${turma.cor} text-white space-y-2`}>
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-black/20 border border-white/20">
@@ -190,7 +187,6 @@ export function TurmasVirtuaisView() {
               </div>
             </div>
 
-            {/* Conteúdo e Métricas */}
             <div className="p-5 space-y-4 flex-1">
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="space-y-0.5">
@@ -208,7 +204,6 @@ export function TurmasVirtuaisView() {
                 </div>
               </div>
 
-              {/* Barra de Progresso de Aulas */}
               <div className="space-y-1">
                 <div className="flex justify-between text-[11px] font-semibold text-slate-500">
                   <span>Progresso do Semestre ({turma.aulasMinistradas} de {turma.cargaHoraria}h)</span>
@@ -222,7 +217,6 @@ export function TurmasVirtuaisView() {
                 </div>
               </div>
 
-              {/* Badges de Atividades e Materiais */}
               <div className="flex items-center gap-2 pt-1">
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
                   <FileText className="w-3 h-3 text-slate-500" />
@@ -235,7 +229,6 @@ export function TurmasVirtuaisView() {
               </div>
             </div>
 
-            {/* Footer com Ações */}
             <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
               <button
                 type="button"
@@ -260,7 +253,6 @@ export function TurmasVirtuaisView() {
         ))}
       </div>
 
-      {/* Modal de Tópicos e Materiais da Turma */}
       <AnimatePresence>
         {selectedTurma && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
@@ -292,7 +284,6 @@ export function TurmasVirtuaisView() {
                 </button>
               </div>
 
-              {/* Tópicos de Aula Ministrados */}
               <div className="space-y-4">
                 <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-[#006633]" />

@@ -12,7 +12,6 @@ from apps.academico.models import Aluno, Curso
 from apps.academico.validators import validar_cpf, validar_matricula
 from apps.academico.authentication import JWTService
 
-
 class AuthService:
     """
     Casos de uso para Login e Registro de Alunos no SUAP IFPB.
@@ -47,7 +46,6 @@ class AuthService:
 
         identificador_limpo = identificador.strip()
 
-        # Busca por matrícula ou e-mail institucional
         aluno = Aluno.objects.filter(
             matricula=identificador_limpo
         ).first() or Aluno.objects.filter(
@@ -94,7 +92,6 @@ class AuthService:
 
         aluno_existente = Aluno.objects.filter(matricula=matricula).first()
         if aluno_existente:
-            # Caso 1: Aluno importado sem senha cadastrada
             if not aluno_existente.senha_hash:
                 aluno_existente.set_password(senha)
                 aluno_existente.save(update_fields=["senha_hash", "updated_at"])
@@ -103,10 +100,8 @@ class AuthService:
                     "token": token,
                     "usuario": cls.formatar_usuario_dto(aluno_existente),
                 }
-            # Caso 2: Já ativado
             raise ValidationError(f"Matrícula {matricula} já cadastrada e ativada.")
 
-        # Validação de e-mail duplicado
         if Aluno.objects.filter(email__iexact=email.strip()).exists():
             raise ValidationError(f"E-mail {email} já está em uso.")
 

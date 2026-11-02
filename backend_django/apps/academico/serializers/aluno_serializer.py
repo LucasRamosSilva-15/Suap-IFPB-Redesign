@@ -9,7 +9,6 @@ from apps.academico.models import Aluno, Curso
 from apps.academico.validators import validar_cpf, validar_matricula
 from apps.academico.serializers.sanitization import sanitizar_string
 
-
 class AlunoSerializer(serializers.ModelSerializer):
     periodoAtual = serializers.IntegerField(source="periodo_atual", default=1)
     cra = serializers.FloatField(default=0.0)

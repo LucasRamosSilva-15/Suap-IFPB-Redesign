@@ -7,7 +7,6 @@ import { Users, Phone, Briefcase, UserCheck } from 'lucide-react';
 export function DadosFamiliaresCard() {
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
-      {/* Cabeçalho */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
         <div className="flex items-center gap-3">
           <motion.div
@@ -32,9 +31,7 @@ export function DadosFamiliaresCard() {
         </span>
       </div>
 
-      {/* Grid com 2 colunas principais (Filiação 1 e Filiação 2) + Bloco de Emergência */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        {/* Filiação 1 (Mãe) */}
         <motion.div
           whileHover={{ y: -2, scale: 1.008 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -64,7 +61,6 @@ export function DadosFamiliaresCard() {
           </div>
         </motion.div>
 
-        {/* Filiação 2 (Pai) */}
         <motion.div
           whileHover={{ y: -2, scale: 1.008 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -95,7 +91,6 @@ export function DadosFamiliaresCard() {
         </motion.div>
       </div>
 
-      {/* Bloco de Contato de Emergência Familiar */}
       <motion.div
         whileHover={{ y: -2, scale: 1.005 }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}

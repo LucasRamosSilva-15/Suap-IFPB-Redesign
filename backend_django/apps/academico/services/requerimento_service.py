@@ -9,7 +9,6 @@ from rest_framework.exceptions import NotFound, ValidationError
 
 from apps.academico.models import Requerimento, StatusRequerimento
 
-
 class RequerimentoService:
     """
     Casos de uso para tramitação e despacho de requerimentos estudantis.

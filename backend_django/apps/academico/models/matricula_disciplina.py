@@ -10,7 +10,6 @@ import uuid
 from typing import Optional
 from django.db import models
 
-
 class SituacaoDisciplina(models.TextChoices):
     CURSANDO = 'Cursando', 'Cursando'
     APROVADO_POR_MEDIA = 'Aprovado por Média', 'Aprovado por Média'
@@ -19,7 +18,6 @@ class SituacaoDisciplina(models.TextChoices):
     REPROVADO_POR_MEDIA = 'Reprovado por Média', 'Reprovado por Média'
     REPROVADO_POR_FALTA = 'Reprovado por Falta', 'Reprovado por Falta'
     TRANCADO = 'Trancado', 'Trancado'
-
 
 class MatriculaDisciplina(models.Model):
     """
@@ -171,7 +169,6 @@ class MatriculaDisciplina(models.Model):
             self.situacao = SituacaoDisciplina.REPROVADO_POR_MEDIA
             return
 
-        # 40.0 <= MP < 70.0 -> Necessário Exame Final
         if self.nota_final is None:
             self.situacao = SituacaoDisciplina.EXAME_FINAL
             return

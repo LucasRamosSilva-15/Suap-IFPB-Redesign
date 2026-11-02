@@ -44,7 +44,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
   const [statusFilter, setStatusFilter] = useState<'todos' | 'Sim' | 'Em Análise' | 'Não'>('todos');
   const [selectedItem, setSelectedItem] = useState<JustificativaItem | null>(null);
 
-  // Lista com as justificativas do aluno (total de 17 conforme o badge do SUAP)
   const [justificativas, setJustificativas] = useState<JustificativaItem[]>([
     {
       id: 'ABONO-2026-0042',
@@ -170,7 +169,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
-      {/* 1. Topo: Título da Seção & Botão Solicitar Justificativa de Falta */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
@@ -186,7 +184,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
           </p>
         </div>
 
-        {/* Botão de Solicitar Justificativa de Falta com Link Estilo SUAP Oficial */}
         <motion.button
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -199,9 +196,7 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
         </motion.button>
       </div>
 
-      {/* 2. Barra de Busca e Filtros de Status */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 text-xs">
-        {/* Campo de Busca */}
         <div className="relative flex-1 max-w-md">
           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -213,7 +208,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
           />
         </div>
 
-        {/* Filtros por Situação */}
         <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] py-0.5">
           <span className="text-slate-400 text-[11px] font-semibold mr-1">Status:</span>
           {(['todos', 'Sim', 'Em Análise', 'Não'] as const).map((st) => {
@@ -247,7 +241,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
         </div>
       </div>
 
-      {/* 3. Tabela Completa com as Colunas Exatas Solicitadas */}
       <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
         <table className="w-full text-left text-xs border-collapse min-w-[920px]">
           <thead>
@@ -265,7 +258,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
           <tbody className="divide-y divide-slate-100 text-xs">
             {filteredItems.map((item) => (
               <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
-                {/* 1. Ações */}
                 <td className="py-3 px-2 text-center">
                   <div className="flex items-center justify-center gap-1">
                     <button
@@ -287,7 +279,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
                   </div>
                 </td>
 
-                {/* 2. Aluno */}
                 <td className="py-3 px-3 font-semibold text-slate-900">
                   <div>{item.aluno}</div>
                   <div className="text-[10px] text-slate-400 font-mono font-normal">
@@ -295,17 +286,14 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
                   </div>
                 </td>
 
-                {/* 3. Data Início */}
                 <td className="py-3 px-2 text-center font-mono font-semibold text-slate-700 whitespace-nowrap">
                   {item.dataInicio}
                 </td>
 
-                {/* 4. Data Fim */}
                 <td className="py-3 px-2 text-center font-mono font-semibold text-slate-700 whitespace-nowrap">
                   {item.dataFim}
                 </td>
 
-                {/* 5. Justificativa */}
                 <td className="py-3 px-4 text-slate-700 font-medium leading-relaxed">
                   <p className="line-clamp-2" title={item.justificativa}>
                     {item.justificativa}
@@ -317,7 +305,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
                   )}
                 </td>
 
-                {/* 6. Documento */}
                 <td className="py-3 px-3">
                   <button
                     type="button"
@@ -329,14 +316,12 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
                   </button>
                 </td>
 
-                {/* 7. Horário Aula */}
                 <td className="py-3 px-3 text-slate-600 text-[11px]">
                   <span className="line-clamp-2" title={item.horarioAula}>
                     {item.horarioAula}
                   </span>
                 </td>
 
-                {/* 8. Deferido */}
                 <td className="py-3 px-3 text-center whitespace-nowrap">
                   {getDeferidoBadge(item.deferido)}
                 </td>
@@ -352,7 +337,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
         </div>
       )}
 
-      {/* Rodapé Informativo sobre Prazos Legais */}
       <div className="pt-3 border-t border-slate-200 text-[11px] text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <span className="flex items-center gap-1.5">
           <AlertCircle className="w-3.5 h-3.5 text-[#006633]" />
@@ -369,11 +353,9 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
         </a>
       </div>
 
-      {/* Modal de Detalhes da Justificativa Selecionada */}
       <AnimatePresence>
         {selectedItem && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -382,7 +364,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
               className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
             />
 
-            {/* Container */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -390,7 +371,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
               transition={{ type: 'spring', damping: 25, stiffness: 260 }}
               className="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10 flex flex-col"
             >
-              {/* Header */}
               <div className="p-5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#006633] flex items-center justify-center font-bold">
@@ -414,7 +394,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
                 </button>
               </div>
 
-              {/* Corpo */}
               <div className="p-6 space-y-4 text-xs text-slate-700">
                 <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
                   <div>
@@ -480,7 +459,6 @@ export function JustificativaFaltasView({ onSolicitarNovo }: JustificativaFaltas
                 </div>
               </div>
 
-              {/* Rodapé */}
               <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end">
                 <button
                   type="button"

@@ -48,7 +48,6 @@ export function NovoChamadoModal({
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -57,7 +56,6 @@ export function NovoChamadoModal({
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
           />
 
-          {/* Modal Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -65,7 +63,6 @@ export function NovoChamadoModal({
             transition={{ type: 'spring', damping: 25, stiffness: 260 }}
             className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10 flex flex-col"
           >
-            {/* Header */}
             <div className="p-5 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-emerald-100 text-[#006633] flex items-center justify-center font-bold">
@@ -90,7 +87,6 @@ export function NovoChamadoModal({
               </button>
             </div>
 
-            {/* Sucesso */}
             {success ? (
               <div className="p-8 text-center space-y-3">
                 <div className="w-12 h-12 rounded-full bg-emerald-100 text-[#006633] flex items-center justify-center mx-auto">
@@ -163,7 +159,6 @@ export function NovoChamadoModal({
                   />
                 </div>
 
-                {/* Ações */}
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
                   <button
                     type="button"

@@ -7,7 +7,6 @@ from rest_framework import serializers
 from apps.academico.models import Requerimento, Aluno, StatusRequerimento
 from apps.academico.serializers.sanitization import sanitizar_string
 
-
 class RequerimentoSerializer(serializers.ModelSerializer):
     alunoId = serializers.PrimaryKeyRelatedField(
         source="aluno",
@@ -50,7 +49,6 @@ class RequerimentoSerializer(serializers.ModelSerializer):
         if len(justificativa_limpa) < 10:
             raise serializers.ValidationError("A justificativa do requerimento deve ter pelo menos 10 caracteres.")
         return justificativa_limpa
-
 
 class TramitarRequerimentoSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=StatusRequerimento.choices)

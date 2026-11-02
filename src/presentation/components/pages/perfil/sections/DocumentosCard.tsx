@@ -16,7 +16,6 @@ export function DocumentosCard() {
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
-      {/* Cabeçalho */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
         <div className="flex items-center gap-3">
           <motion.div
@@ -42,9 +41,7 @@ export function DocumentosCard() {
         </span>
       </div>
 
-      {/* Grid com os Documentos Oficiais */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-        {/* CPF */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -85,7 +82,6 @@ export function DocumentosCard() {
           </span>
         </motion.div>
 
-        {/* RG / Carteira de Identidade */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -114,7 +110,6 @@ export function DocumentosCard() {
           </span>
         </motion.div>
 
-        {/* Título de Eleitor */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -131,7 +126,6 @@ export function DocumentosCard() {
           </span>
         </motion.div>
 
-        {/* Certidão de Nascimento */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -148,7 +142,6 @@ export function DocumentosCard() {
           </span>
         </motion.div>
 
-        {/* Alistamento Militar */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -165,7 +158,6 @@ export function DocumentosCard() {
           </span>
         </motion.div>
 
-        {/* Cartão Nacional de Saúde (SUS) */}
         <motion.div
           whileHover={{ y: -2, scale: 1.01 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}

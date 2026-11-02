@@ -32,11 +32,9 @@ export function DashboardHero({
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
       className="relative overflow-hidden rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-7"
     >
-      {/* Detalhe de fundo institucional sutil com gradiente em esmeralda */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-emerald-50/80 via-transparent to-transparent pointer-events-none rounded-full blur-2xl" />
 
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        {/* Lado Esquerdo: Saudação e Dados do Estudante */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-[#006633] border border-emerald-200">
@@ -58,7 +56,6 @@ export function DashboardHero({
             </p>
           </div>
 
-          {/* Badges de Status Acadêmico com Efeito Micro-Interativo */}
           <div className="flex flex-wrap items-center gap-3 pt-2 text-xs">
             <motion.div
               whileHover={{ y: -2, scale: 1.02 }}
@@ -89,7 +86,6 @@ export function DashboardHero({
           </div>
         </div>
 
-        {/* Lado Direito: Ações Rápidas Mais Utilizadas com Micro-Animações */}
         <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
           <motion.button
             whileHover={{ scale: 1.025, y: -1 }}

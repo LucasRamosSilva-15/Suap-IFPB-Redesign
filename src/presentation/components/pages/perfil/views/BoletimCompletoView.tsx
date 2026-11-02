@@ -379,7 +379,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
     },
   ];
 
-  // Helper para obter a nota numérica da etapa selecionada
   const getNotaAluno = (d: DisciplinaLinha, etapa: '1' | '2' | '3' | '4'): number => {
     const val = etapa === '1' ? d.e1.n : etapa === '2' ? d.e2.n : etapa === '3' ? d.e3.n : d.e4.n;
     if (typeof val === 'number') return val;
@@ -395,7 +394,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
 
   return (
     <div className="space-y-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
-      {/* 1. Cabeçalho do Boletim com Botão Imprimir */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
@@ -423,7 +421,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
         </motion.button>
       </div>
 
-      {/* 2. Avisos Informativos Oficiais em Azul SUAP */}
       <div className="space-y-2 text-xs">
         <div className="p-2.5 rounded-lg bg-sky-100/70 border border-sky-200 text-sky-950 flex items-start gap-2">
           <Info className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
@@ -440,11 +437,9 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
         </div>
       </div>
 
-      {/* 3. Tabela Completa do Boletim Oficial */}
       <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
         <table className="w-full text-left text-xs border-collapse min-w-[980px]">
           <thead>
-            {/* Linha 1 de Cabeçalho */}
             <tr className="bg-slate-100/90 text-slate-700 font-bold border-b border-slate-200 text-[11px]">
               <th rowSpan={2} className="py-2.5 px-2.5 border-r border-slate-200 text-center w-16">Diário</th>
               <th rowSpan={2} className="py-2.5 px-3 border-r border-slate-200 min-w-[240px]">Disciplina</th>
@@ -461,7 +456,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
               <th colSpan={2} className="py-1 px-1 border-r border-slate-200 text-center bg-slate-200/60">NAF</th>
               <th rowSpan={2} className="py-2.5 px-2 text-center w-16">MFD / Conceito</th>
             </tr>
-            {/* Linha 2 de Cabeçalho (Sub-colunas N e F) */}
             <tr className="bg-slate-100 text-slate-600 font-semibold text-[10px] border-b border-slate-200 text-center">
               <th className="py-1 px-1 border-r border-slate-200 w-8">N</th>
               <th className="py-1 px-1 border-r border-slate-200 w-8">F</th>
@@ -508,7 +502,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                   </span>
                 </td>
 
-                {/* E1 */}
                 <td className="py-2 px-1 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
                   {disc.e1.n}
                 </td>
@@ -516,7 +509,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                   {disc.e1.f}
                 </td>
 
-                {/* E2 */}
                 <td className="py-2 px-1 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
                   {disc.e2.n}
                 </td>
@@ -524,7 +516,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                   {disc.e2.f}
                 </td>
 
-                {/* E3 */}
                 <td className="py-2 px-1 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
                   {disc.e3.n}
                 </td>
@@ -532,7 +523,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                   {disc.e3.f}
                 </td>
 
-                {/* E4 */}
                 <td className="py-2 px-1 text-center font-mono text-slate-400 border-r border-slate-100">
                   {disc.e4.n}
                 </td>
@@ -540,12 +530,10 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                   {disc.e4.f}
                 </td>
 
-                {/* MD */}
                 <td className="py-2 px-2 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
                   {disc.md}
                 </td>
 
-                {/* NAF */}
                 <td className="py-2 px-1 text-center font-mono text-slate-400 border-r border-slate-100">
                   {disc.naf.n}
                 </td>
@@ -553,14 +541,12 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                   {disc.naf.f}
                 </td>
 
-                {/* MFD */}
                 <td className="py-2 px-2 text-center font-mono font-extrabold text-slate-900">
                   {disc.mfd}
                 </td>
               </tr>
             ))}
           </tbody>
-          {/* Linha de Totais Oficiais */}
           <tfoot>
             <tr className="bg-slate-100/90 font-bold text-slate-900 border-t-2 border-slate-300 text-[11px]">
               <td colSpan={2} className="py-2.5 px-3 text-right uppercase tracking-wider">
@@ -576,7 +562,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
         </table>
       </div>
 
-      {/* 4. Gráfico de Desempenho por Etapa (Conforme Screenshot 2) */}
       <div className="pt-6 border-t border-slate-200 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -618,9 +603,7 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
           </div>
         </div>
 
-        {/* Gráfico Comparativo Interativo (Barras: Nota do Aluno vs Média da Turma) */}
         <div className="bg-slate-50/70 p-4 sm:p-6 rounded-2xl border border-slate-200 overflow-x-auto relative">
-          {/* Tooltip flutuante quando houver hover */}
           {hoveredDisciplina && (
             <div className="absolute top-2 right-4 bg-slate-900 text-white text-[11px] p-2.5 rounded-xl shadow-lg border border-slate-700 z-20 pointer-events-none animate-in fade-in zoom-in-95">
               <span className="font-bold text-emerald-300 block">{hoveredDisciplina.codigo}</span>
@@ -633,9 +616,7 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
           )}
 
           <div className="min-w-[850px] h-72 flex flex-col justify-between pt-6 pb-2">
-            {/* Grid de Linhas de Referência (Y-Axis: 0, 25, 50, 75, 100, 125) */}
             <div className="relative flex-1 flex items-end justify-between gap-3 border-b-2 border-slate-300 pb-1">
-              {/* Linhas de fundo */}
               <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
                 <div className="border-b border-dashed border-slate-400 w-full" />
                 <div className="border-b border-dashed border-slate-400 w-full" />
@@ -644,12 +625,10 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                 <div className="border-b border-dashed border-slate-400 w-full" />
               </div>
 
-              {/* Colunas do Gráfico */}
               {disciplinas.map((disc) => {
                 const notaAluno = getNotaAluno(disc, etapaSelecionada);
                 const mediaTurma = getMediaTurma(disc, etapaSelecionada);
 
-                // Alturas proporcionais com escala máxima de 125
                 const alturaAluno = Math.min(Math.round((notaAluno / 125) * 100), 100);
                 const alturaTurma = Math.min(Math.round((mediaTurma / 125) * 100), 100);
 
@@ -660,9 +639,7 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                     onMouseLeave={() => setHoveredDisciplina(null)}
                     className="flex-1 flex flex-col items-center justify-end h-full group cursor-pointer relative"
                   >
-                    {/* Par de Barras (Aluno vs Turma) */}
                     <div className="flex items-end gap-1 w-full justify-center h-full">
-                      {/* Barra Azul (Nota do Aluno) */}
                       <motion.div
                         initial={{ height: 0 }}
                         animate={{ height: `${alturaAluno}%` }}
@@ -676,7 +653,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                         )}
                       </motion.div>
 
-                      {/* Barra Cinza/Grafite (Média da Turma) */}
                       <motion.div
                         initial={{ height: 0 }}
                         animate={{ height: `${alturaTurma}%` }}
@@ -691,7 +667,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                       </motion.div>
                     </div>
 
-                    {/* Label da Disciplina no Eixo X */}
                     <span className="text-[10px] font-mono text-slate-600 mt-2 truncate w-full text-center group-hover:text-[#006633] group-hover:font-bold transition-colors">
                       {disc.codigo}
                     </span>
@@ -701,7 +676,6 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
             </div>
           </div>
 
-          {/* Legenda do Gráfico */}
           <div className="flex items-center justify-center gap-6 pt-4 text-xs">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-xs bg-sky-400" />

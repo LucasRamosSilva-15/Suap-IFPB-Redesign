@@ -13,7 +13,6 @@ from apps.academico.models import Requerimento
 from apps.academico.serializers import RequerimentoSerializer, TramitarRequerimentoSerializer
 from apps.academico.services import RequerimentoService
 
-
 class RequerimentoViewSet(viewsets.ModelViewSet):
     queryset = Requerimento.objects.select_related("aluno").all()
     serializer_class = RequerimentoSerializer

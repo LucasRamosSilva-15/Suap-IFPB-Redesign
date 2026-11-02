@@ -12,12 +12,10 @@ import jwt
 from django.conf import settings
 from rest_framework.exceptions import AuthenticationFailed
 
-# Suprime aviso de chave menor que 32 bytes para interoperabilidade com o Node.js legático
 try:
     warnings.filterwarnings("ignore", category=jwt.InsecureKeyLengthWarning)
 except AttributeError:
     pass
-
 
 class JWTService:
     """

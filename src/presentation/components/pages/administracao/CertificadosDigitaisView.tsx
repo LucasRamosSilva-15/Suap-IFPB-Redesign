@@ -37,7 +37,6 @@ export function CertificadosDigitaisView() {
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
-      {/* Topo: Título & Ações */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="flex items-center gap-2">
@@ -79,7 +78,6 @@ export function CertificadosDigitaisView() {
         </div>
       </div>
 
-      {/* Card do Certificado Ativo */}
       <motion.div
         whileHover={{ y: -2 }}
         transition={{ duration: 0.2 }}
@@ -130,7 +128,6 @@ export function CertificadosDigitaisView() {
           </div>
         </div>
 
-        {/* Impressão Digital (Hash SHA-256) */}
         <div className="mt-5 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 flex-1 min-w-0">
             <span className="text-slate-400 font-bold text-[10px] uppercase shrink-0">SHA-256 Fingerprint:</span>
@@ -152,7 +149,6 @@ export function CertificadosDigitaisView() {
         </div>
       </motion.div>
 
-      {/* Caixa Informativa sobre Validade Jurídica */}
       <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
         <span className="font-bold text-slate-800 block">
           Sobre a Validade da Assinatura Eletrônica no SUAP

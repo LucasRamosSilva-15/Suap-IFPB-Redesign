@@ -41,7 +41,6 @@ export default function EnsinoPage() {
   const [collapsed, setCollapsed] = useState(false);
   const [activeSection, setActiveSection] = useState<EnsinoSubmenuId>('turmas-virtuais');
 
-  // Modais
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isBoletimOpen, setIsBoletimOpen] = useState(false);
@@ -57,7 +56,6 @@ export default function EnsinoPage() {
     });
   }, []);
 
-  // Atalho de Teclado Global: Ctrl+K / Cmd+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -71,7 +69,6 @@ export default function EnsinoPage() {
 
   return (
     <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex">
-      {/* Sidebar do SUAP */}
       <DashboardSidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed(!collapsed)}
@@ -84,13 +81,11 @@ export default function EnsinoPage() {
         }}
       />
 
-      {/* Conteúdo Principal */}
       <div
         className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out ${
           collapsed ? 'ml-20' : 'ml-64'
         }`}
       >
-        {/* Topbar */}
         <DashboardTopbar
           collapsed={collapsed}
           onOpenNotifications={() => setIsNotificationsOpen(true)}
@@ -98,14 +93,12 @@ export default function EnsinoPage() {
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
         />
 
-        {/* Main Content com Animações */}
         <motion.main
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"
         >
-          {/* Header Institucional de Ensino */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -131,7 +124,6 @@ export default function EnsinoPage() {
                 </div>
               </div>
 
-              {/* Botões Rápidos */}
               <div className="flex items-center gap-2 shrink-0">
                 <motion.button
                   whileHover={{ scale: 1.02 }}
@@ -158,7 +150,6 @@ export default function EnsinoPage() {
             </div>
           </motion.div>
 
-          {/* Bento Stats Cards de Ensino */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <motion.div
               whileHover={{ y: -2 }}
@@ -229,9 +220,7 @@ export default function EnsinoPage() {
             </motion.div>
           </div>
 
-          {/* Layout Principal em 2 Colunas: Menu Tree Institucional (à esquerda) + Visualização do Módulo (à direita) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Coluna da Esquerda: Menu Tree de Ensino */}
             <div className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-20">
               <EnsinoNavTree
                 activeId={activeSection}
@@ -239,7 +228,6 @@ export default function EnsinoPage() {
               />
             </div>
 
-            {/* Coluna da Direita: Módulo Ativo */}
             <div className="lg:col-span-8 xl:col-span-9">
               <AnimatePresence mode="wait">
                 {activeSection === 'caixa-mensagens' && (
@@ -345,7 +333,6 @@ export default function EnsinoPage() {
           </div>
         </motion.main>
 
-        {/* Rodapé Institucional */}
         <footer className="border-t border-slate-200 bg-white py-6 px-4 sm:px-8 text-xs text-slate-500 mt-auto">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
@@ -370,7 +357,6 @@ export default function EnsinoPage() {
         </footer>
       </div>
 
-      {/* Modais Globais */}
       <CommandPaletteModal
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}

@@ -212,7 +212,6 @@ export function LocaisHorariosAulaView() {
 
   return (
     <div className="space-y-6">
-      {/* Header do Módulo */}
       <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
@@ -229,7 +228,6 @@ export function LocaisHorariosAulaView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Alternar Visualização com Z-index Seguro */}
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200">
             <button
               type="button"
@@ -284,7 +282,6 @@ export function LocaisHorariosAulaView() {
       </div>
 
       {visualizacao === 'grade' ? (
-        /* Visualização em Grade Semanal */
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -315,7 +312,6 @@ export function LocaisHorariosAulaView() {
               <tbody className="divide-y divide-slate-100">
                 {MOCK_HORARIOS.map((slot) => (
                   <tr key={slot.horario} className="hover:bg-slate-50/50 transition-colors">
-                    {/* Coluna Horário */}
                     <td className="py-3 px-3 text-center bg-slate-50/60 border-r border-slate-100">
                       <span className="font-mono font-black text-slate-800 text-xs block">
                         {slot.horario}
@@ -325,7 +321,6 @@ export function LocaisHorariosAulaView() {
                       </span>
                     </td>
 
-                    {/* Segunda */}
                     <td className="py-2 px-2 align-top">
                       {slot.segunda ? (
                         <div className={`p-2.5 rounded-xl border ${slot.segunda.color} space-y-1 shadow-2xs`}>
@@ -343,7 +338,6 @@ export function LocaisHorariosAulaView() {
                       )}
                     </td>
 
-                    {/* Terça */}
                     <td className="py-2 px-2 align-top">
                       {slot.terca ? (
                         <div className={`p-2.5 rounded-xl border ${slot.terca.color} space-y-1 shadow-2xs`}>
@@ -361,7 +355,6 @@ export function LocaisHorariosAulaView() {
                       )}
                     </td>
 
-                    {/* Quarta */}
                     <td className="py-2 px-2 align-top">
                       {slot.quarta ? (
                         <div className={`p-2.5 rounded-xl border ${slot.quarta.color} space-y-1 shadow-2xs`}>
@@ -379,7 +372,6 @@ export function LocaisHorariosAulaView() {
                       )}
                     </td>
 
-                    {/* Quinta */}
                     <td className="py-2 px-2 align-top">
                       {slot.quinta ? (
                         <div className={`p-2.5 rounded-xl border ${slot.quinta.color} space-y-1 shadow-2xs`}>
@@ -397,7 +389,6 @@ export function LocaisHorariosAulaView() {
                       )}
                     </td>
 
-                    {/* Sexta */}
                     <td className="py-2 px-2 align-top">
                       {slot.sexta ? (
                         <div className={`p-2.5 rounded-xl border ${slot.sexta.color} space-y-1 shadow-2xs`}>
@@ -421,7 +412,6 @@ export function LocaisHorariosAulaView() {
           </div>
         </div>
       ) : (
-        /* Visualização por Salas e Laboratórios */
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
             {
