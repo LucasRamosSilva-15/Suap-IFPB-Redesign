@@ -141,7 +141,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-[430px] mx-auto p-6 sm:p-7 skeuo-card text-center"
+        className="w-full max-w-[430px] mx-auto p-6 sm:p-7 skeuo-card is-hero text-center"
       >
         <motion.div
           initial={{ scale: 0 }}
@@ -155,7 +155,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
         <span className="skeuo-badge-semantic mb-2">
           Autenticado no SUAP
         </span>
-        <h3 className="text-xl sm:text-2xl font-extrabold skeuo-letterpress-light mb-1">
+        <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light mb-1">
           {loggedUser.nome}
         </h3>
         <p className="text-xs text-[var(--ink-muted)] mb-5 font-mono">
@@ -182,9 +182,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
         </div>
 
         <div className="flex flex-col gap-2.5">
-          <motion.button
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
+          <button
             type="button"
             onClick={() => {
               alert('Avançando para o Dashboard Acadêmico com Bento Grid e Boletim!');
@@ -193,10 +191,8 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
           >
             <span>Acessar Painel do Aluno</span>
             <ArrowRight className="w-4 h-4" />
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.99 }}
+          </button>
+          <button
             type="button"
             onClick={() => {
               setLoggedUser(null);
@@ -205,7 +201,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
             className="skeuo-btn-ghost w-full h-10 text-xs"
           >
             Sair ou Trocar Conta
-          </motion.button>
+          </button>
         </div>
       </motion.div>
     );
@@ -217,7 +213,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="relative skeuo-card rounded-[var(--skeuo-radius-xl)] p-5 sm:p-6"
+        className="relative skeuo-card is-hero overflow-hidden p-5 sm:p-6"
       >
         <div role="tablist" className="skeuo-segmented-track w-full mb-5">
           <button
@@ -250,27 +246,33 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
         <AnimatePresence mode="wait">
           {errorMessage && (
             <motion.div
+              key="error"
               initial={{ opacity: 0, y: -6, height: 0 }}
               animate={{ opacity: 1, y: 0, height: 'auto' }}
               exit={{ opacity: 0, y: -6, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="skeuo-alert-banner is-error mb-4"
+              className="overflow-hidden mb-4"
             >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--status-alert)]" />
-              <span className="font-medium">{errorMessage}</span>
+              <div className="skeuo-alert-banner is-error">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--status-alert)]" />
+                <span className="font-medium">{errorMessage}</span>
+              </div>
             </motion.div>
           )}
 
           {successMessage && (
             <motion.div
+              key="success"
               initial={{ opacity: 0, y: -6, height: 0 }}
               animate={{ opacity: 1, y: 0, height: 'auto' }}
               exit={{ opacity: 0, y: -6, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="skeuo-alert-banner is-success mb-4"
+              className="overflow-hidden mb-4"
             >
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[var(--emerald-primary)]" />
-              <span className="font-medium">{successMessage}</span>
+              <div className="skeuo-alert-banner is-success">
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[var(--emerald-primary)]" />
+                <span className="font-medium">{successMessage}</span>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -289,7 +291,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               <div>
                 <label
                   htmlFor="identificador"
-                  className="block text-xs font-bold skeuo-letterpress-light mb-1.5"
+                  className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1.5"
                 >
                   Usuário (Matrícula ou E-mail)
                 </label>
@@ -312,7 +314,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="senha"
-                    className="block text-xs font-bold skeuo-letterpress-light"
+                    className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light"
                   >
                     Senha
                   </label>
@@ -343,7 +345,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? 'Ocultar senha' : 'Exibir senha'}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer p-1 rounded"
+                    className="skeuo-aux-btn absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer p-1"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -362,8 +364,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                 </label>
               </div>
 
-              <motion.button
-                whileTap={{ scale: 0.99 }}
+              <button
                 type="submit"
                 disabled={isLoading}
                 className="skeuo-btn-emerald w-full h-[42px] mt-1 font-bold text-[13.5px]"
@@ -379,7 +380,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
-              </motion.button>
+              </button>
             </motion.form>
           ) : (
             <motion.form
@@ -394,7 +395,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               <div>
                 <label
                   htmlFor="regMatricula"
-                  className="block text-xs font-bold skeuo-letterpress-light mb-1"
+                  className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1"
                 >
                   Matrícula Institucional
                 </label>
@@ -415,7 +416,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               <div>
                 <label
                   htmlFor="regNome"
-                  className="block text-xs font-bold skeuo-letterpress-light mb-1"
+                  className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1"
                 >
                   Nome Completo
                 </label>
@@ -437,7 +438,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                 <div>
                   <label
                     htmlFor="regEmail"
-                    className="block text-xs font-bold skeuo-letterpress-light mb-1"
+                    className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1"
                   >
                     E-mail Institucional
                   </label>
@@ -458,7 +459,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                 <div>
                   <label
                     htmlFor="regCpf"
-                    className="block text-xs font-bold skeuo-letterpress-light mb-1"
+                    className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1"
                   >
                     CPF
                   </label>
@@ -477,7 +478,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               <div>
                 <label
                   htmlFor="regCampus"
-                  className="block text-xs font-bold skeuo-letterpress-light mb-1"
+                  className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1"
                 >
                   Campus
                 </label>
@@ -486,7 +487,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     id="regCampus"
                     value={regCampus}
                     onChange={(e) => setRegCampus(e.target.value)}
-                    className="skeuo-input peer h-10 pl-9 pr-4 text-xs cursor-pointer"
+                    className="skeuo-select peer h-10 pl-9 text-xs"
                   >
                     <option value="João Pessoa">Campus João Pessoa</option>
                     <option value="Campina Grande">Campus Campina Grande</option>
@@ -506,7 +507,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               <div>
                 <label
                   htmlFor="regSenha"
-                  className="block text-xs font-bold skeuo-letterpress-light mb-1"
+                  className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1"
                 >
                   Definir Nova Senha
                 </label>
@@ -527,7 +528,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     type="button"
                     onClick={() => setShowRegPassword(!showRegPassword)}
                     aria-label={showRegPassword ? 'Ocultar senha' : 'Exibir senha'}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] p-1 cursor-pointer rounded"
+                    className="skeuo-aux-btn absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] p-1 cursor-pointer"
                   >
                     {showRegPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -535,7 +536,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
 
                 {regSenha.length > 0 && (
                   <div className="mt-2 space-y-1">
-                    <div className="skeuo-well h-2 w-full rounded-full overflow-hidden p-0">
+                    <div className="skeuo-progress-track">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{
@@ -548,7 +549,8 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                               ? '75%'
                               : '100%',
                         }}
-                        className={`h-full transition-all duration-300 ${
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
+                        className={`h-full ${
                           passwordStrength <= 25
                             ? 'bg-[var(--status-alert)]'
                             : passwordStrength <= 50
@@ -569,8 +571,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                 )}
               </div>
 
-              <motion.button
-                whileTap={{ scale: 0.99 }}
+              <button
                 type="submit"
                 disabled={isLoading}
                 className="skeuo-btn-emerald w-full h-[42px] mt-1 font-bold text-[13.5px]"
@@ -586,7 +587,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     <span>Ativar Conta de Aluno</span>
                   </>
                 )}
-              </motion.button>
+              </button>
             </motion.form>
           )}
         </AnimatePresence>

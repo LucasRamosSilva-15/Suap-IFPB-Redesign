@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   FileText,
   Search,
@@ -104,6 +104,17 @@ export function PublicServicesSection() {
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [activeModal, setActiveModal] = useState<ServiceItem | null>(null);
 
+  useEffect(() => {
+    if (!activeModal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveModal(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeModal]);
+
   const categories = ['Todos', 'Acesso', 'Consultas', 'Estágios', 'Diárias'];
 
   const filteredServices = PUBLIC_SERVICES.filter((service) => {
@@ -135,7 +146,7 @@ export function PublicServicesSection() {
           <span>Serviços sem necessidade de login</span>
         </div>
 
-        <h2 className="text-2xl sm:text-[26px] font-extrabold tracking-tight skeuo-letterpress-light">
+        <h2 className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-[var(--ink-primary)] skeuo-letterpress-light">
           Serviços de Acesso Público
         </h2>
 
@@ -150,7 +161,7 @@ export function PublicServicesSection() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar serviço público (ex: Diploma, Processos, Estágio)..."
-              className="skeuo-input peer h-9 rounded-full pl-10 pr-4"
+              className="skeuo-input is-pill peer pl-10 pr-4"
             />
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
           </div>
@@ -187,8 +198,9 @@ export function PublicServicesSection() {
                 initial={{ opacity: 0, scale: 0.94, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.94, y: 10 }}
+                whileHover={{ y: -2 }}
                 transition={{ duration: 0.2, ease: 'easeOut' }}
-                className="group skeuo-card p-5 flex flex-col justify-between gap-3 transition-transform duration-150 hover:-translate-y-0.5"
+                className="group skeuo-card p-5 flex flex-col justify-between gap-3"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3">
@@ -202,7 +214,7 @@ export function PublicServicesSection() {
                     )}
                   </div>
 
-                  <h3 className="text-[14.5px] font-bold skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors">
+                  <h3 className="text-[14.5px] font-bold text-[var(--ink-primary)] skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors">
                     {service.title}
                   </h3>
                   <p className="mt-1.5 text-xs text-[var(--ink-secondary)] leading-relaxed font-normal">
@@ -219,7 +231,7 @@ export function PublicServicesSection() {
                     <button
                       type="button"
                       onClick={() => setActiveModal(service)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--emerald-primary)] hover:underline transition-colors cursor-pointer"
+                      className="skeuo-aux-btn px-1 py-0.5 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--emerald-primary)] hover:underline cursor-pointer"
                     >
                       <span>{service.actionText}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -247,7 +259,7 @@ export function PublicServicesSection() {
               setSearchQuery('');
               setSelectedCategory('Todos');
             }}
-            className="mt-3 skeuo-btn-chrome h-8 px-4 text-xs"
+            className="mt-3 skeuo-btn-chrome is-sm"
           >
             Limpar filtros e ver todos os serviços
           </button>
@@ -256,13 +268,25 @@ export function PublicServicesSection() {
 
       <AnimatePresence>
         {activeModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-backdrop backdrop-blur-xs">
+          <motion.div
+            key="public-service-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setActiveModal(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-backdrop backdrop-blur-xs"
+          >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="public-service-modal-title"
+              onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative w-full max-w-lg skeuo-floating-panel rounded-[var(--skeuo-radius-xl)] p-6 sm:p-7 text-left"
+              className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto skeuo-floating-panel is-modal p-6 sm:p-7 text-left"
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
@@ -270,7 +294,10 @@ export function PublicServicesSection() {
                     <activeModal.icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-bold skeuo-letterpress-light">
+                    <h4
+                      id="public-service-modal-title"
+                      className="text-lg font-bold text-[var(--ink-primary)] skeuo-letterpress-light"
+                    >
                       {activeModal.title}
                     </h4>
                     <span className="text-xs text-[var(--emerald-primary)] font-semibold">
@@ -281,7 +308,7 @@ export function PublicServicesSection() {
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="skeuo-btn-chrome w-8 h-8 px-0 text-xs"
+                  className="skeuo-icon-btn is-sm text-xs"
                   aria-label="Fechar modal"
                 >
                   ✕
@@ -295,7 +322,7 @@ export function PublicServicesSection() {
               <div className="space-y-3 p-4 skeuo-well">
                 {activeModal.id === 'diploma-digital' || activeModal.id === 'docs-gerais' ? (
                   <div>
-                    <label className="block text-xs font-bold skeuo-letterpress-light mb-1.5">
+                    <label className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1.5">
                       Código Verificador / Chave de Autenticidade
                     </label>
                     <input
@@ -306,7 +333,7 @@ export function PublicServicesSection() {
                   </div>
                 ) : activeModal.id.startsWith('resp') ? (
                   <div>
-                    <label className="block text-xs font-bold skeuo-letterpress-light mb-1.5">
+                    <label className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1.5">
                       CPF do Responsável ou Matrícula do Aluno
                     </label>
                     <input
@@ -317,7 +344,7 @@ export function PublicServicesSection() {
                   </div>
                 ) : (
                   <div>
-                    <label className="block text-xs font-bold skeuo-letterpress-light mb-1.5">
+                    <label className="block text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mb-1.5">
                       Número do Processo ou Palavra-chave
                     </label>
                     <input
@@ -338,24 +365,23 @@ export function PublicServicesSection() {
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="skeuo-btn-ghost h-9 px-4 text-xs"
+                  className="skeuo-btn-ghost text-xs"
                 >
                   Cancelar
                 </button>
-                <motion.button
-                  whileTap={{ scale: 0.98 }}
+                <button
                   type="button"
                   onClick={() => {
                     alert('Consulta simulada enviada com sucesso ao servidor público do SUAP IFPB!');
                     setActiveModal(null);
                   }}
-                  className="skeuo-btn-emerald h-9 px-4 text-xs"
+                  className="skeuo-btn-emerald text-xs"
                 >
                   Prosseguir Consulta
-                </motion.button>
+                </button>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </section>
