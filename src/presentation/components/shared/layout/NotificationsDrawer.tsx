@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Bell, CheckCircle2, Clock, FileText, GraduationCap } from 'lucide-react';
 
@@ -10,6 +10,8 @@ interface NotificationsDrawerProps {
 }
 
 export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProps) {
+  const [markedAllRead, setMarkedAllRead] = useState(false);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -20,6 +22,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
+
   const notifications = [
     {
       id: 1,
@@ -27,8 +30,8 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       description: 'Prof. Almir lançou as notas de Programação Web II no sistema.',
       time: 'Há 25 minutos',
       icon: GraduationCap,
-      color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      unread: true,
+      chipClass: 'is-mint',
+      unread: !markedAllRead,
     },
     {
       id: 2,
@@ -36,8 +39,8 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       description: 'Sua justificativa de falta foi acolhida pela Coordenação de Apoio ao Estudante.',
       time: 'Ontem às 16:40',
       icon: CheckCircle2,
-      color: 'bg-blue-50 text-blue-700 border-blue-200',
-      unread: true,
+      chipClass: 'is-info',
+      unread: !markedAllRead,
     },
     {
       id: 3,
@@ -45,8 +48,8 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       description: 'Inscrições abertas para monitoria bolsista e voluntária em TSI.',
       time: 'Há 2 dias',
       icon: FileText,
-      color: 'bg-amber-50 text-amber-700 border-amber-200',
-      unread: true,
+      chipClass: 'is-amber',
+      unread: !markedAllRead,
     },
     {
       id: 4,
@@ -54,10 +57,17 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       description: 'O período de ajuste e confirmação começará em 15 de Dezembro.',
       time: 'Há 5 dias',
       icon: Clock,
-      color: 'bg-slate-50 text-slate-700 border-slate-200',
+      chipClass: '',
       unread: false,
     },
   ];
+
+  const unreadCount = notifications.filter((item) => item.unread).length;
+
+  const handleMarkAllRead = () => {
+    setMarkedAllRead(true);
+    alert('Todas as notificações foram marcadas como lidas.');
+  };
 
   return (
     <AnimatePresence>
@@ -68,7 +78,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50"
+            className="fixed inset-0 skeuo-backdrop z-50"
           />
 
           <motion.div
@@ -79,54 +89,69 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 flex flex-col border-l border-slate-200"
+            className="fixed top-0 right-0 bottom-0 w-full max-w-md skeuo-floating-panel is-drawer z-50 flex flex-col"
           >
-            <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-emerald-100/80 text-[#006633] flex items-center justify-center">
+            <div className="p-4 sm:p-5 skeuo-drawer-header flex items-center justify-between gap-3 shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="skeuo-icon-chip is-lg is-mint">
                   <Bell className="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-800">Mural de Avisos & Notificações</h3>
-                  <p className="text-[11px] text-slate-500">3 não lidas</p>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-[var(--ink-primary)] skeuo-letterpress-light truncate">
+                    Mural de Avisos & Notificações
+                  </h3>
+                  <p className="text-[11px] text-[var(--ink-secondary)] font-medium tabular-nums">
+                    {unreadCount} {unreadCount === 1 ? 'não lida' : 'não lidas'}
+                  </p>
                 </div>
               </div>
 
               <button
+                type="button"
                 onClick={onClose}
-                className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-lg transition-colors cursor-pointer"
+                aria-label="Fechar notificações"
+                title="Fechar"
+                className="skeuo-icon-btn is-sm shrink-0"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4 text-[var(--ink-secondary)]" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 divide-y divide-slate-100">
+            <hr className="skeuo-divider-etched shrink-0" />
+
+            <div className="flex-1 overflow-y-auto skeuo-canvas-linen p-4 space-y-3">
               {notifications.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.id}
-                    className={`pt-3 first:pt-0 p-3 rounded-xl transition-colors ${
-                      item.unread ? 'bg-emerald-50/40 border border-emerald-100' : 'hover:bg-slate-50'
-                    }`}
+                    className={
+                      item.unread
+                        ? 'skeuo-card-inset is-mint p-3.5'
+                        : 'skeuo-well p-3.5'
+                    }
                   >
                     <div className="flex items-start gap-3">
-                      <div className={`p-2 rounded-lg border shrink-0 ${item.color}`}>
+                      <div className={`skeuo-icon-chip ${item.chipClass}`.trim()}>
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
-                          <h4 className="text-xs font-bold text-slate-900 leading-snug">
+                        <div className="flex items-start justify-between gap-2">
+                          <h4 className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light leading-snug">
                             {item.title}
                           </h4>
                           {item.unread && (
-                            <span className="w-2 h-2 rounded-full bg-[#de3831] shrink-0" />
+                            <span
+                              className="skeuo-led-dot is-alert mt-1"
+                              title="Não lida"
+                              aria-label="Não lida"
+                            />
                           )}
                         </div>
-                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                        <p className="text-xs text-[var(--ink-secondary)] mt-1 leading-relaxed">
                           {item.description}
                         </p>
-                        <span className="text-[10px] text-slate-400 mt-2 block font-medium">
+                        <span className="text-[10.5px] text-[var(--ink-muted)] mt-2 block font-medium tabular-nums">
                           {item.time}
                         </span>
                       </div>
@@ -136,12 +161,20 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
               })}
             </div>
 
-            <div className="p-4 border-t border-slate-200 bg-slate-50 text-center">
+            <hr className="skeuo-divider-etched shrink-0" />
+
+            <div className="p-4 skeuo-drawer-footer text-center shrink-0">
               <button
-                onClick={() => alert('Todas as notificações foram marcadas como lidas.')}
-                className="text-xs font-semibold text-[#006633] hover:underline cursor-pointer"
+                type="button"
+                onClick={handleMarkAllRead}
+                disabled={unreadCount === 0}
+                className={
+                  unreadCount > 0
+                    ? 'skeuo-btn-emerald is-sm w-full'
+                    : 'skeuo-btn-chrome is-sm w-full'
+                }
               >
-                Marcar todas como lidas
+                {unreadCount > 0 ? 'Marcar todas como lidas' : 'Todas as notificações lidas'}
               </button>
             </div>
           </motion.div>
@@ -150,4 +183,3 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
     </AnimatePresence>
   );
 }
-

@@ -52,6 +52,24 @@
     border-radius: var(--skeuo-radius-xl);
   }
 
+  .skeuo-floating-panel.is-drawer {
+    border-radius: 0;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: var(--skeuo-rim-outer-dark);
+  }
+
+  .skeuo-drawer-header {
+    background: var(--skeuo-texture-brushed-chrome);
+    color: var(--ink-primary);
+  }
+
+  .skeuo-drawer-footer {
+    background: var(--skeuo-grad-strip-chrome);
+    color: var(--ink-primary);
+  }
+
   .skeuo-floating-panel.is-dark {
     background: var(--skeuo-texture-floating-green);
     border: 1px solid var(--skeuo-emerald-submenu-edge);
@@ -888,6 +906,20 @@
     color: var(--emerald-deep);
   }
 
+  .skeuo-icon-chip.is-info {
+    background: var(--skeuo-chip-info-bg);
+    border: var(--skeuo-chip-info-border);
+    box-shadow: var(--skeuo-shadow-bevel-pill);
+    color: var(--skeuo-chip-info-text);
+  }
+
+  .skeuo-icon-chip.is-amber {
+    background: var(--skeuo-chip-amber-bg);
+    border: var(--skeuo-chip-amber-border);
+    box-shadow: var(--skeuo-shadow-bevel-pill);
+    color: var(--skeuo-chip-amber-text);
+  }
+
   .skeuo-alert-banner {
     display: flex;
     align-items: flex-start;
@@ -1132,6 +1164,11 @@
     border: var(--skeuo-rim-outer-control);
     box-shadow: var(--skeuo-shadow-led-bead);
     flex-shrink: 0;
+  }
+
+  .skeuo-led-dot.is-alert {
+    background: var(--skeuo-grad-alert-led-bead);
+    box-shadow: var(--skeuo-shadow-alert-led-bead);
   }
 
   .skeuo-submenu-item {

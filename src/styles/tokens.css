@@ -20,7 +20,7 @@
 
   --ink-primary: #1E2421;
   --ink-secondary: #4E5A54;
-  --ink-muted: #5E6963;
+  --ink-muted: #56615B;
   --ink-on-dark: #FFFFFF;
   --ink-on-dark-muted: #E2F2E8;
   --ink-on-dark-subtle: #C7E5D3;
@@ -224,6 +224,13 @@
   --skeuo-shadow-led-bead:
     0 0 8px rgba(56, 209, 106, 0.85),
     0 0 2px rgba(56, 209, 106, 1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  --skeuo-alert-led-highlight: #FFC9C4;
+  --skeuo-alert-led-mid: #E0483B;
+  --skeuo-grad-alert-led-bead: radial-gradient(circle at 32% 30%, var(--skeuo-alert-led-highlight) 0%, var(--skeuo-alert-led-mid) 45%, var(--skeuo-alert-edge) 100%);
+  --skeuo-shadow-alert-led-bead:
+    0 0 8px rgba(224, 72, 59, 0.8),
+    0 0 2px rgba(201, 56, 43, 1),
     inset 0 1px 1px rgba(255, 255, 255, 0.8);
 
   --skeuo-letterpress-light: 0 1px 0 rgba(255, 255, 255, 0.9);

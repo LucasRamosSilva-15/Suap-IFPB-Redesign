@@ -108,29 +108,9 @@ export function DashboardTopbar({
           )}
         </div>
 
-        <div className="h-6 w-px bg-[var(--bevel-groove)] mx-0.5 hidden sm:block" />
-
-        <Link
-          href="/dashboard/perfil"
-          className="skeuo-aux-btn flex items-center gap-2.5 px-1.5 py-1 group cursor-pointer"
-          title="Ver Meu Perfil (Dados Gerais, Familiares, Documentos)"
-        >
-          <div className="skeuo-avatar-emerald w-8 h-8 text-xs">
-            LR
-          </div>
-          <div className="hidden sm:flex flex-col text-left">
-            <span className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] skeuo-letterpress-light leading-tight transition-colors motion-reduce:transition-none">
-              Lucas Ramos
-            </span>
-            <span className="text-[10px] text-[var(--ink-muted)] font-medium leading-none mt-0.5">
-              Meus Dados • Perfil
-            </span>
-          </div>
-        </Link>
-
         <Link
           href="/"
-          className="skeuo-icon-btn is-sm ml-0.5"
+          className="skeuo-icon-btn is-sm"
           title="Sair"
           aria-label="Sair"
         >
