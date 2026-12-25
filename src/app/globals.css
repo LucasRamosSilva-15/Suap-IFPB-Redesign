@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/skeuo.css";
 
 :root {
   --background: #f8fafc;

@@ -1,0 +1,267 @@
+:root {
+  --emerald-deep: #0B3D24;
+  --emerald-primary: #126338;
+  --emerald-gel-top: #2E9E5B;
+  --emerald-gel-mid: #1D7F46;
+  --emerald-gel-bottom: #135E34;
+  --emerald-mint-tint: #E3F2E8;
+  --emerald-led: #38D16A;
+
+  --canvas-linen: #EAE7DF;
+  --surface-paper-top: #FFFFFF;
+  --surface-paper-bot: #F5F3EE;
+  --chrome-top: #F7F8F9;
+  --chrome-mid: #E8EBEE;
+  --chrome-bot: #D8DCE0;
+  --well-bg: #E4E2DC;
+  --well-input: #F2F0EB;
+  --slate-footer-top: #4A5258;
+  --slate-footer-bot: #333A3F;
+
+  --ink-primary: #1E2421;
+  --ink-secondary: #4E5A54;
+  --ink-muted: #7A857F;
+  --ink-on-dark: #FFFFFF;
+  --ink-on-dark-muted: #E2F2E8;
+  --ink-on-dark-subtle: #A7CEB6;
+  --bevel-highlight: rgba(255, 255, 255, 0.85);
+  --bevel-groove: rgba(0, 0, 0, 0.14);
+
+  --status-success: #1E824C;
+  --status-warning: #E09624;
+  --status-info: #2B6CB0;
+  --status-alert: #C9382B;
+
+  --skeuo-emerald-edge: #0C3F23;
+  --skeuo-emerald-dark-edge: #072817;
+  --skeuo-emerald-submenu-edge: #052012;
+  --skeuo-emerald-forest-top: #167543;
+  --skeuo-emerald-submenu-top: #13683B;
+  --skeuo-emerald-submenu-bot: #09321D;
+  --skeuo-emerald-hover-top: #35B067;
+  --skeuo-emerald-hover-mid: #248D50;
+  --skeuo-emerald-hover-bot: #166B3B;
+  --skeuo-emerald-active-top: #12562F;
+  --skeuo-emerald-active-bot: #19703E;
+  --skeuo-emerald-led-highlight: #B9FFCE;
+  --skeuo-emerald-led-edge: #168C3E;
+
+  --skeuo-chrome-header-mid: #EAECEF;
+  --skeuo-chrome-hover-mid: #EEF1F4;
+  --skeuo-chrome-hover-bot: #DFE3E7;
+  --skeuo-chrome-active-top: #CFD4D9;
+  --skeuo-chrome-active-bot: #E2E5E8;
+  --skeuo-chrome-border: #B5BCC2;
+  --skeuo-chrome-hairline: #9FA7B0;
+
+  --skeuo-paper-tint-top: #FAF9F6;
+  --skeuo-paper-tint-bot: #EFECE5;
+  --skeuo-ghost-bot: #F3F0E9;
+  --skeuo-ghost-hover-bot: #EDEAE2;
+  --skeuo-ghost-active: #E5E2DA;
+  --skeuo-well-top: #DDDAD2;
+  --skeuo-well-mid: #E7E5DF;
+  --skeuo-well-bot: #EFEDE8;
+  --skeuo-well-focus-bg: #F7F6F2;
+  --skeuo-well-error-bg: #FAF2F1;
+  --skeuo-dark-well-bg: rgba(5, 28, 16, 0.65);
+
+  --skeuo-success-top: #26995B;
+  --skeuo-success-edge: #125732;
+  --skeuo-warning-top: #ECA938;
+  --skeuo-warning-edge: #9A630D;
+  --skeuo-info-top: #3B82CE;
+  --skeuo-info-edge: #1D4D82;
+  --skeuo-alert-top: #D54437;
+  --skeuo-alert-bot: #9E251B;
+  --skeuo-alert-edge: #721912;
+  --skeuo-alert-hover-top: #E25043;
+  --skeuo-alert-hover-mid: #D33F32;
+  --skeuo-alert-hover-bot: #AD2A1F;
+  --skeuo-alert-active-top: #912017;
+  --skeuo-alert-active-bot: #B32E23;
+
+  --skeuo-font-sans: 'Inter', 'Lucida Grande', 'Helvetica Neue', Arial, sans-serif;
+  --skeuo-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --skeuo-text-display: 1.75rem;
+  --skeuo-text-heading: 1.125rem;
+  --skeuo-text-title: 0.875rem;
+  --skeuo-text-body: 0.8125rem;
+  --skeuo-text-control: 0.78125rem;
+  --skeuo-text-badge: 0.71875rem;
+  --skeuo-text-micro: 0.625rem;
+
+  --skeuo-leading-body: 1.5;
+  --skeuo-tracking-display: -0.02em;
+  --skeuo-tracking-micro: 0.06em;
+
+  --skeuo-radius-xs: 4px;
+  --skeuo-radius-day: 5px;
+  --skeuo-radius-sm: 6px;
+  --skeuo-radius-nav: 7px;
+  --skeuo-radius-md: 8px;
+  --skeuo-radius-panel: 10px;
+  --skeuo-radius-lg: 12px;
+  --skeuo-radius-xl: 14px;
+  --skeuo-radius-pill: 9999px;
+
+  --skeuo-rim-outer-dark: 1px solid rgba(0, 0, 0, 0.16);
+  --skeuo-rim-outer-control: 1px solid rgba(0, 0, 0, 0.2);
+  --skeuo-rim-outer-subtle: 1px solid rgba(0, 0, 0, 0.14);
+  --skeuo-rim-outer-well: 1px solid rgba(0, 0, 0, 0.18);
+  --skeuo-rim-outer-dark-surface: 1px solid var(--skeuo-emerald-dark-edge);
+  --skeuo-rim-specular: inset 0 1px 0 var(--bevel-highlight);
+  --skeuo-rim-specular-bright: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --skeuo-rim-specular-gel: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --skeuo-rim-specular-dark: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  --skeuo-elev-minus-2:
+    inset 0 2px 5px rgba(0, 0, 0, 0.18),
+    0 1px 0 #FFFFFF;
+  --skeuo-elev-minus-1:
+    inset 0 1px 2px rgba(0, 0, 0, 0.09);
+  --skeuo-elev-0: none;
+  --skeuo-elev-1:
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 var(--bevel-highlight);
+  --skeuo-elev-2:
+    0 2px 3px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --skeuo-elev-3:
+    0 10px 24px rgba(11, 61, 36, 0.22),
+    0 3px 6px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  --skeuo-shadow-card:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  --skeuo-shadow-topbar:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45),
+    0 3px 8px rgba(0, 0, 0, 0.1);
+  --skeuo-shadow-sidebar:
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset -1px 0 0 rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 16px rgba(11, 61, 36, 0.22);
+  --skeuo-shadow-floating-dark:
+    0 10px 24px rgba(11, 61, 36, 0.24),
+    0 3px 6px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --skeuo-shadow-well-dark:
+    inset 0 2px 5px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+
+  --skeuo-shadow-emerald-btn:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 2px 4px rgba(11, 61, 36, 0.22);
+  --skeuo-shadow-emerald-btn-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 4px 8px rgba(11, 61, 36, 0.28);
+  --skeuo-shadow-emerald-btn-active:
+    inset 0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  --skeuo-shadow-focus-emerald:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 0 0 3px rgba(46, 158, 91, 0.34),
+    0 2px 4px rgba(11, 61, 36, 0.2);
+
+  --skeuo-shadow-chrome-btn:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 2px 3px rgba(0, 0, 0, 0.09);
+  --skeuo-shadow-chrome-btn-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 3px 5px rgba(0, 0, 0, 0.12);
+  --skeuo-shadow-chrome-btn-active:
+    inset 0 2px 4px rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+  --skeuo-shadow-focus-chrome:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 0 0 3px rgba(46, 158, 91, 0.28);
+
+  --skeuo-shadow-ghost-btn: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --skeuo-shadow-ghost-btn-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 3px rgba(0, 0, 0, 0.07);
+  --skeuo-shadow-ghost-btn-active: inset 0 2px 3px rgba(0, 0, 0, 0.16);
+
+  --skeuo-shadow-alert-btn:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+    0 2px 4px rgba(158, 37, 27, 0.24);
+  --skeuo-shadow-alert-btn-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 4px 8px rgba(158, 37, 27, 0.28);
+  --skeuo-shadow-focus-alert:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 0 3px rgba(201, 56, 43, 0.28);
+
+  --skeuo-shadow-input-focus:
+    inset 0 2px 4px rgba(0, 0, 0, 0.12),
+    0 0 0 3px rgba(46, 158, 91, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.92);
+  --skeuo-shadow-input-error:
+    inset 0 2px 4px rgba(201, 56, 43, 0.14),
+    0 0 0 2px rgba(201, 56, 43, 0.18);
+
+  --skeuo-shadow-badge:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14),
+    0 1px 3px rgba(0, 0, 0, 0.18);
+  --skeuo-shadow-led-pill:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 4px rgba(11, 61, 36, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  --skeuo-shadow-led-bead:
+    0 0 8px rgba(56, 209, 106, 0.85),
+    0 0 2px rgba(56, 209, 106, 1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+
+  --skeuo-letterpress-light: 0 1px 0 rgba(255, 255, 255, 0.9);
+  --skeuo-letterpress-dark: 0 -1px 0 rgba(0, 0, 0, 0.55);
+  --skeuo-letterpress-gel: 0 -1px 0 rgba(0, 0, 0, 0.45);
+
+  --skeuo-texture-linen-canvas:
+    radial-gradient(ellipse 90% 420px at 50% 0%, rgba(255, 255, 255, 0.45) 0%, rgba(234, 231, 223, 0) 70%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.012) 0px, rgba(0, 0, 0, 0.012) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 3px);
+  --skeuo-texture-brushed-chrome:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 1px, rgba(0, 0, 0, 0.012) 1px, rgba(0, 0, 0, 0.012) 2px),
+    linear-gradient(180deg, var(--chrome-top) 0%, var(--skeuo-chrome-header-mid) 48%, var(--chrome-bot) 100%);
+  --skeuo-texture-brushed-green:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0px, rgba(255, 255, 255, 0.04) 1px, rgba(0, 0, 0, 0.07) 1px, rgba(0, 0, 0, 0.07) 2px),
+    linear-gradient(180deg, var(--skeuo-emerald-forest-top) 0%, var(--emerald-primary) 38%, var(--emerald-deep) 100%);
+  --skeuo-texture-floating-green:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, rgba(0, 0, 0, 0.06) 1px, rgba(0, 0, 0, 0.06) 2px),
+    linear-gradient(180deg, var(--skeuo-emerald-submenu-top) 0%, var(--skeuo-emerald-submenu-bot) 100%);
+
+  --skeuo-grad-paper: linear-gradient(180deg, var(--surface-paper-top) 0%, var(--surface-paper-bot) 100%);
+  --skeuo-grad-well: linear-gradient(180deg, var(--skeuo-well-top) 0%, var(--well-bg) 45%, var(--skeuo-well-bot) 100%);
+  --skeuo-grad-emerald-gel: linear-gradient(180deg, var(--emerald-gel-top) 0%, var(--emerald-gel-mid) 54%, var(--emerald-gel-bottom) 100%);
+  --skeuo-grad-emerald-hover: linear-gradient(180deg, var(--skeuo-emerald-hover-top) 0%, var(--skeuo-emerald-hover-mid) 54%, var(--skeuo-emerald-hover-bot) 100%);
+  --skeuo-grad-emerald-active: linear-gradient(180deg, var(--skeuo-emerald-active-top) 0%, var(--skeuo-emerald-active-bot) 100%);
+  --skeuo-grad-chrome: linear-gradient(180deg, var(--chrome-top) 0%, var(--chrome-mid) 54%, var(--chrome-bot) 100%);
+  --skeuo-grad-chrome-hover: linear-gradient(180deg, var(--surface-paper-top) 0%, var(--skeuo-chrome-hover-mid) 54%, var(--skeuo-chrome-hover-bot) 100%);
+  --skeuo-grad-chrome-active: linear-gradient(180deg, var(--skeuo-chrome-active-top) 0%, var(--skeuo-chrome-active-bot) 100%);
+  --skeuo-grad-ghost: linear-gradient(180deg, var(--skeuo-paper-tint-top) 0%, var(--skeuo-ghost-bot) 100%);
+  --skeuo-grad-ghost-hover: linear-gradient(180deg, var(--surface-paper-top) 0%, var(--skeuo-ghost-hover-bot) 100%);
+  --skeuo-grad-alert: linear-gradient(180deg, var(--skeuo-alert-top) 0%, var(--status-alert) 50%, var(--skeuo-alert-bot) 100%);
+  --skeuo-grad-alert-hover: linear-gradient(180deg, var(--skeuo-alert-hover-top) 0%, var(--skeuo-alert-hover-mid) 50%, var(--skeuo-alert-hover-bot) 100%);
+  --skeuo-grad-alert-active: linear-gradient(180deg, var(--skeuo-alert-active-top) 0%, var(--skeuo-alert-active-bot) 100%);
+  --skeuo-grad-specular-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.03) 100%);
+  --skeuo-grad-etched-light: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.14) 50%, rgba(255, 255, 255, 0.92) 50%, rgba(255, 255, 255, 0.92) 100%);
+  --skeuo-grad-etched-dark: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.16) 100%);
+  --skeuo-grad-led-pill: linear-gradient(180deg, var(--emerald-primary) 0%, var(--emerald-deep) 100%);
+  --skeuo-grad-led-bead: radial-gradient(circle at 32% 30%, var(--skeuo-emerald-led-highlight) 0%, var(--emerald-led) 45%, var(--skeuo-emerald-led-edge) 100%);
+  --skeuo-grad-success: linear-gradient(180deg, var(--skeuo-success-top) 0%, var(--status-success) 100%);
+  --skeuo-grad-warning: linear-gradient(180deg, var(--skeuo-warning-top) 0%, var(--status-warning) 100%);
+  --skeuo-grad-info: linear-gradient(180deg, var(--skeuo-info-top) 0%, var(--status-info) 100%);
+}
