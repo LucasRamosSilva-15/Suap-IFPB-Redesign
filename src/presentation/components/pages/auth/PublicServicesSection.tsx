@@ -45,7 +45,6 @@ const PUBLIC_SERVICES: ServiceItem[] = [
     tag: 'Consulta Direta',
     actionText: 'Consultar por CPF',
   },
-
   {
     id: 'diploma-digital',
     title: 'Validação de Diploma Digital',
@@ -80,7 +79,6 @@ const PUBLIC_SERVICES: ServiceItem[] = [
     icon: BookOpen,
     actionText: 'Ver Cursos',
   },
-
   {
     id: 'avaliacao-estagio',
     title: 'Avaliação de Estágio Supervisionado',
@@ -90,7 +88,6 @@ const PUBLIC_SERVICES: ServiceItem[] = [
     tag: 'Empresas Concedentes',
     actionText: 'Acessar Avaliação',
   },
-
   {
     id: 'diarias-relatorio',
     title: 'Diárias, Passagens & Prestação de Contas',
@@ -125,7 +122,7 @@ export function PublicServicesSection() {
   });
 
   return (
-    <section id="servicos-publicos" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-14">
+    <section id="servicos-publicos" className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
       <motion.div
         initial={{ opacity: 0, y: -8 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -133,46 +130,44 @@ export function PublicServicesSection() {
         transition={{ duration: 0.35 }}
         className="flex flex-col items-center text-center mb-8"
       >
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/90 text-slate-700 text-xs font-bold mb-3 shadow-2xs">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#006633]" />
+        <div className="skeuo-bevel-pill text-[var(--emerald-deep)] mb-3">
+          <ShieldCheck className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
           <span>Serviços sem necessidade de login</span>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-[26px] font-extrabold tracking-tight skeuo-letterpress-light">
           Serviços de Acesso Público
         </h2>
 
-        <p className="mt-2 text-sm text-slate-600 max-w-xl">
+        <p className="mt-1.5 text-[13.5px] text-[var(--ink-secondary)] skeuo-letterpress-light max-w-xl">
           Consulte documentos, autentique diplomas, acompanhe processos administrativos ou acesse a área de responsáveis sem precisar de login.
         </p>
 
-        <div className="w-full max-w-xl mt-6 flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1 group">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#006633] transition-colors" />
+        <div className="w-full max-w-2xl mt-6 flex flex-col sm:flex-row items-center gap-3">
+          <div className="relative w-full sm:flex-1">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar serviço público (ex: Diploma, Processos, Estágio)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all shadow-xs"
+              className="skeuo-input peer h-9 rounded-full pl-10 pr-4"
             />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
           </div>
 
-          <div className="flex items-center gap-1.5 flex-wrap sm:flex-nowrap justify-center [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-center">
             {categories.map((cat) => (
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+              <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 type="button"
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors whitespace-nowrap select-none ${selectedCategory === cat
-                    ? 'bg-[#006633] text-white shadow-xs'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 shadow-2xs'
-                  }`}
+                aria-pressed={selectedCategory === cat}
+                className={`skeuo-filter-pill ${
+                  selectedCategory === cat ? 'is-active' : ''
+                }`}
               >
                 {cat}
-              </motion.button>
+              </button>
             ))}
           </div>
         </div>
@@ -189,50 +184,47 @@ export function PublicServicesSection() {
               <motion.div
                 layout
                 key={service.id}
-                initial={{ opacity: 0, scale: 0.92, y: 12 }}
+                initial={{ opacity: 0, scale: 0.94, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.92, y: 12 }}
-                transition={{ duration: 0.22, ease: 'easeOut' }}
-                whileHover={{
-                  y: -4,
-                  boxShadow:
-                    '0 16px 36px -6px rgba(0,102,51,0.12), 0 6px 18px -2px rgba(15,23,42,0.05)',
-                  transition: { duration: 0.18, ease: 'easeOut' },
-                }}
-                className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white border border-slate-200/90 shadow-[0_4px_16px_-4px_rgba(0,0,0,0.06),0_1px_3px_0_rgba(0,0,0,0.02)] transition-colors duration-200"
+                exit={{ opacity: 0, scale: 0.94, y: 10 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+                className="group skeuo-card p-5 flex flex-col justify-between gap-3 transition-transform duration-150 hover:-translate-y-0.5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3">
-                    <div className="p-2.5 rounded-xl bg-emerald-50 text-[#006633] border border-emerald-100/90 shadow-2xs group-hover:scale-108 group-hover:bg-emerald-100/80 transition-all duration-200">
-                      <Icon className="w-5 h-5" />
+                    <div className="skeuo-icon-chip is-lg is-mint group-hover:scale-105 transition-transform duration-150">
+                      <Icon className="w-[18px] h-[18px]" />
                     </div>
                     {service.tag && (
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-700">
+                      <span className="skeuo-bevel-pill text-[10.5px]">
                         {service.tag}
                       </span>
                     )}
                   </div>
 
-                  <h3 className="text-base font-extrabold text-slate-900 group-hover:text-[#006633] transition-colors">
+                  <h3 className="text-[14.5px] font-bold skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors">
                     {service.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-slate-600 leading-relaxed font-normal">
+                  <p className="mt-1.5 text-xs text-[var(--ink-secondary)] leading-relaxed font-normal">
                     {service.description}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">
-                    {service.category}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveModal(service)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#006633] hover:text-[#004d26] transition-colors cursor-pointer group-hover:translate-x-0.5"
-                  >
-                    <span>{service.actionText}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </button>
+                <div className="space-y-3 pt-1">
+                  <hr className="skeuo-divider-etched" />
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] text-[var(--ink-muted)] font-extrabold uppercase tracking-[0.07em]">
+                      {service.category}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal(service)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--emerald-primary)] hover:underline transition-colors cursor-pointer"
+                    >
+                      <span>{service.actionText}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
               </motion.div>
             );
@@ -244,9 +236,9 @@ export function PublicServicesSection() {
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="text-center py-12 rounded-2xl bg-white border border-slate-200 shadow-xs"
+          className="skeuo-card text-center py-12 px-4"
         >
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[var(--ink-secondary)]">
             Nenhum serviço público encontrado para &quot;{searchQuery}&quot; na categoria &quot;{selectedCategory}&quot;.
           </p>
           <button
@@ -255,7 +247,7 @@ export function PublicServicesSection() {
               setSearchQuery('');
               setSelectedCategory('Todos');
             }}
-            className="mt-2 text-xs font-bold text-[#006633] hover:underline cursor-pointer"
+            className="mt-3 skeuo-btn-chrome h-8 px-4 text-xs"
           >
             Limpar filtros e ver todos os serviços
           </button>
@@ -264,24 +256,24 @@ export function PublicServicesSection() {
 
       <AnimatePresence>
         {activeModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 skeuo-backdrop backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative w-full max-w-lg rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] text-left"
+              className="relative w-full max-w-lg skeuo-floating-panel rounded-[var(--skeuo-radius-xl)] p-6 sm:p-7 text-left"
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-100 text-[#006633] shadow-xs">
+                  <div className="skeuo-icon-chip is-lg is-mint">
                     <activeModal.icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-bold text-slate-900">
+                    <h4 className="text-lg font-bold skeuo-letterpress-light">
                       {activeModal.title}
                     </h4>
-                    <span className="text-xs text-[#006633] font-semibold">
+                    <span className="text-xs text-[var(--emerald-primary)] font-semibold">
                       Portal Público IFPB
                     </span>
                   </div>
@@ -289,54 +281,55 @@ export function PublicServicesSection() {
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="text-slate-400 hover:text-slate-700 text-sm p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="skeuo-btn-chrome w-8 h-8 px-0 text-xs"
+                  aria-label="Fechar modal"
                 >
                   ✕
                 </button>
               </div>
 
-              <p className="text-xs text-slate-600 leading-relaxed mb-4">
+              <p className="text-xs text-[var(--ink-secondary)] leading-relaxed mb-4">
                 {activeModal.description}
               </p>
 
-              <div className="space-y-3 p-4 rounded-2xl bg-slate-50/90 border border-slate-200/90 shadow-2xs">
+              <div className="space-y-3 p-4 skeuo-well">
                 {activeModal.id === 'diploma-digital' || activeModal.id === 'docs-gerais' ? (
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold skeuo-letterpress-light mb-1.5">
                       Código Verificador / Chave de Autenticidade
                     </label>
                     <input
                       type="text"
                       placeholder="Ex: 8A2F.9B11.C400.77DE"
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs font-mono focus:ring-2 focus:ring-[#006633] focus:outline-none shadow-2xs"
+                      className="skeuo-input font-mono text-xs"
                     />
                   </div>
                 ) : activeModal.id.startsWith('resp') ? (
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold skeuo-letterpress-light mb-1.5">
                       CPF do Responsável ou Matrícula do Aluno
                     </label>
                     <input
                       type="text"
                       placeholder="000.000.000-00 ou 2026101404..."
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs focus:ring-2 focus:ring-[#006633] focus:outline-none shadow-2xs"
+                      className="skeuo-input text-xs"
                     />
                   </div>
                 ) : (
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                    <label className="block text-xs font-bold skeuo-letterpress-light mb-1.5">
                       Número do Processo ou Palavra-chave
                     </label>
                     <input
                       type="text"
                       placeholder="Ex: 23000.012345/2026-00"
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900 text-xs focus:ring-2 focus:ring-[#006633] focus:outline-none shadow-2xs"
+                      className="skeuo-input text-xs"
                     />
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 text-[11px] text-slate-500 font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#006633]" />
+                <div className="flex items-center gap-2 text-[11px] text-[var(--ink-secondary)] font-medium">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
                   <span>Ambiente seguro mantido pela Diretoria de TI do IFPB</span>
                 </div>
               </div>
@@ -345,19 +338,18 @@ export function PublicServicesSection() {
                 <button
                   type="button"
                   onClick={() => setActiveModal(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+                  className="skeuo-btn-ghost h-9 px-4 text-xs"
                 >
                   Cancelar
                 </button>
                 <motion.button
-                  whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={() => {
                     alert('Consulta simulada enviada com sucesso ao servidor público do SUAP IFPB!');
                     setActiveModal(null);
                   }}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-[#006633] hover:bg-[#004d26] text-white shadow-[0_6px_16px_-3px_rgba(0,102,51,0.35)] transition-all cursor-pointer"
+                  className="skeuo-btn-emerald h-9 px-4 text-xs"
                 >
                   Prosseguir Consulta
                 </motion.button>

@@ -638,4 +638,152 @@
     color: var(--ink-on-dark);
     text-shadow: var(--skeuo-letterpress-dark);
   }
+
+  .skeuo-spotlight-linen {
+    background-image: var(--skeuo-texture-linen-spotlight), var(--skeuo-texture-linen-canvas);
+  }
+
+  .skeuo-gov-bar {
+    background: var(--skeuo-texture-gov-bar);
+    border-bottom: 1px solid var(--skeuo-gov-edge);
+    box-shadow: var(--skeuo-shadow-gov-bar);
+    color: var(--ink-on-dark-muted);
+    font-family: var(--skeuo-font-sans);
+  }
+
+  .skeuo-gov-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--skeuo-radius-pill);
+    font-family: var(--skeuo-font-sans);
+    font-size: var(--skeuo-text-badge);
+    font-weight: 700;
+    color: var(--ink-on-dark);
+    text-shadow: var(--skeuo-letterpress-dark);
+    background: var(--skeuo-gov-pill-bg);
+    border: 1px solid var(--skeuo-gov-pill-border);
+    box-shadow: var(--skeuo-gov-pill-shadow);
+    transition: background 140ms ease;
+  }
+
+  .skeuo-gov-pill:hover {
+    background: var(--skeuo-gov-pill-hover);
+  }
+
+  .skeuo-footer {
+    background: var(--skeuo-texture-footer);
+    border-top: 1px solid var(--skeuo-footer-edge);
+    box-shadow: var(--skeuo-shadow-footer);
+    color: var(--skeuo-footer-ink);
+    font-family: var(--skeuo-font-sans);
+  }
+
+  .skeuo-bevel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--skeuo-radius-pill);
+    font-family: var(--skeuo-font-sans);
+    font-size: var(--skeuo-text-badge);
+    font-weight: 700;
+    color: var(--ink-secondary);
+    text-shadow: var(--skeuo-letterpress-light);
+    background: var(--skeuo-grad-bevel-pill);
+    border: var(--skeuo-rim-outer-subtle);
+    box-shadow: var(--skeuo-shadow-bevel-pill);
+    white-space: nowrap;
+  }
+
+  .skeuo-helper-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: var(--skeuo-radius-md);
+    border: var(--skeuo-rim-outer-subtle);
+    background: var(--skeuo-grad-strip-chrome);
+    box-shadow: var(--skeuo-shadow-strip);
+    text-align: left;
+    cursor: pointer;
+    transition: filter 140ms ease, transform 90ms ease;
+  }
+
+  .skeuo-helper-strip:hover {
+    filter: brightness(0.985);
+  }
+
+  .skeuo-helper-strip:active {
+    transform: translateY(1px);
+  }
+
+  .skeuo-helper-strip.is-mint {
+    background: var(--skeuo-grad-strip-mint);
+    border: var(--skeuo-strip-mint-border);
+  }
+
+  .skeuo-icon-chip {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--skeuo-radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--skeuo-grad-chrome);
+    border: var(--skeuo-rim-outer-well);
+    box-shadow: var(--skeuo-shadow-chrome-btn);
+    color: var(--ink-secondary);
+  }
+
+  .skeuo-icon-chip.is-lg {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--skeuo-radius-md);
+  }
+
+  .skeuo-icon-chip.is-emerald {
+    background: var(--skeuo-grad-emerald-gel);
+    border: 1px solid var(--skeuo-emerald-edge);
+    box-shadow: var(--skeuo-shadow-emerald-btn);
+    color: var(--ink-on-dark);
+  }
+
+  .skeuo-icon-chip.is-mint {
+    background: var(--skeuo-grad-chip-mint);
+    border: var(--skeuo-chip-mint-border);
+    box-shadow: var(--skeuo-shadow-chip-mint);
+    color: var(--emerald-deep);
+  }
+
+  .skeuo-alert-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--skeuo-radius-md);
+    font-family: var(--skeuo-font-sans);
+    font-size: var(--skeuo-text-badge);
+    box-shadow: var(--skeuo-elev-minus-1);
+  }
+
+  .skeuo-alert-banner.is-error {
+    background: var(--skeuo-well-error-bg);
+    border: var(--skeuo-alert-banner-error-border);
+    color: var(--skeuo-alert-edge);
+  }
+
+  .skeuo-alert-banner.is-success {
+    background: var(--emerald-mint-tint);
+    border: var(--skeuo-alert-banner-success-border);
+    color: var(--emerald-deep);
+  }
+
+  .skeuo-backdrop {
+    background-color: var(--skeuo-backdrop-dark);
+  }
 }

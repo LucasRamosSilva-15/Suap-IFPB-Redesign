@@ -21,8 +21,19 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 import { loginUser, registerUser } from '@/presentation/lib/api';
 
+interface AuthUser {
+  id?: string;
+  matricula: string;
+  nome: string;
+  email?: string;
+  campus: string;
+  periodoAtual?: number;
+  cra?: number;
+  situacao?: string;
+}
+
 interface AuthCardProps {
-  onSuccessLogin?: (userData: any) => void;
+  onSuccessLogin?: (userData: AuthUser) => void;
 }
 
 export function AuthCard({ onSuccessLogin }: AuthCardProps) {
@@ -45,7 +56,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [loggedUser, setLoggedUser] = useState<any | null>(null);
+  const [loggedUser, setLoggedUser] = useState<AuthUser | null>(null);
 
   const fillDemoCredentials = () => {
     setActiveTab('login');
@@ -86,8 +97,9 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
       setTimeout(() => {
         router.push('/dashboard');
       }, 500);
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Falha ao autenticar.');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Falha ao autenticar.';
+      setErrorMessage(msg || 'Falha ao autenticar.');
     } finally {
       setIsLoading(false);
     }
@@ -115,8 +127,9 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
       if (onSuccessLogin) {
         onSuccessLogin(response.usuario);
       }
-    } catch (err: any) {
-      setErrorMessage(err.message || 'Falha ao registrar.');
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Falha ao registrar.';
+      setErrorMessage(msg || 'Falha ao registrar.');
     } finally {
       setIsLoading(false);
     }
@@ -128,47 +141,55 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-md mx-auto p-6 sm:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-[0_20px_50px_-12px_rgba(0,102,51,0.12),0_8px_24px_-4px_rgba(15,23,42,0.06)] text-center"
+        className="w-full max-w-[430px] mx-auto p-6 sm:p-7 skeuo-card text-center"
       >
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: 'spring', stiffness: 400, damping: 25, delay: 0.1 }}
-          className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-[#006633] shadow-inner"
+          className="skeuo-icon-chip is-lg is-mint mx-auto mb-4"
         >
-          <CheckCircle2 className="w-8 h-8" />
+          <CheckCircle2 className="w-6 h-6 text-[var(--emerald-primary)]" />
         </motion.div>
 
-        <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-[#006633] border border-emerald-200 mb-2">
+        <span className="skeuo-badge-semantic mb-2">
           Autenticado no SUAP
         </span>
-        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 mb-1">
+        <h3 className="text-xl sm:text-2xl font-extrabold skeuo-letterpress-light mb-1">
           {loggedUser.nome}
         </h3>
-        <p className="text-xs text-slate-500 mb-6 font-mono">
+        <p className="text-xs text-[var(--ink-muted)] mb-5 font-mono">
           Matrícula: {loggedUser.matricula} • {loggedUser.campus}
         </p>
 
-        <div className="grid grid-cols-2 gap-3 mb-6 p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 text-left shadow-xs">
+        <div className="grid grid-cols-2 gap-3 mb-6 p-4 skeuo-well text-left">
           <div>
-            <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Período Letivo</span>
-            <p className="text-sm font-bold text-slate-900 mt-0.5">2026.1 ({loggedUser.periodoAtual}º)</p>
+            <span className="text-[10px] text-[var(--ink-secondary)] font-bold uppercase tracking-[0.06em] skeuo-letterpress-light">
+              Período Letivo
+            </span>
+            <p className="text-sm font-bold text-[var(--ink-primary)] mt-0.5 tabular-nums">
+              2026.1 ({loggedUser.periodoAtual}º)
+            </p>
           </div>
           <div>
-            <span className="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">CRA Geral</span>
-            <p className="text-sm font-bold text-[#006633] mt-0.5">{loggedUser.cra?.toFixed(1) || '87.5'}</p>
+            <span className="text-[10px] text-[var(--ink-secondary)] font-bold uppercase tracking-[0.06em] skeuo-letterpress-light">
+              CRA Geral
+            </span>
+            <p className="text-sm font-bold text-[var(--emerald-primary)] mt-0.5 tabular-nums">
+              {loggedUser.cra?.toFixed(1) || '87.5'}
+            </p>
           </div>
         </div>
 
         <div className="flex flex-col gap-2.5">
           <motion.button
-            whileHover={{ scale: 1.015, y: -1 }}
-            whileTap={{ scale: 0.985 }}
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.99 }}
             type="button"
             onClick={() => {
               alert('Avançando para o Dashboard Acadêmico com Bento Grid e Boletim!');
             }}
-            className="w-full min-h-[46px] py-3 px-5 rounded-xl font-bold text-sm bg-gradient-to-r from-[#006633] to-[#005229] hover:from-[#00592e] hover:to-[#004724] text-white shadow-[0_8px_20px_-4px_rgba(0,102,51,0.35)] transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="skeuo-btn-emerald w-full h-[42px] font-bold"
           >
             <span>Acessar Painel do Aluno</span>
             <ArrowRight className="w-4 h-4" />
@@ -181,7 +202,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               setLoggedUser(null);
               setSuccessMessage(null);
             }}
-            className="w-full min-h-[44px] py-2 px-4 rounded-xl font-semibold text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="skeuo-btn-ghost w-full h-10 text-xs"
           >
             Sair ou Trocar Conta
           </motion.button>
@@ -191,52 +212,38 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
   }
 
   return (
-    <div className="w-full max-w-md mx-auto">
+    <div className="w-full max-w-[430px] mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="relative rounded-3xl bg-white border border-slate-200/90 shadow-[0_16px_40px_-8px_rgba(0,0,0,0.08),0_4px_16px_-2px_rgba(0,0,0,0.04)] p-6 sm:p-8"
+        className="relative skeuo-card rounded-[var(--skeuo-radius-xl)] p-5 sm:p-6"
       >
-        <div className="relative flex rounded-xl bg-slate-100/90 p-1 mb-6 border border-slate-200/80 shadow-inner">
+        <div role="tablist" className="skeuo-segmented-track w-full mb-5">
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'login'}
             onClick={() => {
               setActiveTab('login');
               setErrorMessage(null);
             }}
-            className={`relative flex-1 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer z-10 ${
-              activeTab === 'login' ? 'text-slate-900' : 'text-slate-500 hover:text-slate-900'
-            }`}
+            className={`skeuo-segmented-tab ${activeTab === 'login' ? 'is-active' : ''}`}
           >
-            {activeTab === 'login' && (
-              <motion.div
-                layoutId="activeTabPill"
-                className="absolute inset-0 bg-white rounded-lg shadow-sm border border-slate-200/80"
-                transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-              />
-            )}
-            <span className="relative z-10">Acessar Conta</span>
+            Acessar Conta
           </button>
 
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'register'}
             onClick={() => {
               setActiveTab('register');
               setErrorMessage(null);
             }}
-            className={`relative flex-1 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer z-10 ${
-              activeTab === 'register' ? 'text-slate-900' : 'text-slate-500 hover:text-slate-900'
-            }`}
+            className={`skeuo-segmented-tab ${activeTab === 'register' ? 'is-active' : ''}`}
           >
-            {activeTab === 'register' && (
-              <motion.div
-                layoutId="activeTabPill"
-                className="absolute inset-0 bg-white rounded-lg shadow-sm border border-slate-200/80"
-                transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-              />
-            )}
-            <span className="relative z-10">Primeiro Acesso</span>
+            Primeiro Acesso
           </button>
         </div>
 
@@ -247,9 +254,9 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               animate={{ opacity: 1, y: 0, height: 'auto' }}
               exit={{ opacity: 0, y: -6, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs mb-5 shadow-xs"
+              className="skeuo-alert-banner is-error mb-4"
             >
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--status-alert)]" />
               <span className="font-medium">{errorMessage}</span>
             </motion.div>
           )}
@@ -260,9 +267,9 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               animate={{ opacity: 1, y: 0, height: 'auto' }}
               exit={{ opacity: 0, y: -6, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs mb-5 shadow-xs"
+              className="skeuo-alert-banner is-success mb-4"
             >
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#006633]" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[var(--emerald-primary)]" />
               <span className="font-medium">{successMessage}</span>
             </motion.div>
           )}
@@ -282,14 +289,11 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               <div>
                 <label
                   htmlFor="identificador"
-                  className="block text-xs font-bold text-slate-700 mb-1.5"
+                  className="block text-xs font-bold skeuo-letterpress-light mb-1.5"
                 >
                   Usuário (Matrícula ou E-mail)
                 </label>
-                <div className="relative group">
-                  <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#006633] transition-colors">
-                    <User className="w-4 h-4" />
-                  </div>
+                <div className="relative">
                   <input
                     id="identificador"
                     type="text"
@@ -298,8 +302,9 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     value={identificador}
                     onChange={(e) => setIdentificador(e.target.value)}
                     placeholder="Ex: 20241014040001 ou siape"
-                    className="w-full min-h-[46px] pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-50/70 hover:bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all shadow-xs"
+                    className="skeuo-input peer h-10 pl-9 pr-3"
                   />
+                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
                 </div>
               </div>
 
@@ -307,7 +312,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                 <div className="flex items-center justify-between mb-1.5">
                   <label
                     htmlFor="senha"
-                    className="block text-xs font-bold text-slate-700"
+                    className="block text-xs font-bold skeuo-letterpress-light"
                   >
                     Senha
                   </label>
@@ -317,15 +322,12 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                       e.preventDefault();
                       alert('Utilize a aba "Primeiro Acesso" ou solicite redefinição junto à Coordenação/DAA do seu campus.');
                     }}
-                    className="text-xs text-[#006633] hover:text-[#004d26] hover:underline font-semibold cursor-pointer transition-colors"
+                    className="text-xs text-[var(--emerald-primary)] hover:underline font-semibold cursor-pointer transition-colors"
                   >
                     Esqueceu a senha?
                   </a>
                 </div>
-                <div className="relative group">
-                  <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#006633] transition-colors">
-                    <Lock className="w-4 h-4" />
-                  </div>
+                <div className="relative">
                   <input
                     id="senha"
                     type={showPassword ? 'text' : 'password'}
@@ -334,13 +336,14 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     value={senha}
                     onChange={(e) => setSenha(e.target.value)}
                     placeholder="Informe sua senha"
-                    className="w-full min-h-[46px] pl-10 pr-11 py-2.5 rounded-xl bg-slate-50/70 hover:bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all shadow-xs"
+                    className="skeuo-input peer h-10 pl-9 pr-10"
                   />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? 'Ocultar senha' : 'Exibir senha'}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 transition-colors cursor-pointer p-1"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer p-1 rounded"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -348,23 +351,22 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               </div>
 
               <div className="flex items-center justify-between pt-0.5">
-                <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-600 font-medium">
+                <label className="flex items-center gap-2.5 cursor-pointer select-none text-xs text-[var(--ink-secondary)] font-medium">
                   <input
                     type="checkbox"
                     checked={lembrarUsuario}
                     onChange={(e) => setLembrarUsuario(e.target.checked)}
-                    className="rounded border-slate-300 text-[#006633] focus:ring-[#006633] w-4 h-4 cursor-pointer"
+                    className="skeuo-checkbox"
                   />
                   <span>Lembrar meu usuário</span>
                 </label>
               </div>
 
               <motion.button
-                whileHover={{ scale: 1.015, y: -1 }}
-                whileTap={{ scale: 0.985 }}
+                whileTap={{ scale: 0.99 }}
                 type="submit"
                 disabled={isLoading}
-                className="w-full min-h-[46px] mt-2 py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-[#006633] to-[#00542a] hover:from-[#005c2e] hover:to-[#004a25] text-white shadow-[0_8px_20px_-4px_rgba(0,102,51,0.35)] hover:shadow-[0_12px_24px_-4px_rgba(0,102,51,0.45)] transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
+                className="skeuo-btn-emerald w-full h-[42px] mt-1 font-bold text-[13.5px]"
               >
                 {isLoading ? (
                   <>
@@ -392,12 +394,11 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               <div>
                 <label
                   htmlFor="regMatricula"
-                  className="block text-xs font-bold text-slate-700 mb-1"
+                  className="block text-xs font-bold skeuo-letterpress-light mb-1"
                 >
                   Matrícula Institucional
                 </label>
-                <div className="relative group">
-                  <IdCard className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#006633] transition-colors" />
+                <div className="relative">
                   <input
                     id="regMatricula"
                     type="text"
@@ -405,20 +406,20 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     value={regMatricula}
                     onChange={(e) => setRegMatricula(e.target.value)}
                     placeholder="Ex: 20261014040001"
-                    className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-slate-50/70 hover:bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all shadow-xs"
+                    className="skeuo-input peer h-10 pl-9 pr-3 tabular-nums"
                   />
+                  <IdCard className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
                 </div>
               </div>
 
               <div>
                 <label
                   htmlFor="regNome"
-                  className="block text-xs font-bold text-slate-700 mb-1"
+                  className="block text-xs font-bold skeuo-letterpress-light mb-1"
                 >
                   Nome Completo
                 </label>
-                <div className="relative group">
-                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#006633] transition-colors" />
+                <div className="relative">
                   <input
                     id="regNome"
                     type="text"
@@ -426,8 +427,9 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     value={regNome}
                     onChange={(e) => setRegNome(e.target.value)}
                     placeholder="Nome oficial de matrícula"
-                    className="w-full min-h-[44px] pl-10 pr-3.5 py-2 rounded-xl bg-slate-50/70 hover:bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all shadow-xs"
+                    className="skeuo-input peer h-10 pl-9 pr-3"
                   />
+                  <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
                 </div>
               </div>
 
@@ -435,12 +437,11 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                 <div>
                   <label
                     htmlFor="regEmail"
-                    className="block text-xs font-bold text-slate-700 mb-1"
+                    className="block text-xs font-bold skeuo-letterpress-light mb-1"
                   >
                     E-mail Institucional
                   </label>
-                  <div className="relative group">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#006633] transition-colors" />
+                  <div className="relative">
                     <input
                       id="regEmail"
                       type="email"
@@ -448,15 +449,16 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                       value={regEmail}
                       onChange={(e) => setRegEmail(e.target.value)}
                       placeholder="aluno@academico.ifpb.edu.br"
-                      className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl bg-slate-50/70 hover:bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:bg-white focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all shadow-xs"
+                      className="skeuo-input peer h-10 pl-9 pr-3 text-xs"
                     />
+                    <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
                   </div>
                 </div>
 
                 <div>
                   <label
                     htmlFor="regCpf"
-                    className="block text-xs font-bold text-slate-700 mb-1"
+                    className="block text-xs font-bold skeuo-letterpress-light mb-1"
                   >
                     CPF
                   </label>
@@ -467,7 +469,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     value={regCpf}
                     onChange={(e) => setRegCpf(e.target.value)}
                     placeholder="000.000.000-00"
-                    className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-slate-50/70 hover:bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-xs focus:outline-none focus:bg-white focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all shadow-xs"
+                    className="skeuo-input h-10 px-3 text-xs tabular-nums"
                   />
                 </div>
               </div>
@@ -475,17 +477,16 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               <div>
                 <label
                   htmlFor="regCampus"
-                  className="block text-xs font-bold text-slate-700 mb-1"
+                  className="block text-xs font-bold skeuo-letterpress-light mb-1"
                 >
                   Campus
                 </label>
                 <div className="relative">
-                  <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <select
                     id="regCampus"
                     value={regCampus}
                     onChange={(e) => setRegCampus(e.target.value)}
-                    className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs focus:outline-none focus:bg-white focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all cursor-pointer shadow-xs"
+                    className="skeuo-input peer h-10 pl-9 pr-4 text-xs cursor-pointer"
                   >
                     <option value="João Pessoa">Campus João Pessoa</option>
                     <option value="Campina Grande">Campus Campina Grande</option>
@@ -498,18 +499,18 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     <option value="Cabedelo">Campus Cabedelo</option>
                     <option value="Santa Rita">Campus Santa Rita</option>
                   </select>
+                  <Building className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
                 </div>
               </div>
 
               <div>
                 <label
                   htmlFor="regSenha"
-                  className="block text-xs font-bold text-slate-700 mb-1"
+                  className="block text-xs font-bold skeuo-letterpress-light mb-1"
                 >
                   Definir Nova Senha
                 </label>
-                <div className="relative group">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-[#006633] transition-colors" />
+                <div className="relative">
                   <input
                     id="regSenha"
                     type={showRegPassword ? 'text' : 'password'}
@@ -519,13 +520,14 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                     value={regSenha}
                     onChange={(e) => setRegSenha(e.target.value)}
                     placeholder="Mínimo 6 caracteres"
-                    className="w-full min-h-[44px] pl-10 pr-11 py-2 rounded-xl bg-slate-50/70 hover:bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:ring-3 focus:ring-[#006633]/15 focus:border-[#006633] transition-all shadow-xs"
+                    className="skeuo-input peer h-10 pl-9 pr-10"
                   />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] transition-colors pointer-events-none" />
                   <button
                     type="button"
                     onClick={() => setShowRegPassword(!showRegPassword)}
                     aria-label={showRegPassword ? 'Ocultar senha' : 'Exibir senha'}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] p-1 cursor-pointer rounded"
                   >
                     {showRegPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -533,7 +535,7 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
 
                 {regSenha.length > 0 && (
                   <div className="mt-2 space-y-1">
-                    <div className="h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
+                    <div className="skeuo-well h-2 w-full rounded-full overflow-hidden p-0">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{
@@ -548,16 +550,14 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
                         }}
                         className={`h-full transition-all duration-300 ${
                           passwordStrength <= 25
-                            ? 'bg-rose-500'
+                            ? 'bg-[var(--status-alert)]'
                             : passwordStrength <= 50
-                            ? 'bg-amber-500'
-                            : passwordStrength <= 75
-                            ? 'bg-emerald-500'
-                            : 'bg-[#006633]'
+                            ? 'bg-[var(--status-warning)]'
+                            : 'bg-[var(--status-success)]'
                         }`}
                       />
                     </div>
-                    <span className="text-[11px] text-slate-500 font-medium">
+                    <span className="text-[11px] text-[var(--ink-secondary)] font-medium">
                       Força da senha:{' '}
                       {passwordStrength <= 25
                         ? 'Fraca'
@@ -570,11 +570,10 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
               </div>
 
               <motion.button
-                whileHover={{ scale: 1.015, y: -1 }}
-                whileTap={{ scale: 0.985 }}
+                whileTap={{ scale: 0.99 }}
                 type="submit"
                 disabled={isLoading}
-                className="w-full min-h-[46px] mt-2 py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-[#006633] to-[#00542a] hover:from-[#005c2e] hover:to-[#004a25] text-white shadow-[0_8px_20px_-4px_rgba(0,102,51,0.35)] hover:shadow-[0_12px_24px_-4px_rgba(0,102,51,0.45)] transition-all flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
+                className="skeuo-btn-emerald w-full h-[42px] mt-1 font-bold text-[13.5px]"
               >
                 {isLoading ? (
                   <>
@@ -592,56 +591,54 @@ export function AuthCard({ onSuccessLogin }: AuthCardProps) {
           )}
         </AnimatePresence>
 
-        <div className="mt-6 pt-5 border-t border-slate-200 space-y-2">
-          <motion.button
-            whileHover={{ scale: 1.015, y: -1 }}
-            whileTap={{ scale: 0.99 }}
+        <hr className="skeuo-divider-etched my-5" />
+
+        <div className="space-y-2.5">
+          <button
             type="button"
             onClick={fillDemoCredentials}
-            className="w-full py-2.5 px-3.5 rounded-2xl bg-slate-50/80 hover:bg-slate-100 border border-slate-200/90 text-left transition-all flex items-center justify-between group cursor-pointer shadow-xs hover:shadow-sm"
+            className="skeuo-helper-strip group"
           >
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-emerald-100/70 text-[#006633] group-hover:scale-110 transition-transform duration-200">
-                <Sparkles className="w-4 h-4" />
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="skeuo-icon-chip">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-slate-900 group-hover:text-[#006633] transition-colors">
+              <div className="min-w-0">
+                <span className="block text-[11.5px] font-bold text-[var(--ink-primary)] leading-tight truncate">
                   Preencher dados de teste (Lucas Ramos)
                 </span>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[10.5px] text-[var(--ink-muted)] leading-tight mt-0.5 tabular-nums">
                   Matrícula 20241014040001 • senha123
                 </p>
               </div>
             </div>
-            <span className="text-xs font-bold text-[#006633] group-hover:translate-x-1 transition-transform">
+            <span className="text-[11px] font-bold text-[var(--emerald-primary)] whitespace-nowrap shrink-0 group-hover:translate-x-0.5 transition-transform">
               Preencher →
             </span>
-          </motion.button>
+          </button>
 
-          <motion.button
-            whileHover={{ scale: 1.015, y: -1 }}
-            whileTap={{ scale: 0.99 }}
+          <button
             type="button"
             onClick={() => router.push('/dashboard')}
-            className="w-full py-2.5 px-3.5 rounded-2xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-200 text-left transition-all flex items-center justify-between group cursor-pointer shadow-xs hover:shadow-sm"
+            className="skeuo-helper-strip is-mint group"
           >
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-[#006633] text-white group-hover:scale-110 transition-transform duration-200">
-                <LayoutDashboard className="w-4 h-4" />
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="skeuo-icon-chip is-emerald">
+                <LayoutDashboard className="w-3.5 h-3.5" />
               </div>
-              <div>
-                <span className="text-xs font-bold text-[#006633] transition-colors">
+              <div className="min-w-0">
+                <span className="block text-[11.5px] font-bold text-[var(--emerald-deep)] leading-tight truncate">
                   Acessar Painel do Aluno Diretamente
                 </span>
-                <p className="text-[11px] text-emerald-800">
+                <p className="text-[10.5px] text-[var(--emerald-primary)] leading-tight mt-0.5">
                   Visualizar redesenho da tela pós-login
                 </p>
               </div>
             </div>
-            <span className="text-xs font-bold text-[#006633] group-hover:translate-x-1 transition-transform">
+            <span className="text-[11px] font-bold text-[var(--emerald-primary)] whitespace-nowrap shrink-0 group-hover:translate-x-0.5 transition-transform">
               Entrar →
             </span>
-          </motion.button>
+          </button>
         </div>
       </motion.div>
     </div>
