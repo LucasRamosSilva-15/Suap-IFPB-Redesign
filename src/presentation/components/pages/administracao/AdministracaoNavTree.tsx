@@ -87,40 +87,45 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
   ];
 
   return (
-    <div className="w-full bg-[#0b3820] text-emerald-50 rounded-2xl p-4 sm:p-5 border border-[#0e4827] shadow-xl overflow-hidden">
-      <div className="flex items-center gap-2.5 pb-4 border-b border-[#062413] mb-3">
-        <motion.div
-          whileHover={{ rotate: 90 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className="w-7 h-7 rounded-lg bg-[#082d19] border border-[#0e4827] flex items-center justify-center text-emerald-400 shadow-2xs cursor-pointer"
-        >
-          <PieChart className="w-4 h-4 text-emerald-400" />
-        </motion.div>
-        <h2 className="text-sm font-extrabold tracking-wider uppercase text-white font-sans">
+    <div className="w-full skeuo-floating-panel is-dark p-4 sm:p-5 overflow-hidden">
+      <div className="flex items-center gap-2.5 pb-3.5">
+        <div className="skeuo-icon-chip is-emerald">
+          <PieChart className="w-4 h-4" />
+        </div>
+        <h2 className="text-sm font-extrabold tracking-wider uppercase skeuo-letterpress-dark">
           ADMINISTRAÇÃO
         </h2>
       </div>
 
-      <div className="space-y-1.5 text-xs">
-        {sections.map((section) => {
+      <hr className="skeuo-divider-etched is-dark mb-3" />
+
+      <div className="space-y-2 text-xs">
+        {sections.map((section, idx) => {
           const isOpen = openSections[section.id] ?? true;
           const hasActiveItem = section.items.some((it) => it.id === activeId);
 
           return (
-            <div key={section.id} className="border-b border-[#062413]/70 pb-2 last:border-b-0 last:pb-0">
+            <div key={section.id}>
+              {idx > 0 && <hr className="skeuo-divider-etched is-dark mb-2" />}
+
               <button
                 type="button"
+                aria-expanded={isOpen}
                 onClick={() => toggleSection(section.id)}
-                className="w-full flex items-center justify-between py-1.5 px-2 rounded-lg text-left font-bold text-emerald-100 hover:text-white hover:bg-[#0e4827]/70 transition-colors cursor-pointer group"
+                className="skeuo-submenu-item font-bold"
               >
                 <div className="flex items-center gap-2">
                   <motion.div
                     animate={{ rotate: isOpen ? 0 : -90 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <ChevronDown className="w-3.5 h-3.5 text-emerald-300/70 group-hover:text-emerald-200 transition-colors" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[var(--ink-on-dark-subtle)]" />
                   </motion.div>
-                  <span className={`text-[12.5px] ${hasActiveItem ? 'text-emerald-300 font-extrabold' : 'text-emerald-100'}`}>
+                  <span
+                    className={`text-[12.5px] ${
+                      hasActiveItem ? 'text-[var(--emerald-led)] font-extrabold' : 'text-[var(--ink-on-dark)]'
+                    }`}
+                  >
                     {section.label}
                   </span>
                 </div>
@@ -139,30 +144,19 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
                       const isActive = activeId === item.id;
 
                       return (
-                        <motion.button
+                        <button
                           key={item.id}
-                          whileHover={{ x: 3 }}
-                          whileTap={{ scale: 0.98 }}
-                          transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                           type="button"
                           onClick={() => onSelect(item.id)}
-                          className={`w-full flex items-center justify-between py-1.5 px-2.5 rounded-lg text-xs transition-colors cursor-pointer text-left relative ${
-                            isActive
-                              ? 'bg-[#006633] text-white font-bold border border-emerald-400/40 shadow-xs'
-                              : 'text-emerald-200/80 hover:text-white hover:bg-[#0e4827]/60'
-                          }`}
+                          className={`skeuo-submenu-item ${isActive ? 'is-active' : ''}`}
                         >
                           <div className="flex items-center gap-2.5">
                             <span
-                              className={`w-1.5 h-1.5 rounded-full shrink-0 transition-all ${
-                                isActive
-                                  ? 'bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.9)] scale-110'
-                                  : 'bg-emerald-400/40 group-hover:bg-emerald-300'
-                              }`}
+                              className={`skeuo-submenu-dot ${isActive ? 'is-active' : ''}`}
                             />
                             <span>{item.label}</span>
                           </div>
-                        </motion.button>
+                        </button>
                       );
                     })}
                   </motion.div>
@@ -175,4 +169,3 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
     </div>
   );
 }
-

@@ -1,22 +1,17 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import {
-  FileText,
   Search,
   PlusCircle,
   Download,
   Eye,
   CheckCircle2,
   Clock,
-  ShieldCheck,
   Lock,
   Globe,
   SlidersHorizontal,
   KeyRound,
-  FileCheck2,
-  ExternalLink,
 } from 'lucide-react';
 
 interface DocumentoEletronico {
@@ -37,7 +32,6 @@ export function DocumentosEletronicosView({
 }) {
   const [subTab, setSubTab] = useState<'cadastros' | 'dashboard' | 'documentos' | 'permissoes'>(initialSubTab);
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedDoc, setSelectedDoc] = useState<DocumentoEletronico | null>(null);
 
   const docs: DocumentoEletronico[] = [
     {
@@ -90,24 +84,24 @@ export function DocumentosEletronicosView({
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 overflow-hidden">
-      <div className="pb-4 border-b border-slate-200 space-y-4">
+    <div className="skeuo-card p-5 sm:p-7 space-y-5 overflow-hidden">
+      <div className="space-y-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-base sm:text-lg font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
               Documentos Eletrônicos
             </h3>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#006633] border border-emerald-200">
+            <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
               Módulo Oficial SUAP
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
             Criação, assinatura digital ICP-Brasil e gestão do ciclo de vida dos documentos institucionais
           </p>
         </div>
 
-        <div className="w-fit max-w-full overflow-x-auto [scrollbar-width:none] bg-slate-100 p-1 rounded-xl border border-slate-200">
-          <div className="flex items-center gap-1 sm:gap-1.5 min-w-max">
+        <div className="w-fit max-w-full overflow-x-auto [scrollbar-width:none] pb-1">
+          <div role="tablist" className="flex items-center gap-2 min-w-max">
             {(
               [
                 { id: 'documentos', label: 'Documentos' },
@@ -118,87 +112,76 @@ export function DocumentosEletronicosView({
             ).map((item) => {
               const isActive = subTab === item.id;
               return (
-                <motion.button
+                <button
                   key={item.id}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setSubTab(item.id)}
-                  className={`relative px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer shrink-0 ${
-                    isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className={`skeuo-tab-pill shrink-0 ${isActive ? 'is-active' : ''}`}
                 >
-                  <span className="relative z-10">{item.label}</span>
-                  {isActive && (
-                    <motion.div
-                      layoutId="docsSubTabPill"
-                      className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
-                      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                    />
-                  )}
-                </motion.button>
+                  {item.label}
+                </button>
               );
             })}
           </div>
         </div>
       </div>
 
+      <hr className="skeuo-divider-etched" />
+
       {subTab === 'documentos' && (
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar por número, tipo ou assunto..."
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#006633] focus:outline-hidden transition-colors"
+                className="skeuo-input peer pl-9 pr-3"
               />
+              <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
             </div>
 
-            <motion.button
-              whileHover={{ scale: 1.03, y: -1 }}
-              whileTap={{ scale: 0.97 }}
+            <button
               type="button"
               onClick={() => alert('Abrindo editor de novo documento eletrônico com modelo SUAP.')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
+              className="skeuo-btn-emerald text-xs font-bold self-start sm:self-auto"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Novo Documento</span>
-            </motion.button>
+            </button>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
-            <table className="w-full text-left text-xs border-collapse min-w-[780px]">
+          <div className="skeuo-table-wrap">
+            <table className="skeuo-table min-w-[780px]">
               <thead>
-                <tr className="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 text-[11px]">
-                  <th className="py-2.5 px-3">Identificador</th>
-                  <th className="py-2.5 px-3">Tipo</th>
-                  <th className="py-2.5 px-3 min-w-[260px]">Assunto</th>
-                  <th className="py-2.5 px-2.5 text-center">Status</th>
-                  <th className="py-2.5 px-2.5 text-center">Acesso</th>
-                  <th className="py-2.5 px-3 text-center">Ações</th>
+                <tr>
+                  <th>Identificador</th>
+                  <th>Tipo</th>
+                  <th className="min-w-[260px]">Assunto</th>
+                  <th className="text-center">Status</th>
+                  <th className="text-center">Acesso</th>
+                  <th className="text-center">Ações</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-[11px]">
+              <tbody>
                 {filteredDocs.map((doc) => (
-                  <tr key={doc.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-2.5 px-3 font-mono font-bold text-slate-900">
+                  <tr key={doc.id}>
+                    <td className="font-mono font-bold text-[var(--ink-primary)] tabular-nums">
                       {doc.identificador}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-600 font-medium">
+                    <td className="font-medium text-[var(--ink-secondary)]">
                       {doc.tipo}
                     </td>
-                    <td className="py-2.5 px-3 text-slate-700 leading-snug">
+                    <td className="text-[var(--ink-primary)] leading-snug">
                       {doc.assunto}
                     </td>
-                    <td className="py-2.5 px-2.5 text-center">
+                    <td className="text-center">
                       <span
-                        className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                          doc.status === 'Assinado'
-                            ? 'bg-emerald-100 text-[#006633] border border-emerald-200'
-                            : 'bg-amber-100 text-amber-800 border border-amber-200'
+                        className={`skeuo-badge-semantic text-[10px] px-2.5 py-0.5 ${
+                          doc.status === 'Assinado' ? '' : 'is-warning'
                         }`}
                       >
                         {doc.status === 'Assinado' ? (
@@ -209,38 +192,36 @@ export function DocumentosEletronicosView({
                         {doc.status}
                       </span>
                     </td>
-                    <td className="py-2.5 px-2.5 text-center">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
+                    <td className="text-center">
+                      <span className="skeuo-bevel-pill text-[10px] px-2 py-0.5">
                         {doc.nivelAcesso === 'Público' ? (
-                          <Globe className="w-3 h-3 text-emerald-600" />
+                          <Globe className="w-3 h-3 text-[var(--emerald-primary)]" />
                         ) : (
-                          <Lock className="w-3 h-3 text-amber-600" />
+                          <Lock className="w-3 h-3 text-[var(--status-warning)]" />
                         )}
                         {doc.nivelAcesso}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 text-center">
-                      <div className="flex items-center justify-center gap-1">
-                        <motion.button
-                          whileHover={{ scale: 1.15 }}
-                          whileTap={{ scale: 0.9 }}
+                    <td className="text-center">
+                      <div className="flex items-center justify-center gap-1.5">
+                        <button
                           type="button"
                           onClick={() => alert(`Visualizando conteúdo de ${doc.identificador}`)}
-                          className="p-1 text-slate-500 hover:text-[#006633] rounded hover:bg-slate-100 cursor-pointer"
+                          className="skeuo-icon-btn is-sm"
                           title="Visualizar Documento"
+                          aria-label={`Visualizar ${doc.identificador}`}
                         >
-                          <Eye className="w-3.5 h-3.5" />
-                        </motion.button>
-                        <motion.button
-                          whileHover={{ scale: 1.15 }}
-                          whileTap={{ scale: 0.9 }}
+                          <Eye className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
+                        </button>
+                        <button
                           type="button"
                           onClick={() => alert(`Baixando PDF assinado de ${doc.identificador}`)}
-                          className="p-1 text-slate-500 hover:text-[#006633] rounded hover:bg-slate-100 cursor-pointer"
+                          className="skeuo-icon-btn is-sm"
                           title="Baixar PDF Assinado"
+                          aria-label={`Baixar ${doc.identificador}`}
                         >
-                          <Download className="w-3.5 h-3.5" />
-                        </motion.button>
+                          <Download className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -252,76 +233,98 @@ export function DocumentosEletronicosView({
       )}
 
       {subTab === 'dashboard' && (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Total de Documentos</span>
-              <span className="text-xl font-extrabold text-slate-900 mt-1 block">48</span>
-              <span className="text-[10px] text-emerald-700 font-semibold mt-0.5 block">+12 criados este mês</span>
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="skeuo-card-inset p-4">
+            <span className="text-[10px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] block">
+              Total de Documentos
+            </span>
+            <span className="text-xl font-extrabold text-[var(--ink-primary)] mt-1 block tabular-nums">
+              48
+            </span>
+            <span className="text-[10.5px] text-[var(--emerald-primary)] font-semibold mt-0.5 block">
+              +12 criados este mês
+            </span>
+          </div>
 
-            <div className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
-              <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block">Assinados com Certificado</span>
-              <span className="text-xl font-extrabold text-[#006633] mt-1 block">45</span>
-              <span className="text-[10px] text-emerald-700 font-semibold mt-0.5 block">100% integrados à ICP-Edu</span>
-            </div>
+          <div className="skeuo-card-inset is-mint p-4">
+            <span className="text-[10px] font-bold text-[var(--emerald-deep)] uppercase tracking-[0.06em] block">
+              Assinados com Certificado
+            </span>
+            <span className="text-xl font-extrabold text-[var(--emerald-primary)] mt-1 block tabular-nums">
+              45
+            </span>
+            <span className="text-[10.5px] text-[var(--emerald-deep)] font-semibold mt-0.5 block">
+              100% integrados à ICP-Edu
+            </span>
+          </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Minutas em Elaboração</span>
-              <span className="text-xl font-extrabold text-amber-700 mt-1 block">3</span>
-              <span className="text-[10px] text-slate-500 font-medium mt-0.5 block">Aguardando revisão</span>
-            </div>
+          <div className="skeuo-card-inset p-4">
+            <span className="text-[10px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] block">
+              Minutas em Elaboração
+            </span>
+            <span className="text-xl font-extrabold text-[var(--status-warning)] mt-1 block tabular-nums">
+              3
+            </span>
+            <span className="text-[10.5px] text-[var(--ink-secondary)] font-medium mt-0.5 block">
+              Aguardando revisão
+            </span>
           </div>
         </div>
       )}
 
       {subTab === 'cadastros' && (
-        <div className="p-6 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
-          <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-            <SlidersHorizontal className="w-4 h-4 text-[#006633]" />
+        <div className="skeuo-card-inset p-5 space-y-3">
+          <h4 className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light flex items-center gap-1.5">
+            <SlidersHorizontal className="w-4 h-4 text-[var(--emerald-primary)]" />
             <span>Modelos de Documentos Cadastrados</span>
           </h4>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
             Modelos oficiais padronizados pela Reitoria do IFPB para emissão de requerimentos, pareceres acadêmicos e declarações estudantis.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-            <div className="p-3 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-800">
-              📄 Modelo 01: Requerimento de Justificativa de Faltas
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div className="skeuo-well p-3 text-xs font-semibold text-[var(--ink-primary)]">
+              Modelo 01: Requerimento de Justificativa de Faltas
             </div>
-            <div className="p-3 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-800">
-              📄 Modelo 02: Termo de Compromisso de Estágio Obrigatório/Não-Obrigatório
+            <div className="skeuo-well p-3 text-xs font-semibold text-[var(--ink-primary)]">
+              Modelo 02: Termo de Compromisso de Estágio Obrigatório/Não-Obrigatório
             </div>
-            <div className="p-3 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-800">
-              📄 Modelo 03: Aproveitamento de Estudos e Certificação de Conhecimento
+            <div className="skeuo-well p-3 text-xs font-semibold text-[var(--ink-primary)]">
+              Modelo 03: Aproveitamento de Estudos e Certificação de Conhecimento
             </div>
-            <div className="p-3 bg-white rounded-lg border border-slate-200 text-xs font-semibold text-slate-800">
-              📄 Modelo 04: Solicitação de Ajuste e Trancamento de Matrícula
+            <div className="skeuo-well p-3 text-xs font-semibold text-[var(--ink-primary)]">
+              Modelo 04: Solicitação de Ajuste e Trancamento de Matrícula
             </div>
           </div>
         </div>
       )}
 
       {subTab === 'permissoes' && (
-        <div className="p-6 rounded-xl border border-slate-200 bg-slate-50/60 space-y-3">
-          <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-            <KeyRound className="w-4 h-4 text-[#006633]" />
+        <div className="skeuo-card-inset p-5 space-y-3">
+          <h4 className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light flex items-center gap-1.5">
+            <KeyRound className="w-4 h-4 text-[var(--emerald-primary)]" />
             <span>Perfil de Acesso e Permissões do Usuário</span>
           </h4>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
             Suas credenciais institucionais determinam os níveis de criação, assinatura e visualização de documentos eletrônicos no SUAP.
           </p>
-          <div className="space-y-2 pt-2 text-xs">
-            <div className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200">
-              <span>Criar Documentos Eletrônicos (Perfil Aluno/Discente)</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#006633]">Habilitado</span>
+          <div className="space-y-2 pt-1 text-xs">
+            <div className="flex items-center justify-between p-2.5 skeuo-well">
+              <span className="font-medium text-[var(--ink-primary)]">
+                Criar Documentos Eletrônicos (Perfil Aluno/Discente)
+              </span>
+              <span className="skeuo-badge-semantic text-[10px] px-2.5 py-0.5">Habilitado</span>
             </div>
-            <div className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200">
-              <span>Assinar Eletronicamente via ICP-Edu / GOV.BR</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#006633]">Habilitado</span>
+            <div className="flex items-center justify-between p-2.5 skeuo-well">
+              <span className="font-medium text-[var(--ink-primary)]">
+                Assinar Eletronicamente via ICP-Edu / GOV.BR
+              </span>
+              <span className="skeuo-badge-semantic text-[10px] px-2.5 py-0.5">Habilitado</span>
             </div>
-            <div className="flex items-center justify-between p-2.5 bg-white rounded-lg border border-slate-200">
-              <span>Acesso a Documentos Públicos e Ostensivos</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#006633]">Habilitado</span>
+            <div className="flex items-center justify-between p-2.5 skeuo-well">
+              <span className="font-medium text-[var(--ink-primary)]">
+                Acesso a Documentos Públicos e Ostensivos
+              </span>
+              <span className="skeuo-badge-semantic text-[10px] px-2.5 py-0.5">Habilitado</span>
             </div>
           </div>
         </div>
@@ -329,4 +332,3 @@ export function DocumentosEletronicosView({
     </div>
   );
 }
-

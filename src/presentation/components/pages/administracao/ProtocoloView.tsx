@@ -1,15 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import {
-  Inbox,
   Search,
   PlusCircle,
-  FileText,
-  Calendar,
-  Building2,
-  CheckCircle2,
   ExternalLink,
   Barcode,
 } from 'lucide-react';
@@ -69,102 +63,101 @@ export function ProtocoloView() {
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+    <div className="skeuo-card p-5 sm:p-7 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-base sm:text-lg font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
               Protocolo Geral de Processos
             </h3>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#006633] border border-emerald-200">
+            <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
               Setor de Protocolo (SETPRO)
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
             Registro, autuação, distribuição e controle de correspondências e documentos oficiais recebidos
           </p>
         </div>
 
-        <motion.button
-          whileHover={{ scale: 1.03, y: -1 }}
-          whileTap={{ scale: 0.97 }}
+        <button
           type="button"
           onClick={() => alert('Registrando novo documento no protocolo geral.')}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
+          className="skeuo-btn-emerald text-xs font-bold self-start sm:self-auto"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Registrar Entrada de Documento</span>
-        </motion.button>
+        </button>
       </div>
+
+      <hr className="skeuo-divider-etched" />
 
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por número de protocolo, remetente ou resumo..."
-            className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#006633] focus:outline-hidden transition-colors"
+            className="skeuo-input peer pl-9 pr-3"
           />
+          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
         </div>
 
-        <div className="text-slate-400 text-xs">
-          Total: <strong>{filteredProtocolos.length}</strong> entradas registradas
+        <div className="text-[var(--ink-muted)] text-xs tabular-nums">
+          Total: <strong className="text-[var(--ink-primary)]">{filteredProtocolos.length}</strong> entradas registradas
         </div>
       </div>
 
       <div className="space-y-3">
         {filteredProtocolos.map((prot) => (
-          <motion.div
+          <div
             key={prot.id}
-            whileHover={{ y: -2, scale: 1.008 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-300 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group"
+            className="skeuo-card-inset p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 group"
           >
             <div className="space-y-1.5 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-bold text-slate-900 group-hover:text-[#006633] transition-colors flex items-center gap-1.5">
-                  <Barcode className="w-4 h-4 text-slate-400" />
+                <span className="text-xs font-mono font-bold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] transition-colors flex items-center gap-1.5 tabular-nums">
+                  <Barcode className="w-4 h-4 text-[var(--ink-muted)]" />
                   {prot.numeroProtocolo}
                 </span>
 
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#006633] border border-emerald-200">
+                <span
+                  className={`skeuo-badge-semantic text-[10px] px-2.5 py-0.5 ${
+                    prot.situacao === 'Em Distribuição' ? 'is-info' : ''
+                  }`}
+                >
                   {prot.situacao}
                 </span>
 
-                <span className="text-[10px] text-slate-400">
+                <span className="text-[10.5px] text-[var(--ink-muted)] tabular-nums">
                   Recebido em {prot.dataRecebimento}
                 </span>
               </div>
 
-              <p className="text-xs text-slate-700 leading-snug">
+              <p className="text-xs text-[var(--ink-secondary)] leading-snug">
                 {prot.resumo}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 pt-0.5">
-                <span>Remetente: <strong className="text-slate-700">{prot.remetente}</strong></span>
+              <div className="flex flex-wrap items-center gap-4 text-[11px] text-[var(--ink-muted)] pt-0.5">
+                <span>Remetente: <strong className="text-[var(--ink-secondary)]">{prot.remetente}</strong></span>
                 <span>•</span>
-                <span>Destino: <strong className="text-slate-700">{prot.destinatario}</strong></span>
+                <span>Destino: <strong className="text-[var(--ink-secondary)]">{prot.destinatario}</strong></span>
               </div>
             </div>
 
             <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button
                 type="button"
                 onClick={() => alert(`Visualizando recibo e comprovante de protocolo ${prot.numeroProtocolo}`)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer"
+                className="skeuo-btn-chrome is-sm"
               >
                 <span>Comprovante de Entrada</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#006633]" />
-              </motion.button>
+                <ExternalLink className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
+              </button>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
   );
 }
-

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { Calendar } from 'lucide-react';
 
 export function AcademicCalendarCard() {
@@ -13,34 +12,32 @@ export function AcademicCalendarCard() {
   const totalDias = 31;
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+    <div className="skeuo-card h-full p-5 sm:p-6 flex flex-col justify-between">
       <div>
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-4 gap-2">
           <div className="flex items-center gap-2.5">
-            <motion.div
-              whileHover={{ rotate: 10, scale: 1.1 }}
-              transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-              className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
-            >
+            <div className="skeuo-icon-chip is-lg is-mint">
               <Calendar className="w-4 h-4" />
-            </motion.div>
+            </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
                 Calendário Acadêmico
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[var(--ink-muted)]">
                 Dias letivos, feriados e prazos regimentais
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
-            <span>OUTUBRO 2026</span>
-          </div>
+          <span className="skeuo-bevel-pill text-[var(--ink-primary)] text-[11px] tabular-nums">
+            OUTUBRO 2026
+          </span>
         </div>
 
+        <hr className="skeuo-divider-etched" />
+
         <div className="pt-4">
-          <div className="grid grid-cols-7 text-center text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+          <div className="grid grid-cols-7 text-center text-[10px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] mb-2">
             <span>Dom</span>
             <span>Seg</span>
             <span>Ter</span>
@@ -50,9 +47,9 @@ export function AcademicCalendarCard() {
             <span>Sáb</span>
           </div>
 
-          <div className="grid grid-cols-7 gap-1 text-xs text-center">
+          <div className="grid grid-cols-7 gap-1.5 text-xs text-center">
             {Array.from({ length: emptyPrefixSlots }).map((_, i) => (
-              <div key={`empty-${i}`} className="h-8" />
+              <div key={`empty-${i}`} className="h-[30px]" />
             ))}
 
             {Array.from({ length: totalDias }, (_, i) => i + 1).map((day) => {
@@ -61,73 +58,59 @@ export function AcademicCalendarCard() {
               const isToday = day === 30;
               const isSelected = selectedDay === day;
 
-              let bgClasses = 'hover:bg-slate-100 text-slate-700';
-
-              if (isToday) {
-                bgClasses = 'bg-[#006633] text-white font-extrabold shadow-xs';
-              } else if (isFeriado) {
-                bgClasses = 'bg-red-50 text-red-700 font-bold border border-red-200';
-              } else if (isLetivo) {
-                bgClasses = 'bg-amber-100/70 text-amber-950 font-semibold border border-amber-200/60';
-              }
+              const stateClasses = [
+                'skeuo-calendar-cell',
+                isToday ? 'is-today' : isFeriado ? 'is-holiday' : isLetivo ? 'is-letivo' : '',
+                isSelected ? 'is-selected' : '',
+              ]
+                .filter(Boolean)
+                .join(' ');
 
               return (
-                <motion.button
+                <button
                   key={day}
                   type="button"
-                  whileHover={{ scale: 1.15, y: -1 }}
-                  whileTap={{ scale: 0.92 }}
-                  transition={{ type: 'spring', stiffness: 500, damping: 25 }}
                   onClick={() => setSelectedDay(day)}
-                  className={`relative h-8 rounded-lg flex items-center justify-center text-xs transition-colors cursor-pointer ${bgClasses} ${
-                    isSelected && !isToday ? 'ring-2 ring-emerald-500 shadow-xs' : ''
-                  }`}
+                  className={stateClasses}
                 >
-                  {isToday && (
-                    <motion.span
-                      layoutId="todayRing"
-                      className="absolute -inset-0.5 rounded-lg border-2 border-emerald-500/50 pointer-events-none"
-                      animate={{ scale: [1, 1.05, 1], opacity: [0.8, 0.4, 0.8] }}
-                      transition={{ repeat: Infinity, duration: 2.2, ease: 'easeInOut' }}
-                    />
-                  )}
                   <span>{day}</span>
-                </motion.button>
+                </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <div className="mt-4 pt-3 border-t border-[var(--bevel-groove)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-secondary)]">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded bg-amber-100 border border-amber-300" />
+            <span className="skeuo-calendar-cell is-letivo w-3 h-3 text-[0px]" />
             <span>Dia Letivo</span>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded bg-[#006633]" />
+            <span className="skeuo-calendar-cell is-today w-3 h-3 text-[0px]" />
             <span>Hoje (30)</span>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded bg-red-100 border border-red-300" />
+            <span className="skeuo-calendar-cell is-holiday w-3 h-3 text-[0px]" />
             <span>Feriado</span>
           </div>
         </div>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px]">
-        <span className="text-slate-400">Total no mês: 21 dias letivos</span>
-        <motion.button
-          whileHover={{ scale: 1.03, x: 2 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={() => alert('Abrindo calendário acadêmico completo 2026 aprovado pelo CONSUPER.')}
-          className="text-[#006633] font-semibold hover:underline cursor-pointer"
-        >
-          Baixar Calendário Completo
-        </motion.button>
+      <div className="mt-3">
+        <hr className="skeuo-divider-etched mb-2.5" />
+        <div className="flex items-center justify-between text-[11px]">
+          <span className="text-[var(--ink-muted)] tabular-nums">Total no mês: 21 dias letivos</span>
+          <button
+            type="button"
+            onClick={() => alert('Abrindo calendário acadêmico completo 2026 aprovado pelo CONSUPER.')}
+            className="skeuo-aux-btn text-[var(--emerald-primary)] font-semibold hover:underline cursor-pointer px-1"
+          >
+            Baixar Calendário Completo
+          </button>
+        </div>
       </div>
     </div>
   );
 }
-

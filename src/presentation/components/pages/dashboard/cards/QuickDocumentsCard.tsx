@@ -1,11 +1,8 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import {
-  FileText,
   Printer,
-  Download,
   Award,
   BookOpen,
   History,
@@ -58,77 +55,83 @@ export function QuickDocumentsCard({
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+    <div className="skeuo-card h-full p-5 sm:p-6 flex flex-col justify-between">
       <div>
-        <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="flex items-center justify-between pb-4 gap-2">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold">
+            <div className="skeuo-icon-chip is-lg is-mint">
               <Printer className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
                 Imprimir Documentos Oficiais
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[var(--ink-muted)]">
                 Emissão instantânea com assinatura digital válida
               </p>
             </div>
           </div>
-          <span className="text-[10px] uppercase font-bold text-slate-400">
+          <span className="text-[10px] uppercase font-bold tracking-[0.06em] text-[var(--ink-muted)]">
             SUAP Acadêmico
           </span>
         </div>
+
+        <hr className="skeuo-divider-etched" />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-4">
           {documents.map((doc) => {
             const Icon = doc.icon;
             return (
-              <motion.button
+              <button
+                type="button"
                 key={doc.id}
-                whileHover={{ y: -3, scale: 1.018 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2 }}
                 onClick={doc.action}
-                className="p-3.5 rounded-xl border border-slate-200/90 bg-slate-50/50 hover:bg-emerald-50/40 hover:border-emerald-300 text-left transition-all shadow-2xs hover:shadow-xs group flex flex-col justify-between cursor-pointer"
+                className="skeuo-card-inset p-3.5 text-left group flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-[#006633] group-hover:bg-[#006633] group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-2xs">
+                    <div className="skeuo-icon-chip is-mint group-hover:scale-105 transition-transform duration-150">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600 group-hover:border-emerald-200 group-hover:text-emerald-800 transition-colors">
+                    <span className="skeuo-bevel-pill text-[10px] px-2 py-0.5">
                       {doc.badge}
                     </span>
                   </div>
 
-                  <h4 className="text-xs font-bold text-slate-900 mt-2.5 group-hover:text-[#006633] transition-colors">
+                  <h4 className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mt-2.5 group-hover:text-[var(--emerald-primary)] transition-colors">
                     {doc.title}
                   </h4>
-                  <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                  <p className="text-[11px] text-[var(--ink-secondary)] mt-0.5 leading-snug">
                     {doc.desc}
                   </p>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px] font-bold text-[#006633]">
-                  <span>Visualizar & Baixar</span>
-                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                <div className="mt-3">
+                  <hr className="skeuo-divider-etched mb-2" />
+                  <div className="flex items-center justify-between text-[11px] font-bold text-[var(--emerald-primary)]">
+                    <span>Visualizar & Baixar</span>
+                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
                 </div>
-              </motion.button>
+              </button>
             );
           })}
         </div>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
-        <span>Assinatura eletrônica em conformidade com ICP-Brasil</span>
-        <button
-          onClick={() => alert('Validador de documentos: suap.ifpb.edu.br/autenticacao')}
-          className="text-[#006633] hover:underline font-medium cursor-pointer"
-        >
-          Validar Documento
-        </button>
+      <div>
+        <hr className="skeuo-divider-etched mb-3" />
+        <div className="text-[11px] text-[var(--ink-muted)] flex items-center justify-between gap-2">
+          <span>Assinatura eletrônica em conformidade com ICP-Brasil</span>
+          <button
+            type="button"
+            onClick={() => alert('Validador de documentos: suap.ifpb.edu.br/autenticacao')}
+            className="skeuo-aux-btn text-[var(--emerald-primary)] hover:underline font-semibold cursor-pointer px-1"
+          >
+            Validar Documento
+          </button>
+        </div>
       </div>
     </div>
   );
 }
-

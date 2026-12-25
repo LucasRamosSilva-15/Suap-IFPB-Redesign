@@ -1,17 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import {
-  BookOpen,
   Search,
   Download,
   Calendar,
   ExternalLink,
-  Printer,
-  CheckCircle2,
   Clock,
-  FileText,
 } from 'lucide-react';
 
 interface BoletimItem {
@@ -95,146 +90,124 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 overflow-hidden">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+    <div className="skeuo-card p-5 sm:p-7 space-y-5 overflow-hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-base sm:text-lg font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
               Boletins de Serviço
             </h3>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#006633] border border-emerald-200">
+            <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
               Diário Oficial Eletrônico do IFPB
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
             Publicação oficial de portarias, ordens de serviço, editais e deliberações institucionais
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+        <div role="tablist" className="skeuo-segmented-track self-start sm:self-auto">
+          <button
             type="button"
+            role="tab"
+            aria-selected={tab === 'boletins'}
             onClick={() => setTab('boletins')}
-            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'boletins' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`skeuo-segmented-tab ${tab === 'boletins' ? 'is-active-emerald' : ''}`}
           >
-            <span className="relative z-10">Boletins Publicados</span>
-            {tab === 'boletins' && (
-              <motion.div
-                layoutId="boletinsTabPill"
-                className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
-                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-              />
-            )}
-          </motion.button>
+            Boletins Publicados
+          </button>
 
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <button
             type="button"
+            role="tab"
+            aria-selected={tab === 'boletins-programados'}
             onClick={() => setTab('boletins-programados')}
-            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'boletins-programados' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`skeuo-segmented-tab ${tab === 'boletins-programados' ? 'is-active-emerald' : ''}`}
           >
-            <span className="relative z-10">Boletins Programados</span>
-            {tab === 'boletins-programados' && (
-              <motion.div
-                layoutId="boletinsTabPill"
-                className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
-                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-              />
-            )}
-          </motion.button>
+            Boletins Programados
+          </button>
         </div>
       </div>
 
+      <hr className="skeuo-divider-etched" />
+
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por número, órgão emissor ou assunto do ato..."
-            className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#006633] focus:outline-hidden transition-colors"
+            className="skeuo-input peer pl-9 pr-3"
           />
+          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
         </div>
 
-        <div className="text-slate-400 text-xs">
-          Exibindo <strong>{filteredBoletins.length}</strong> edições
+        <div className="text-[var(--ink-muted)] text-xs tabular-nums">
+          Exibindo <strong className="text-[var(--ink-primary)]">{filteredBoletins.length}</strong> edições
         </div>
       </div>
 
       <div className="space-y-3">
         {filteredBoletins.map((item) => (
-          <motion.div
+          <div
             key={item.id}
-            whileHover={{ y: -2, scale: 1.008 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-300 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group"
+            className="skeuo-card-inset p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 group"
           >
             <div className="space-y-1.5 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-slate-900 group-hover:text-[#006633] transition-colors">
+                <span className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors">
                   {item.numero}
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-[#006633] border border-emerald-200">
+                <span className="skeuo-badge-semantic text-[10px] px-2 py-0.5 tabular-nums">
                   {item.quantidadeAtos} Atos Publicados
                 </span>
                 {item.tipo === 'Programado' ? (
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-1">
+                  <span className="skeuo-badge-semantic is-warning text-[10px] px-2 py-0.5 tabular-nums">
                     <Clock className="w-3 h-3" />
                     Previsão: {item.dataProgramada}
                   </span>
                 ) : (
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
+                  <span className="skeuo-bevel-pill text-[10px] px-2 py-0.5 tabular-nums">
                     <Calendar className="w-3 h-3" />
                     Publicado em {item.dataPublicacao}
                   </span>
                 )}
               </div>
 
-              <p className="text-xs text-slate-600 leading-snug">
+              <p className="text-xs text-[var(--ink-secondary)] leading-snug">
                 {item.titulo}
               </p>
 
-              <div className="text-[11px] text-slate-400">
-                Órgão Emissor: <strong className="text-slate-600">{item.orgaoEmissor}</strong>
+              <div className="text-[11px] text-[var(--ink-muted)]">
+                Órgão Emissor: <strong className="text-[var(--ink-secondary)]">{item.orgaoEmissor}</strong>
               </div>
             </div>
 
             <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button
                 type="button"
                 onClick={() => alert(`Baixando PDF oficial de ${item.numero}`)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer"
+                className="skeuo-btn-chrome is-sm"
               >
-                <Download className="w-3.5 h-3.5 text-[#006633]" />
+                <Download className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
                 <span>Baixar PDF</span>
-              </motion.button>
+              </button>
 
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button
                 type="button"
                 onClick={() => alert(`Visualizando atos do ${item.numero}`)}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                className="skeuo-btn-emerald h-8 px-3.5 text-xs"
               >
                 <span>Ver Atos</span>
                 <ExternalLink className="w-3 h-3" />
-              </motion.button>
+              </button>
             </div>
-          </motion.div>
+          </div>
         ))}
 
         {filteredBoletins.length === 0 && (
-          <div className="py-12 text-center text-slate-400">
+          <div className="py-12 text-center text-[var(--ink-muted)] text-xs">
             Nenhum boletim encontrado com os termos pesquisados.
           </div>
         )}
@@ -242,4 +215,3 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
     </div>
   );
 }
-

@@ -1,19 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import {
-  GitPullRequest,
   Search,
   PlusCircle,
   Eye,
   CheckCircle2,
   Clock,
   Building2,
-  FileText,
-  Calendar,
-  ChevronRight,
-  FolderOpen,
 } from 'lucide-react';
 
 interface ProcessoItem {
@@ -93,108 +87,88 @@ export function ProcessosEletronicosView({
   });
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6 overflow-hidden">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+    <div className="skeuo-card p-5 sm:p-7 space-y-5 overflow-hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-base sm:text-lg font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
               Processos Eletrônicos
             </h3>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#006633] border border-emerald-200">
+            <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
               SUAP Tramitação Digital
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
             Acompanhamento de processos administrativos, despachos e requerimentos em tramitação
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+        <div role="tablist" className="skeuo-segmented-track self-start sm:self-auto">
+          <button
             type="button"
+            role="tab"
+            aria-selected={tab === 'processos'}
             onClick={() => setTab('processos')}
-            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'processos' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`skeuo-segmented-tab ${tab === 'processos' ? 'is-active-emerald' : ''}`}
           >
-            <span className="relative z-10">Processos</span>
-            {tab === 'processos' && (
-              <motion.div
-                layoutId="processosTabPill"
-                className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
-                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-              />
-            )}
-          </motion.button>
+            Processos
+          </button>
 
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <button
             type="button"
+            role="tab"
+            aria-selected={tab === 'processos-requerimentos'}
             onClick={() => setTab('processos-requerimentos')}
-            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-              tab === 'processos-requerimentos' ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`skeuo-segmented-tab ${tab === 'processos-requerimentos' ? 'is-active-emerald' : ''}`}
           >
-            <span className="relative z-10">Requerimentos</span>
-            {tab === 'processos-requerimentos' && (
-              <motion.div
-                layoutId="processosTabPill"
-                className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
-                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-              />
-            )}
-          </motion.button>
+            Requerimentos
+          </button>
         </div>
       </div>
 
+      <hr className="skeuo-divider-etched" />
+
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por número do processo (NUP), assunto ou unidade..."
-            className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#006633] focus:outline-hidden transition-colors"
+            className="skeuo-input peer pl-9 pr-3"
           />
+          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
         </div>
 
-        <motion.button
-          whileHover={{ scale: 1.03, y: -1 }}
-          whileTap={{ scale: 0.97 }}
+        <button
           type="button"
           onClick={() => alert('Iniciando abertura de novo processo eletrônico no SUAP.')}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
+          className="skeuo-btn-emerald text-xs font-bold self-start sm:self-auto"
         >
           <PlusCircle className="w-4 h-4" />
           <span>{tab === 'processos' ? 'Abrir Novo Processo' : 'Novo Requerimento'}</span>
-        </motion.button>
+        </button>
       </div>
 
       <div className="space-y-3">
         {filteredItems.map((item) => (
-          <motion.div
+          <div
             key={item.id}
-            whileHover={{ y: -2, scale: 1.008 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-emerald-300 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 group"
+            className="skeuo-card-inset p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 group"
           >
             <div className="space-y-1.5 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-bold text-slate-900 group-hover:text-[#006633] transition-colors">
+                <span className="text-xs font-mono font-bold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] transition-colors tabular-nums">
                   {item.numero}
                 </span>
 
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${
+                  className={`skeuo-badge-semantic text-[10px] px-2.5 py-0.5 ${
                     item.status === 'Concluído'
-                      ? 'bg-emerald-100 text-[#006633] border border-emerald-200'
+                      ? ''
                       : item.status === 'Em Tramitação'
-                      ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                      : 'bg-amber-100 text-amber-800 border border-amber-200'
+                      ? 'is-info'
+                      : 'is-warning'
                   }`}
                 >
                   {item.status === 'Concluído' ? (
@@ -205,40 +179,38 @@ export function ProcessosEletronicosView({
                   {item.status}
                 </span>
 
-                <span className="text-[10px] text-slate-500 font-medium">
+                <span className="text-[10.5px] text-[var(--ink-muted)] font-medium tabular-nums">
                   Aberto em {item.dataAbertura}
                 </span>
               </div>
 
-              <p className="text-xs text-slate-700 leading-snug font-medium">
+              <p className="text-xs text-[var(--ink-primary)] leading-snug font-medium">
                 {item.assunto}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 pt-0.5">
+              <div className="flex flex-wrap items-center gap-3 text-[11px] text-[var(--ink-muted)] pt-0.5">
                 <span className="flex items-center gap-1">
-                  <Building2 className="w-3.5 h-3.5 text-slate-400" />
-                  Unidade Atual: <strong className="text-slate-700">{item.unidadeAtual}</strong>
+                  <Building2 className="w-3.5 h-3.5 text-[var(--ink-muted)]" />
+                  Unidade Atual: <strong className="text-[var(--ink-secondary)]">{item.unidadeAtual}</strong>
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-2 shrink-0 self-end md:self-center">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button
                 type="button"
                 onClick={() => alert(`Consultando andamentos do processo ${item.numero}`)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer"
+                className="skeuo-btn-chrome is-sm"
               >
-                <Eye className="w-3.5 h-3.5 text-[#006633]" />
+                <Eye className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
                 <span>Ver Andamentos</span>
-              </motion.button>
+              </button>
             </div>
-          </motion.div>
+          </div>
         ))}
 
         {filteredItems.length === 0 && (
-          <div className="py-12 text-center text-slate-400">
+          <div className="py-12 text-center text-[var(--ink-muted)] text-xs">
             Nenhum registro encontrado.
           </div>
         )}
@@ -246,4 +218,3 @@ export function ProcessosEletronicosView({
     </div>
   );
 }
-

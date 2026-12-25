@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
-import { FileText, GitPullRequest, BookOpen, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { FileText, GitPullRequest, BookOpen, ShieldCheck } from 'lucide-react';
 
 export function AdministracaoStatsCards() {
   const stats = [
@@ -13,7 +13,8 @@ export function AdministracaoStatsCards() {
       sub: 'Última edição publicada em 28/10',
       badge: 'Vigente',
       icon: BookOpen,
-      iconColor: 'bg-emerald-50 text-[#006633]',
+      chipClass: 'is-mint',
+      badgeClass: 'skeuo-badge-semantic',
     },
     {
       id: 2,
@@ -22,7 +23,8 @@ export function AdministracaoStatsCards() {
       sub: '45 assinados • 3 em redação',
       badge: 'Assinatura Digital ICP',
       icon: FileText,
-      iconColor: 'bg-blue-50 text-blue-700',
+      chipClass: 'skeuo-chip-info',
+      badgeClass: 'skeuo-badge-semantic is-info',
     },
     {
       id: 3,
@@ -31,7 +33,8 @@ export function AdministracaoStatsCards() {
       sub: '4 em análise • 8 concluídos',
       badge: 'SUAP / SEI Ativo',
       icon: GitPullRequest,
-      iconColor: 'bg-amber-50 text-amber-800',
+      chipClass: 'skeuo-chip-amber',
+      badgeClass: 'skeuo-badge-semantic is-warning',
     },
     {
       id: 4,
@@ -40,7 +43,8 @@ export function AdministracaoStatsCards() {
       sub: 'Válido até 18/09/2027',
       badge: 'Homologado',
       icon: ShieldCheck,
-      iconColor: 'bg-purple-50 text-purple-700',
+      chipClass: 'is-mint',
+      badgeClass: 'skeuo-badge-semantic',
     },
   ];
 
@@ -51,31 +55,28 @@ export function AdministracaoStatsCards() {
         return (
           <motion.div
             key={stat.id}
-            whileHover={{ y: -3, scale: 1.015 }}
+            whileHover={{ y: -2 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col justify-between hover:border-emerald-300 transition-colors"
+            className="p-4 sm:p-5 skeuo-card flex flex-col justify-between"
           >
             <div className="flex items-start justify-between gap-2">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+              <span className="text-[10.5px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] skeuo-letterpress-light block">
                 {stat.title}
               </span>
-              <motion.div
-                whileHover={{ rotate: 10, scale: 1.1 }}
-                className={`w-8 h-8 rounded-xl ${stat.iconColor} flex items-center justify-center font-bold shrink-0`}
-              >
+              <div className={`skeuo-icon-chip is-lg ${stat.chipClass}`}>
                 <Icon className="w-4 h-4" />
-              </motion.div>
+              </div>
             </div>
 
             <div className="mt-3">
-              <div className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+              <div className="text-lg sm:text-xl font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light tracking-tight tabular-nums">
                 {stat.value}
               </div>
-              <div className="flex items-center justify-between gap-2 mt-1">
-                <span className="text-[11px] text-slate-500 truncate">
+              <div className="flex items-center justify-between gap-2 mt-1.5">
+                <span className="text-[11px] text-[var(--ink-secondary)] truncate">
                   {stat.sub}
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-[#006633] border border-emerald-200 shrink-0">
+                <span className={`${stat.badgeClass} text-[10px] px-2 py-0.5 shrink-0`}>
                   {stat.badge}
                 </span>
               </div>
@@ -86,4 +87,3 @@ export function AdministracaoStatsCards() {
     </div>
   );
 }
-

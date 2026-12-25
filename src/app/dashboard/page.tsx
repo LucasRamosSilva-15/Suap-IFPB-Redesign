@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
 import {
   DashboardSidebar,
   DashboardTopbar,
@@ -25,7 +25,23 @@ import {
 } from '@/presentation/components/pages/dashboard';
 
 import { getBoletimAluno, getRequerimentosAluno } from '@/presentation/lib/api';
-import { ShieldCheck, Heart } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+
+interface DisciplinaResumo {
+  codigo?: string;
+  nome?: string;
+  [key: string]: unknown;
+}
+
+interface RequerimentoResumo {
+  id: string;
+  tipo: string;
+  assunto: string;
+  status: string;
+  dataCriacao: string;
+  setor: string;
+  resposta?: string;
+}
 
 export default function DashboardPage() {
   const [collapsed, setCollapsed] = useState(false);
@@ -38,8 +54,8 @@ export default function DashboardPage() {
   const [reqModalType, setReqModalType] = useState('Justificativa de Falta');
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
 
-  const [disciplinas, setDisciplinas] = useState<any[]>([]);
-  const [requerimentos, setRequerimentos] = useState<any[]>([]);
+  const [disciplinas, setDisciplinas] = useState<DisciplinaResumo[]>([]);
+  const [requerimentos, setRequerimentos] = useState<RequerimentoResumo[]>([]);
 
   useEffect(() => {
     getBoletimAluno('20241014040001').then((res) => {
@@ -71,12 +87,13 @@ export default function DashboardPage() {
     setIsRequerimentoOpen(true);
   };
 
-  const handleRequerimentoCreated = (newReq: any) => {
+  const handleRequerimentoCreated = (newReq: RequerimentoResumo) => {
     setRequerimentos((prev) => [newReq, ...prev]);
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex">
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen skeuo-canvas-linen flex selection:bg-[var(--emerald-primary)] selection:text-white">
       <DashboardSidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed(!collapsed)}
@@ -277,21 +294,22 @@ export default function DashboardPage() {
           </motion.div>
         </motion.main>
 
-        <footer className="border-t border-slate-200 bg-white py-6 px-4 sm:px-8 text-xs text-slate-500 mt-auto">
+        <footer className="skeuo-footer py-6 px-4 sm:px-8 text-xs mt-auto">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#006633]" />
+            <div className="flex items-center gap-2 skeuo-letterpress-dark">
+              <ShieldCheck className="w-4 h-4 text-[var(--emerald-led)] shrink-0" />
               <span>
                 Desenvolvimento IFRN / IFPB • Diretoria de Tecnologia da Informação (DTI)
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 text-[var(--skeuo-footer-ink-muted)] skeuo-letterpress-dark">
               <span>Última extração do SIAPE: 19/10/2026 19:04:14</span>
               <span>•</span>
               <button
+                type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="hover:text-slate-800 text-[#006633] font-semibold cursor-pointer"
+                className="skeuo-aux-btn hover:text-white text-[var(--skeuo-footer-ink)] font-semibold cursor-pointer px-1"
               >
                 Topo da página ↑
               </button>
@@ -330,7 +348,8 @@ export default function DashboardPage() {
         isOpen={isNotificationsOpen}
         onClose={() => setIsNotificationsOpen(false)}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }
 

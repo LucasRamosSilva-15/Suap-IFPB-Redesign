@@ -1,17 +1,13 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import {
-  ShieldCheck,
   KeyRound,
   Download,
   CheckCircle2,
-  AlertCircle,
   Copy,
   Check,
   RefreshCw,
-  ExternalLink,
   PlusCircle,
 } from 'lucide-react';
 
@@ -36,121 +32,115 @@ export function CertificadosDigitaisView() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+    <div className="skeuo-card p-5 sm:p-7 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-base sm:text-lg font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
               Certificados Digitais
             </h3>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#006633] border border-emerald-200">
+            <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
               ICP-Edu / RNP
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
             Gerenciamento de identidades criptográficas para assinatura eletrônica avançada no SUAP
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <motion.button
-            whileHover={{ scale: 1.03, y: -1 }}
-            whileTap={{ scale: 0.97 }}
+          <button
             type="button"
             onClick={handleVerify}
             disabled={isVerifying}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
+            className="skeuo-btn-chrome text-xs"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-slate-600 ${isVerifying ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[var(--ink-secondary)] ${isVerifying ? 'animate-spin' : ''}`} />
             <span>{isVerifying ? 'Verificando...' : 'Testar Assinatura'}</span>
-          </motion.button>
+          </button>
 
-          <motion.button
-            whileHover={{ scale: 1.03, y: -1 }}
-            whileTap={{ scale: 0.97 }}
+          <button
             type="button"
             onClick={() => alert('Iniciando emissão de novo certificado na CA da RNP.')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+            className="skeuo-btn-emerald text-xs font-bold"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Emitir Certificado</span>
-          </motion.button>
+          </button>
         </div>
       </div>
 
-      <motion.div
-        whileHover={{ y: -2 }}
-        transition={{ duration: 0.2 }}
-        className="p-5 sm:p-6 rounded-2xl border-2 border-emerald-500/30 bg-gradient-to-br from-emerald-50/50 via-white to-slate-50 relative overflow-hidden shadow-sm"
-      >
+      <hr className="skeuo-divider-etched" />
+
+      <div className="skeuo-card-inset is-mint p-5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-[#006633] flex items-center justify-center font-bold shrink-0 shadow-inner">
-              <KeyRound className="w-6 h-6" />
+            <div className="skeuo-icon-chip is-lg is-emerald">
+              <KeyRound className="w-5 h-5" />
             </div>
 
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h4 className="text-sm sm:text-base font-bold text-slate-900">
+                <h4 className="text-sm sm:text-base font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
                   Lucas Ramos Silva (202410040007)
                 </h4>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#006633] border border-emerald-300">
+                <span className="skeuo-badge-semantic text-[10.5px] px-2.5 py-0.5">
                   <CheckCircle2 className="w-3 h-3" />
                   Certificado Ativo & Válido
                 </span>
               </div>
 
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-[var(--ink-secondary)]">
                 Autoridade Certificadora: <strong>AC ICP-Edu Pessoa Física • Rede Nacional de Ensino e Pesquisa (RNP)</strong>
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
-                <span>Emitido em: <strong>18/09/2024</strong></span>
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--ink-muted)] pt-1 tabular-nums">
+                <span>Emitido em: <strong className="text-[var(--ink-primary)]">18/09/2024</strong></span>
                 <span>•</span>
-                <span>Validade: <strong>18/09/2027 (3 anos)</strong></span>
+                <span>Validade: <strong className="text-[var(--ink-primary)]">18/09/2027 (3 anos)</strong></span>
                 <span>•</span>
-                <span>Tipo: <strong>A1 Software (RSA 2048 bits)</strong></span>
+                <span>Tipo: <strong className="text-[var(--ink-primary)]">A1 Software (RSA 2048 bits)</strong></span>
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-2 self-end md:self-start shrink-0">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <button
               type="button"
               onClick={() => alert('Baixando chave pública do certificado (certificado_lucas_ramos.crt)')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs transition-colors cursor-pointer"
+              className="skeuo-btn-chrome is-sm"
             >
-              <Download className="w-3.5 h-3.5 text-[#006633]" />
+              <Download className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
               <span>Baixar .CRT</span>
-            </motion.button>
+            </button>
           </div>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <hr className="skeuo-divider-etched my-4" />
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2 flex-1 min-w-0">
-            <span className="text-slate-400 font-bold text-[10px] uppercase shrink-0">SHA-256 Fingerprint:</span>
-            <span className="font-mono text-slate-700 font-semibold truncate bg-white px-2 py-1 rounded-md border border-slate-200">
+            <span className="text-[var(--ink-muted)] font-bold text-[10px] uppercase tracking-[0.06em] shrink-0">
+              SHA-256 Fingerprint:
+            </span>
+            <span className="skeuo-well font-mono text-[var(--ink-primary)] font-semibold truncate px-2.5 py-1 text-[11px] tabular-nums">
               {hashSha256}
             </span>
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <button
             type="button"
             onClick={handleCopyHash}
-            className="text-[#006633] font-bold text-xs hover:underline flex items-center gap-1 shrink-0 cursor-pointer"
+            className="skeuo-aux-btn text-[var(--emerald-primary)] font-bold text-xs hover:underline flex items-center gap-1 shrink-0 cursor-pointer px-1"
           >
-            {copiedHash ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedHash ? <Check className="w-3.5 h-3.5 text-[var(--status-success)]" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedHash ? 'Copiado!' : 'Copiar Hash'}</span>
-          </motion.button>
+          </button>
         </div>
-      </motion.div>
+      </div>
 
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
-        <span className="font-bold text-slate-800 block">
+      <div className="skeuo-card-inset p-4 text-xs text-[var(--ink-secondary)] space-y-1">
+        <span className="font-bold text-[var(--ink-primary)] skeuo-letterpress-light block">
           Sobre a Validade da Assinatura Eletrônica no SUAP
         </span>
         <p className="text-[11px] leading-relaxed">
@@ -160,4 +150,3 @@ export function CertificadosDigitaisView() {
     </div>
   );
 }
-

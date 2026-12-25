@@ -327,4 +327,64 @@
     inset 0 1px 2px rgba(0, 0, 0, 0.12),
     0 1px 0 rgba(255, 255, 255, 0.9);
   --skeuo-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234E5A54' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  --skeuo-sidebar-header-bg: rgba(5, 28, 16, 0.35);
+  --skeuo-sidebar-seam: rgba(5, 24, 14, 0.72);
+  --skeuo-sidebar-frame-bg: rgba(5, 28, 16, 0.42);
+  --skeuo-sidebar-frame-hover: rgba(5, 28, 16, 0.62);
+  --skeuo-sidebar-frame-border: 1px solid rgba(255, 255, 255, 0.12);
+  --skeuo-sidebar-frame-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --skeuo-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+  --skeuo-sidebar-hover-border: 1px solid rgba(255, 255, 255, 0.12);
+  --skeuo-sidebar-hover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --skeuo-sidebar-active-bot: #E7ECE9;
+  --skeuo-grad-sidebar-active: linear-gradient(180deg, var(--surface-paper-top) 0%, var(--skeuo-sidebar-active-bot) 100%);
+  --skeuo-shadow-sidebar-active:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 3px 6px rgba(0, 0, 0, 0.28);
+  --skeuo-sidebar-badge-bg: rgba(0, 0, 0, 0.3);
+  --skeuo-sidebar-badge-border: 1px solid rgba(255, 255, 255, 0.14);
+  --skeuo-sidebar-badge-text: #BEE5CC;
+  --skeuo-sidebar-insight-bg: linear-gradient(180deg, rgba(163, 102, 14, 0.34) 0%, rgba(102, 62, 6, 0.42) 100%);
+  --skeuo-sidebar-insight-border: 1px solid rgba(236, 169, 56, 0.42);
+  --skeuo-sidebar-insight-text: #FDE7B8;
+  --skeuo-sidebar-logout-hover-bg: rgba(201, 56, 43, 0.22);
+  --skeuo-sidebar-logout-hover-border: 1px solid rgba(226, 80, 67, 0.35);
+  --skeuo-sidebar-logout-hover-text: #FAD2CE;
+
+  --skeuo-submenu-dot-bg: rgba(167, 206, 182, 0.42);
+  --skeuo-submenu-dot-shadow-active: 0 0 8px rgba(56, 209, 106, 0.92);
+  --skeuo-submenu-active-bg: linear-gradient(180deg, rgba(46, 158, 91, 0.34) 0%, rgba(19, 94, 52, 0.56) 100%);
+  --skeuo-submenu-active-border: 1px solid rgba(110, 231, 183, 0.38);
+
+  --skeuo-kbd-bot: #DFE2E6;
+  --skeuo-grad-kbd: linear-gradient(180deg, var(--surface-paper-top) 0%, var(--skeuo-kbd-bot) 100%);
+  --skeuo-shadow-kbd:
+    inset 0 1px 0 #FFFFFF,
+    0 1px 0 rgba(0, 0, 0, 0.14);
+
+  --skeuo-table-row-even: #FAF9F6;
+  --skeuo-table-row-hover: #EDF6F0;
+  --skeuo-table-divider: 1px solid rgba(0, 0, 0, 0.08);
+
+  --skeuo-cal-letivo-bg: linear-gradient(180deg, #FDF8EA 0%, #F5E8C7 100%);
+  --skeuo-cal-letivo-border: 1px solid rgba(196, 125, 21, 0.34);
+  --skeuo-cal-letivo-text: #6B4408;
+  --skeuo-cal-holiday-bg: linear-gradient(180deg, #FCEEEE 0%, #F6D8D6 100%);
+  --skeuo-cal-holiday-border: 1px solid rgba(201, 56, 43, 0.34);
+  --skeuo-cal-holiday-text: #8A1E15;
+
+  --skeuo-card-inset-bg: linear-gradient(180deg, #FCFBFA 0%, #F3F1EB 100%);
+  --skeuo-card-inset-mint-bg: linear-gradient(180deg, #F3FAF5 0%, #E6F3EB 100%);
+  --skeuo-card-inset-mint-border: 1px solid rgba(18, 99, 56, 0.28);
+  --skeuo-shadow-card-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(0, 0, 0, 0.05);
+
+  --skeuo-chip-amber-bg: linear-gradient(180deg, #FEF8EC 0%, #F8E8C8 100%);
+  --skeuo-chip-amber-border: 1px solid rgba(196, 125, 21, 0.35);
+  --skeuo-chip-amber-text: #7D4E06;
+  --skeuo-chip-info-bg: linear-gradient(180deg, #EFF6FC 0%, #DAE9F8 100%);
+  --skeuo-chip-info-border: 1px solid rgba(43, 108, 176, 0.3);
+  --skeuo-chip-info-text: #1B4B7E;
 }
