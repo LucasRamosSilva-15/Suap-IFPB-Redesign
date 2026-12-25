@@ -2,17 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  FileText,
-  Printer,
-  Info,
-  Calendar,
-  Award,
-  ChevronDown,
-  BarChart2,
-  CheckCircle2,
-  HelpCircle,
-} from 'lucide-react';
+import { Printer, Info } from 'lucide-react';
 
 interface DisciplinaLinha {
   diario: string;
@@ -393,236 +383,236 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
   };
 
   return (
-    <div className="space-y-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+    <div className="space-y-6 skeuo-card p-5 sm:p-7">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-extrabold text-slate-800">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-sm sm:text-base font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light tabular-nums">
               — Boletim - 2026/1
             </span>
-            <span className="text-xs px-2 py-0.5 rounded-md bg-emerald-50 text-[#006633] font-bold border border-emerald-200">
+            <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
               Oficial SUAP
             </span>
           </div>
-          <p className="text-[11px] text-slate-500 mt-0.5">
+          <p className="text-[11px] text-[var(--ink-secondary)] mt-0.5">
             Instituto Federal de Educação, Ciência e Tecnologia da Paraíba
           </p>
         </div>
 
-        <motion.button
-          whileHover={{ scale: 1.03, y: -1 }}
-          whileTap={{ scale: 0.97 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+        <button
+          type="button"
           onClick={onPrint ? onPrint : () => window.print()}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#006633] hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer self-start sm:self-auto"
+          className="skeuo-btn-emerald is-sm self-start sm:self-auto"
         >
           <Printer className="w-3.5 h-3.5" />
           <span>Imprimir</span>
-        </motion.button>
+        </button>
       </div>
 
-      <div className="space-y-2 text-xs">
-        <div className="p-2.5 rounded-lg bg-sky-100/70 border border-sky-200 text-sky-950 flex items-start gap-2">
-          <Info className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
+      <hr className="skeuo-divider-etched" />
+
+      <div className="space-y-2.5 text-xs">
+        <div className="skeuo-alert-banner is-info">
+          <Info className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
             Para visualizar as notas das avaliações de uma disciplina, clique na nota da etapa. Caso a etapa não tenha sido encerrada, ou seja, entregue pelo professor, clique no ícone <strong>🗎</strong>.
           </span>
         </div>
 
-        <div className="p-2.5 rounded-lg bg-sky-100/70 border border-sky-200 text-sky-950 flex items-start gap-2">
-          <Info className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
+        <div className="skeuo-alert-banner is-info">
+          <Info className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
             Para visualizar as aulas que possuem faltas, clique na quantidade de faltas.
           </span>
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-2xs">
-        <table className="w-full text-left text-xs border-collapse min-w-[980px]">
+      <div className="skeuo-table-wrap">
+        <table className="skeuo-table is-compact min-w-[980px]">
           <thead>
-            <tr className="bg-slate-100/90 text-slate-700 font-bold border-b border-slate-200 text-[11px]">
-              <th rowSpan={2} className="py-2.5 px-2.5 border-r border-slate-200 text-center w-16">Diário</th>
-              <th rowSpan={2} className="py-2.5 px-3 border-r border-slate-200 min-w-[240px]">Disciplina</th>
-              <th rowSpan={2} className="py-2.5 px-2 border-r border-slate-200 text-center w-18">C. H.</th>
-              <th rowSpan={2} className="py-2.5 px-2 border-r border-slate-200 text-center w-16">T. de Aulas</th>
-              <th rowSpan={2} className="py-2.5 px-2 border-r border-slate-200 text-center w-16">T. Faltas</th>
-              <th rowSpan={2} className="py-2.5 px-2 border-r border-slate-200 text-center w-16">% Freq.</th>
-              <th rowSpan={2} className="py-2.5 px-2 border-r border-slate-200 text-center w-20">Situação</th>
-              <th colSpan={2} className="py-1 px-1 border-r border-slate-200 text-center bg-slate-200/60">E1</th>
-              <th colSpan={2} className="py-1 px-1 border-r border-slate-200 text-center bg-slate-200/60">E2</th>
-              <th colSpan={2} className="py-1 px-1 border-r border-slate-200 text-center bg-slate-200/60">E3</th>
-              <th colSpan={2} className="py-1 px-1 border-r border-slate-200 text-center bg-slate-200/60">E4</th>
-              <th rowSpan={2} className="py-2.5 px-2 border-r border-slate-200 text-center w-14">MD</th>
-              <th colSpan={2} className="py-1 px-1 border-r border-slate-200 text-center bg-slate-200/60">NAF</th>
-              <th rowSpan={2} className="py-2.5 px-2 text-center w-16">MFD / Conceito</th>
+            <tr>
+              <th rowSpan={2} className="text-center w-16">Diário</th>
+              <th rowSpan={2} className="min-w-[240px]">Disciplina</th>
+              <th rowSpan={2} className="text-center w-18">C. H.</th>
+              <th rowSpan={2} className="text-center w-16">T. de Aulas</th>
+              <th rowSpan={2} className="text-center w-16">T. Faltas</th>
+              <th rowSpan={2} className="text-center w-16">% Freq.</th>
+              <th rowSpan={2} className="text-center w-20">Situação</th>
+              <th colSpan={2} className="text-center">E1</th>
+              <th colSpan={2} className="text-center">E2</th>
+              <th colSpan={2} className="text-center">E3</th>
+              <th colSpan={2} className="text-center">E4</th>
+              <th rowSpan={2} className="text-center w-14">MD</th>
+              <th colSpan={2} className="text-center">NAF</th>
+              <th rowSpan={2} className="text-center w-16">MFD / Conceito</th>
             </tr>
-            <tr className="bg-slate-100 text-slate-600 font-semibold text-[10px] border-b border-slate-200 text-center">
-              <th className="py-1 px-1 border-r border-slate-200 w-8">N</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">F</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">N</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">F</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">N</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">F</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">N</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">F</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">N</th>
-              <th className="py-1 px-1 border-r border-slate-200 w-8">F</th>
+            <tr className="text-[10px] text-center">
+              <th className="text-center w-8">N</th>
+              <th className="text-center w-8">F</th>
+              <th className="text-center w-8">N</th>
+              <th className="text-center w-8">F</th>
+              <th className="text-center w-8">N</th>
+              <th className="text-center w-8">F</th>
+              <th className="text-center w-8">N</th>
+              <th className="text-center w-8">F</th>
+              <th className="text-center w-8">N</th>
+              <th className="text-center w-8">F</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-[11px]">
+          <tbody>
             {disciplinas.map((disc) => (
-              <tr key={disc.diario} className="hover:bg-slate-50/80 transition-colors">
-                <td className="py-2 px-2 text-center font-mono text-slate-500 border-r border-slate-100">
+              <tr key={disc.diario}>
+                <td className="text-center font-mono text-[var(--ink-muted)] tabular-nums">
                   {disc.diario}
                 </td>
-                <td className="py-2 px-3 font-semibold text-slate-900 border-r border-slate-100">
+                <td className="font-semibold text-[var(--ink-primary)]">
                   {disc.nome}
                 </td>
-                <td className="py-2 px-2 text-center text-slate-600 border-r border-slate-100">
+                <td className="text-center text-[var(--ink-secondary)] tabular-nums">
                   {disc.ch}
                 </td>
-                <td className="py-2 px-2 text-center font-mono text-slate-700 border-r border-slate-100">
+                <td className="text-center font-mono text-[var(--ink-primary)] tabular-nums">
                   {disc.aulas}
                 </td>
-                <td className="py-2 px-2 text-center font-mono font-semibold text-slate-800 border-r border-slate-100">
+                <td className="text-center font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
                   {disc.faltas}
                 </td>
-                <td className="py-2 px-2 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
+                <td className="text-center font-mono font-bold text-[var(--ink-primary)] tabular-nums">
                   {disc.freq}
                 </td>
-                <td className="py-2 px-2 text-center border-r border-slate-100">
-                  <span
-                    className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                      disc.situacao === 'Aprovado'
-                        ? 'bg-emerald-100 text-[#006633]'
-                        : 'bg-slate-100 text-slate-700'
-                    }`}
-                  >
-                    {disc.situacao}
-                  </span>
+                <td className="text-center">
+                  {disc.situacao === 'Aprovado' ? (
+                    <span className="skeuo-badge-semantic text-[10px] px-2 py-0.5">
+                      {disc.situacao}
+                    </span>
+                  ) : (
+                    <span className="skeuo-bevel-pill text-[10px] px-2 py-0.5">
+                      {disc.situacao}
+                    </span>
+                  )}
                 </td>
 
-                <td className="py-2 px-1 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
+                <td className="text-center font-mono font-bold text-[var(--ink-primary)] tabular-nums">
                   {disc.e1.n}
                 </td>
-                <td className="py-2 px-1 text-center font-mono text-slate-500 border-r border-slate-100">
+                <td className="text-center font-mono text-[var(--ink-muted)] tabular-nums">
                   {disc.e1.f}
                 </td>
 
-                <td className="py-2 px-1 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
+                <td className="text-center font-mono font-bold text-[var(--ink-primary)] tabular-nums">
                   {disc.e2.n}
                 </td>
-                <td className="py-2 px-1 text-center font-mono text-slate-500 border-r border-slate-100">
+                <td className="text-center font-mono text-[var(--ink-muted)] tabular-nums">
                   {disc.e2.f}
                 </td>
 
-                <td className="py-2 px-1 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
+                <td className="text-center font-mono font-bold text-[var(--ink-primary)] tabular-nums">
                   {disc.e3.n}
                 </td>
-                <td className="py-2 px-1 text-center font-mono text-slate-500 border-r border-slate-100">
+                <td className="text-center font-mono text-[var(--ink-muted)] tabular-nums">
                   {disc.e3.f}
                 </td>
 
-                <td className="py-2 px-1 text-center font-mono text-slate-400 border-r border-slate-100">
+                <td className="text-center font-mono text-[var(--ink-muted)] tabular-nums">
                   {disc.e4.n}
                 </td>
-                <td className="py-2 px-1 text-center font-mono text-slate-500 border-r border-slate-100">
+                <td className="text-center font-mono text-[var(--ink-muted)] tabular-nums">
                   {disc.e4.f}
                 </td>
 
-                <td className="py-2 px-2 text-center font-mono font-bold text-slate-800 border-r border-slate-100">
+                <td className="text-center font-mono font-bold text-[var(--ink-primary)] tabular-nums">
                   {disc.md}
                 </td>
 
-                <td className="py-2 px-1 text-center font-mono text-slate-400 border-r border-slate-100">
+                <td className="text-center font-mono text-[var(--ink-muted)] tabular-nums">
                   {disc.naf.n}
                 </td>
-                <td className="py-2 px-1 text-center font-mono text-slate-500 border-r border-slate-100">
+                <td className="text-center font-mono text-[var(--ink-muted)] tabular-nums">
                   {disc.naf.f}
                 </td>
 
-                <td className="py-2 px-2 text-center font-mono font-extrabold text-slate-900">
+                <td className="text-center font-mono font-extrabold text-[var(--ink-primary)] tabular-nums">
                   {disc.mfd}
                 </td>
               </tr>
             ))}
           </tbody>
           <tfoot>
-            <tr className="bg-slate-100/90 font-bold text-slate-900 border-t-2 border-slate-300 text-[11px]">
-              <td colSpan={2} className="py-2.5 px-3 text-right uppercase tracking-wider">
+            <tr className="text-[11px]">
+              <td colSpan={2} className="text-right uppercase tracking-wider">
                 Total
               </td>
-              <td className="py-2.5 px-2 text-center text-slate-600">Aulas</td>
-              <td className="py-2.5 px-2 text-center font-mono">920</td>
-              <td className="py-2.5 px-2 text-center font-mono text-[#006633]">14</td>
-              <td className="py-2.5 px-2 text-center font-mono text-[#006633]">98%</td>
-              <td colSpan={11} className="py-2.5 px-3"></td>
+              <td className="text-center text-[var(--ink-secondary)]">Aulas</td>
+              <td className="text-center font-mono tabular-nums">920</td>
+              <td className="text-center font-mono text-[var(--emerald-primary)] tabular-nums">14</td>
+              <td className="text-center font-mono text-[var(--emerald-primary)] tabular-nums">98%</td>
+              <td colSpan={13} />
             </tr>
           </tfoot>
         </table>
       </div>
 
-      <div className="pt-6 border-t border-slate-200 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-extrabold text-slate-800">
-              — Gráfico de Desempenho por Etapa
-            </span>
-          </div>
+      <hr className="skeuo-divider-etched" />
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-slate-600">
+      <div className="space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span className="text-sm font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light">
+            — Gráfico de Desempenho por Etapa
+          </span>
+
+          <div className="flex items-center gap-2.5">
+            <span className="text-xs font-semibold text-[var(--ink-secondary)]">
               Etapa:
             </span>
-            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <div role="tablist" className="skeuo-segmented-track is-four">
               {(['1', '2', '3', '4'] as const).map((etp) => {
                 const isActive = etapaSelecionada === etp;
                 return (
-                  <motion.button
+                  <button
                     key={etp}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
                     onClick={() => setEtapaSelecionada(etp)}
-                    className={`relative px-3 py-1 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
-                      isActive ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                    className={`skeuo-segmented-tab px-3 ${isActive ? 'is-active-emerald' : ''}`}
                   >
-                    <span>{etp}ª</span>
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeEtapaPill"
-                        className="absolute inset-0 bg-[#006633] rounded-lg -z-0 shadow-2xs"
-                        transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                      />
-                    )}
-                  </motion.button>
+                    {etp}ª
+                  </button>
                 );
               })}
             </div>
           </div>
         </div>
 
-        <div className="bg-slate-50/70 p-4 sm:p-6 rounded-2xl border border-slate-200 overflow-x-auto relative">
+        <div className="skeuo-well p-4 sm:p-6 overflow-x-auto relative">
           {hoveredDisciplina && (
-            <div className="absolute top-2 right-4 bg-slate-900 text-white text-[11px] p-2.5 rounded-xl shadow-lg border border-slate-700 z-20 pointer-events-none animate-in fade-in zoom-in-95">
-              <span className="font-bold text-emerald-300 block">{hoveredDisciplina.codigo}</span>
-              <span className="text-slate-300 block">{hoveredDisciplina.nome}</span>
-              <div className="mt-1 flex items-center gap-3 pt-1 border-t border-slate-800 font-mono">
-                <span>Nota: <strong>{getNotaAluno(hoveredDisciplina, etapaSelecionada)}</strong></span>
-                <span>Média Turma: <strong>{getMediaTurma(hoveredDisciplina, etapaSelecionada)}</strong></span>
+            <div className="absolute top-3 right-4 skeuo-floating-panel is-dark text-[11px] p-3 z-20 pointer-events-none animate-in fade-in zoom-in-95 motion-reduce:animate-none">
+              <span className="font-bold text-[var(--emerald-led)] block font-mono">
+                {hoveredDisciplina.codigo}
+              </span>
+              <span className="text-[var(--ink-on-dark-muted)] block">
+                {hoveredDisciplina.nome}
+              </span>
+              <hr className="skeuo-divider-etched is-dark my-1.5" />
+              <div className="flex items-center gap-3 font-mono tabular-nums text-[var(--ink-on-dark)]">
+                <span>
+                  Nota: <strong>{getNotaAluno(hoveredDisciplina, etapaSelecionada)}</strong>
+                </span>
+                <span>
+                  Média Turma: <strong>{getMediaTurma(hoveredDisciplina, etapaSelecionada)}</strong>
+                </span>
               </div>
             </div>
           )}
 
           <div className="min-w-[850px] h-72 flex flex-col justify-between pt-6 pb-2">
-            <div className="relative flex-1 flex items-end justify-between gap-3 border-b-2 border-slate-300 pb-1">
-              <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
-                <div className="border-b border-dashed border-slate-400 w-full" />
-                <div className="border-b border-dashed border-slate-400 w-full" />
-                <div className="border-b border-dashed border-slate-400 w-full" />
-                <div className="border-b border-dashed border-slate-400 w-full" />
-                <div className="border-b border-dashed border-slate-400 w-full" />
+            <div className="relative flex-1 flex items-end justify-between gap-3 border-b border-[var(--skeuo-chrome-border)] pb-1">
+              <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-35">
+                <div className="border-b border-dashed border-[var(--skeuo-chrome-hairline)] w-full" />
+                <div className="border-b border-dashed border-[var(--skeuo-chrome-hairline)] w-full" />
+                <div className="border-b border-dashed border-[var(--skeuo-chrome-hairline)] w-full" />
+                <div className="border-b border-dashed border-[var(--skeuo-chrome-hairline)] w-full" />
+                <div className="border-b border-dashed border-[var(--skeuo-chrome-hairline)] w-full" />
               </div>
 
               {disciplinas.map((disc) => {
@@ -644,10 +634,10 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                         initial={{ height: 0 }}
                         animate={{ height: `${alturaAluno}%` }}
                         transition={{ duration: 0.5, ease: 'easeOut' }}
-                        className="w-3.5 sm:w-4 bg-sky-400 hover:bg-sky-500 rounded-t-xs transition-colors relative flex items-center justify-center"
+                        className="w-3.5 sm:w-4 skeuo-bar-info rounded-t-xs relative flex items-center justify-center"
                       >
                         {notaAluno > 0 && (
-                          <span className="absolute -top-4 text-[9px] font-bold text-sky-700 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <span className="absolute -top-4 text-[9px] font-bold text-[var(--status-info)] opacity-0 group-hover:opacity-100 transition-opacity motion-reduce:transition-none tabular-nums">
                             {notaAluno}
                           </span>
                         )}
@@ -657,17 +647,17 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
                         initial={{ height: 0 }}
                         animate={{ height: `${alturaTurma}%` }}
                         transition={{ duration: 0.5, ease: 'easeOut', delay: 0.05 }}
-                        className="w-3.5 sm:w-4 bg-slate-700 hover:bg-slate-800 rounded-t-xs transition-colors relative flex items-center justify-center"
+                        className="w-3.5 sm:w-4 skeuo-bar-slate rounded-t-xs relative flex items-center justify-center"
                       >
                         {mediaTurma > 0 && (
-                          <span className="absolute -top-4 text-[9px] font-bold text-slate-800 opacity-0 group-hover:opacity-100 transition-opacity">
+                          <span className="absolute -top-4 text-[9px] font-bold text-[var(--ink-primary)] opacity-0 group-hover:opacity-100 transition-opacity motion-reduce:transition-none tabular-nums">
                             {mediaTurma}
                           </span>
                         )}
                       </motion.div>
                     </div>
 
-                    <span className="text-[10px] font-mono text-slate-600 mt-2 truncate w-full text-center group-hover:text-[#006633] group-hover:font-bold transition-colors">
+                    <span className="text-[10px] font-mono text-[var(--ink-secondary)] mt-2 truncate w-full text-center group-hover:text-[var(--emerald-primary)] group-hover:font-bold transition-colors motion-reduce:transition-none">
                       {disc.codigo}
                     </span>
                   </div>
@@ -678,12 +668,12 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
 
           <div className="flex items-center justify-center gap-6 pt-4 text-xs">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-xs bg-sky-400" />
-              <span className="text-slate-700 font-semibold">Nota do Aluno</span>
+              <span className="w-3 h-3 rounded-xs skeuo-bar-info" />
+              <span className="text-[var(--ink-primary)] font-semibold">Nota do Aluno</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-xs bg-slate-700" />
-              <span className="text-slate-700 font-semibold">Média da Turma</span>
+              <span className="w-3 h-3 rounded-xs skeuo-bar-slate" />
+              <span className="text-[var(--ink-primary)] font-semibold">Média da Turma</span>
             </div>
           </div>
         </div>
@@ -691,4 +681,3 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
     </div>
   );
 }
-

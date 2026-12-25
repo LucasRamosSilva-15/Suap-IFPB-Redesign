@@ -1,120 +1,115 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import { Users, Phone, Briefcase, UserCheck } from 'lucide-react';
 
 export function DadosFamiliaresCard() {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
-      <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+    <div className="skeuo-card p-6 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
         <div className="flex items-center gap-3">
-          <motion.div
-            whileHover={{ rotate: 10, scale: 1.1 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-            className="w-9 h-9 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center font-bold"
-          >
-            <Users className="w-5 h-5" />
-          </motion.div>
+          <div className="skeuo-icon-chip is-lg is-mint">
+            <Users className="w-4 h-4" />
+          </div>
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="text-base font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
               Dados Familiares
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[var(--ink-secondary)]">
               Filiação, responsáveis legais e contatos familiares de emergência
             </p>
           </div>
         </div>
 
-        <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full border border-slate-200">
+        <span className="skeuo-bevel-pill text-[10.5px]">
           Responsáveis Registrados
         </span>
       </div>
 
+      <hr className="skeuo-divider-etched mb-6" />
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <motion.div
-          whileHover={{ y: -2, scale: 1.008 }}
-          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-2.5 hover:bg-slate-50 transition-colors"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+        <div className="skeuo-card-inset is-static p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] block">
               Filiação 1 (Mãe)
             </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-[#006633]">
+            <span className="skeuo-badge-semantic text-[10px]">
               Responsável Legal
             </span>
           </div>
 
           <div>
-            <span className="text-sm font-bold text-slate-900 block">
+            <span className="text-sm font-bold text-[var(--ink-primary)] block">
               Maria Helena Ramos Silva
             </span>
-            <div className="flex items-center gap-1.5 text-slate-500 text-[11px] mt-1">
-              <Briefcase className="w-3.5 h-3.5 text-slate-400" />
-              <span>Profissão: <strong>Servidora Pública Estadual</strong></span>
+            <div className="flex items-center gap-1.5 text-[var(--ink-secondary)] text-[11px] mt-1">
+              <Briefcase className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
+              <span>
+                Profissão: <strong className="text-[var(--ink-primary)]">Servidora Pública Estadual</strong>
+              </span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-500 text-[11px] mt-1">
-              <Phone className="w-3.5 h-3.5 text-[#006633]" />
-              <span className="font-mono text-slate-800 font-semibold">(83) 99821-4455</span>
+            <div className="flex items-center gap-1.5 text-[var(--ink-secondary)] text-[11px] mt-1">
+              <Phone className="w-3.5 h-3.5 text-[var(--emerald-primary)] shrink-0" />
+              <span className="font-mono text-[var(--ink-primary)] font-semibold tabular-nums">
+                (83) 99821-4455
+              </span>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          whileHover={{ y: -2, scale: 1.008 }}
-          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="p-4 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-2.5 hover:bg-slate-50 transition-colors"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+        <div className="skeuo-card-inset is-static p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[10px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] block">
               Filiação 2 (Pai)
             </span>
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-200/80 text-slate-700">
+            <span className="skeuo-bevel-pill text-[10px]">
               Filiação Registrada
             </span>
           </div>
 
           <div>
-            <span className="text-sm font-bold text-slate-900 block">
+            <span className="text-sm font-bold text-[var(--ink-primary)] block">
               Carlos Eduardo da Silva
             </span>
-            <div className="flex items-center gap-1.5 text-slate-500 text-[11px] mt-1">
-              <Briefcase className="w-3.5 h-3.5 text-slate-400" />
-              <span>Profissão: <strong>Engenheiro Civil</strong></span>
+            <div className="flex items-center gap-1.5 text-[var(--ink-secondary)] text-[11px] mt-1">
+              <Briefcase className="w-3.5 h-3.5 text-[var(--ink-muted)] shrink-0" />
+              <span>
+                Profissão: <strong className="text-[var(--ink-primary)]">Engenheiro Civil</strong>
+              </span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-500 text-[11px] mt-1">
-              <Phone className="w-3.5 h-3.5 text-[#006633]" />
-              <span className="font-mono text-slate-800 font-semibold">(83) 98842-1190</span>
+            <div className="flex items-center gap-1.5 text-[var(--ink-secondary)] text-[11px] mt-1">
+              <Phone className="w-3.5 h-3.5 text-[var(--emerald-primary)] shrink-0" />
+              <span className="font-mono text-[var(--ink-primary)] font-semibold tabular-nums">
+                (83) 98842-1190
+              </span>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        whileHover={{ y: -2, scale: 1.005 }}
-        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-4 p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
-      >
+      <div className="mt-4 skeuo-card-inset is-mint is-static p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-100 text-[#006633] flex items-center justify-center font-bold shrink-0">
+          <div className="skeuo-icon-chip is-lg is-emerald shrink-0">
             <UserCheck className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-[10px] font-bold text-[#006633] uppercase tracking-wider block">
+            <span className="text-[10px] font-bold text-[var(--emerald-deep)] uppercase tracking-[0.06em] block">
               Contato Prioritário de Emergência Médica / Institucional
             </span>
-            <span className="text-xs font-bold text-slate-900 mt-0.5 block">
-              Maria Helena Ramos Silva (Mãe) • <span className="font-mono font-bold text-[#006633]">(83) 99821-4455</span>
+            <span className="text-xs font-bold text-[var(--ink-primary)] mt-0.5 block">
+              Maria Helena Ramos Silva (Mãe) •{' '}
+              <span className="font-mono font-bold text-[var(--emerald-primary)] tabular-nums">
+                (83) 99821-4455
+              </span>
             </span>
           </div>
         </div>
 
-        <span className="text-[11px] text-emerald-800 font-medium">
+        <span className="text-[11px] text-[var(--emerald-deep)] font-semibold">
           Autorizado para comunicados acadêmicos
         </span>
-      </motion.div>
+      </div>
     </div>
   );
 }
-

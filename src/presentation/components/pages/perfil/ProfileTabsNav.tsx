@@ -37,49 +37,32 @@ export function ProfileTabsNav({ activeTab, onTabChange }: ProfileTabsNavProps) 
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: 0.05 }}
-      className="w-full bg-white rounded-2xl border border-slate-200 shadow-sm p-2 sm:p-2.5 overflow-hidden"
+      className="w-full skeuo-card p-2.5 sm:p-3"
     >
-      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <div
+        role="tablist"
+        aria-label="Seções do perfil acadêmico"
+        className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto sm:overflow-visible [scrollbar-width:none] pb-0.5 sm:pb-0"
+      >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
-            <motion.button
+            <button
               key={tab.id}
-              whileHover={{ y: -1.5, scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 25 }}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => onTabChange(tab.id)}
-              className={`relative px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-semibold cursor-pointer flex items-center gap-1.5 border transition-colors ${
-                isActive
-                  ? 'text-white font-bold bg-[#006633] border-[#006633] shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 bg-slate-50/80 hover:bg-slate-100 border-slate-200/80'
-              }`}
+              className={`skeuo-tab-pill shrink-0 ${isActive ? 'is-active' : ''}`}
             >
               <span>{tab.label}</span>
               {tab.badge !== undefined && (
-                <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold transition-colors ${
-                    isActive
-                      ? 'bg-emerald-950/40 text-emerald-100'
-                      : 'bg-slate-200/80 text-slate-700'
-                  }`}
-                >
-                  {tab.badge}
-                </span>
+                <span className="skeuo-tab-counter">{tab.badge}</span>
               )}
-
-              {isActive && (
-                <motion.div
-                  layoutId="activeTabPill"
-                  className="absolute inset-0 bg-[#006633] rounded-xl -z-10 shadow-xs"
-                  transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
-                />
-              )}
-            </motion.button>
+            </button>
           );
         })}
       </div>
     </motion.div>
   );
 }
-

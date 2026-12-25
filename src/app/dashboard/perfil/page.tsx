@@ -28,10 +28,17 @@ import {
   NovoRequerimentoModal,
 } from '@/presentation/components/pages/dashboard';
 import { getBoletimAluno } from '@/presentation/lib/api';
-import { ShieldCheck, BookOpen, GraduationCap, History, Layers } from 'lucide-react';
+import { ShieldCheck, BookOpen } from 'lucide-react';
+
+interface DisciplinaResumo {
+  codigo?: string;
+  nome?: string;
+  [key: string]: unknown;
+}
 
 export default function PerfilPage() {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('dados-pessoais');
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -40,7 +47,7 @@ export default function PerfilPage() {
   const [isBoletimOpen, setIsBoletimOpen] = useState(false);
   const [isDeclaracaoOpen, setIsDeclaracaoOpen] = useState(false);
   const [isRequerimentoOpen, setIsRequerimentoOpen] = useState(false);
-  const [disciplinas, setDisciplinas] = useState<any[]>([]);
+  const [disciplinas, setDisciplinas] = useState<DisciplinaResumo[]>([]);
 
   useEffect(() => {
     getBoletimAluno('202410040002').then((res) => {
@@ -62,19 +69,19 @@ export default function PerfilPage() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex">
+    <div className="relative min-h-screen skeuo-canvas-linen flex selection:bg-[var(--emerald-primary)] selection:text-white">
       <DashboardSidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed(!collapsed)}
-        activeItem="ensino"
-        onSelectItem={(item) => {
-          if (item === 'inicio') window.location.href = '/dashboard';
-        }}
+        activeItem=""
+        onSelectItem={() => {}}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
       <div
-        className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out ${
-          collapsed ? 'ml-20' : 'ml-64'
+        className={`flex-1 flex flex-col min-h-screen transition-[margin] motion-reduce:transition-none duration-300 ease-in-out ${
+          collapsed ? 'md:ml-20' : 'md:ml-64'
         }`}
       >
         <DashboardTopbar
@@ -82,6 +89,7 @@ export default function PerfilPage() {
           onOpenNotifications={() => setIsNotificationsOpen(true)}
           unreadCount={3}
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
         <motion.main
@@ -168,61 +176,56 @@ export default function PerfilPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-4 shadow-sm"
+                className="skeuo-card p-8 text-center space-y-4"
               >
-                <motion.div
-                  whileHover={{ rotate: 10, scale: 1.1 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-                  className="w-12 h-12 rounded-full bg-emerald-100 text-[#006633] flex items-center justify-center mx-auto cursor-pointer"
-                >
-                  <BookOpen className="w-6 h-6" />
-                </motion.div>
+                <div className="skeuo-icon-chip is-lg is-mint mx-auto">
+                  <BookOpen className="w-5 h-5" />
+                </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
                     Módulo de Consulta: {activeTab.toUpperCase()}
                   </h3>
-                  <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
+                  <p className="text-xs text-[var(--ink-secondary)] max-w-md mx-auto mt-1">
                     Os registros acadêmicos integrados desta seção estão sincronizados com a base oficial do SUAP IFPB.
                   </p>
                 </div>
-                <div className="pt-2 flex justify-center gap-2">
-                  <motion.button
-                    whileHover={{ scale: 1.03, y: -1 }}
-                    whileTap={{ scale: 0.97 }}
+                <div className="pt-2 flex justify-center gap-2 flex-wrap">
+                  <button
+                    type="button"
                     onClick={() => setActiveTab('dados-pessoais')}
-                    className="px-4 py-2 bg-[#006633] text-white text-xs font-bold rounded-xl hover:bg-emerald-800 transition-colors cursor-pointer shadow-2xs"
+                    className="skeuo-btn-emerald is-sm"
                   >
                     Voltar aos Dados Pessoais
-                  </motion.button>
-                  <motion.button
-                    whileHover={{ scale: 1.03, y: -1 }}
-                    whileTap={{ scale: 0.97 }}
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setIsBoletimOpen(true)}
-                    className="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-200 transition-colors cursor-pointer border border-slate-200"
+                    className="skeuo-btn-chrome is-sm"
                   >
                     Abrir Boletim
-                  </motion.button>
+                  </button>
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
         </motion.main>
 
-        <footer className="border-t border-slate-200 bg-white py-6 px-4 sm:px-8 text-xs text-slate-500 mt-auto">
+        <footer className="skeuo-footer py-6 px-4 sm:px-8 text-xs mt-auto">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#006633]" />
+            <div className="flex items-center gap-2 skeuo-letterpress-dark">
+              <ShieldCheck className="w-4 h-4 text-[var(--emerald-led)] shrink-0" />
               <span>
                 SUAP • Sistema Unificado de Administração Pública • Instituto Federal da Paraíba
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 text-[var(--skeuo-footer-ink-muted)] skeuo-letterpress-dark">
               <span>Última extração do SIAPE: 19/10/2026 19:04:14</span>
               <span>•</span>
               <button
+                type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="hover:text-slate-800 text-[#006633] font-semibold cursor-pointer"
+                className="skeuo-aux-btn hover:text-white text-[var(--skeuo-footer-ink)] font-semibold cursor-pointer px-1"
               >
                 Topo da página ↑
               </button>
@@ -267,4 +270,3 @@ export default function PerfilPage() {
     </div>
   );
 }
-

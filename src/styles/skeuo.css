@@ -326,6 +326,10 @@
     box-shadow: var(--skeuo-elev-minus-2);
   }
 
+  .skeuo-segmented-track.is-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .skeuo-segmented-tab {
     height: 34px;
     padding: 0 14px;
@@ -961,6 +965,27 @@
     color: var(--emerald-deep);
   }
 
+  .skeuo-alert-banner.is-info {
+    background: var(--skeuo-chip-info-bg);
+    border: var(--skeuo-chip-info-border);
+    color: var(--skeuo-chip-info-text);
+  }
+
+  .skeuo-alert-banner.is-warning {
+    background: var(--skeuo-chip-amber-bg);
+    border: var(--skeuo-chip-amber-border);
+    color: var(--skeuo-chip-amber-text);
+  }
+
+  .skeuo-photo-frame {
+    border-radius: var(--skeuo-radius-xl);
+    background: var(--skeuo-texture-footer);
+    border: 1px solid var(--skeuo-footer-edge);
+    box-shadow: var(--skeuo-shadow-card), var(--skeuo-rim-specular-dark);
+    color: var(--ink-on-dark);
+    overflow: hidden;
+  }
+
   .skeuo-backdrop {
     background-color: var(--skeuo-backdrop-dark);
   }
@@ -1446,6 +1471,45 @@
   .skeuo-table td {
     padding: 10px 12px;
     color: var(--ink-secondary);
+  }
+
+  .skeuo-table.is-compact th,
+  .skeuo-table.is-compact td {
+    padding: 7px 6px;
+    border-right: var(--skeuo-table-divider);
+  }
+
+  .skeuo-table.is-compact th:last-child,
+  .skeuo-table.is-compact td:last-child {
+    border-right: 0;
+  }
+
+  .skeuo-table tfoot tr {
+    background: var(--skeuo-texture-brushed-chrome);
+    border-top: 1px solid var(--skeuo-chrome-border);
+    color: var(--ink-primary);
+    font-weight: 700;
+    text-shadow: var(--skeuo-letterpress-light);
+  }
+
+  .skeuo-table tfoot td {
+    padding: 10px 12px;
+  }
+
+  .skeuo-table.is-compact tfoot td {
+    padding: 8px 6px;
+  }
+
+  .skeuo-bar-info {
+    background: var(--skeuo-grad-info);
+    border: 1px solid var(--skeuo-info-edge);
+    box-shadow: var(--skeuo-rim-specular-gel);
+  }
+
+  .skeuo-bar-slate {
+    background: var(--skeuo-texture-footer);
+    border: 1px solid var(--skeuo-footer-edge);
+    box-shadow: var(--skeuo-rim-specular-dark);
   }
 
   .skeuo-calendar-cell {
