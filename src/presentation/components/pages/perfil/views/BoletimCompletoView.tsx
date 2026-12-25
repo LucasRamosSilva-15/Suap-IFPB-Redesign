@@ -432,7 +432,7 @@ export function BoletimCompletoView({ onPrint }: { onPrint?: () => void }) {
           <thead>
             <tr>
               <th rowSpan={2} className="text-center w-16">Diário</th>
-              <th rowSpan={2} className="min-w-[240px]">Disciplina</th>
+              <th rowSpan={2} className="min-w-[260px]">Disciplina</th>
               <th rowSpan={2} className="text-center w-18">C. H.</th>
               <th rowSpan={2} className="text-center w-16">T. de Aulas</th>
               <th rowSpan={2} className="text-center w-16">T. Faltas</th>

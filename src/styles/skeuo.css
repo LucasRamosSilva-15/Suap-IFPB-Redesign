@@ -1436,15 +1436,20 @@
     font-size: var(--skeuo-text-badge);
   }
 
-  .skeuo-table thead tr {
+  .skeuo-table thead {
     background: var(--skeuo-texture-brushed-chrome);
     border-bottom: 1px solid var(--skeuo-chrome-border);
     color: var(--ink-primary);
     text-shadow: var(--skeuo-letterpress-light);
   }
 
+  .skeuo-table thead tr {
+    background: transparent;
+  }
+
   .skeuo-table th {
     padding: 10px 12px;
+    background: transparent;
     font-weight: 700;
     font-size: var(--skeuo-text-badge);
     white-space: nowrap;
@@ -1479,8 +1484,17 @@
     border-right: var(--skeuo-table-divider);
   }
 
-  .skeuo-table.is-compact th:last-child,
-  .skeuo-table.is-compact td:last-child {
+  .skeuo-table.is-compact thead tr:first-child th[colspan] {
+    border-bottom: var(--skeuo-table-divider);
+  }
+
+  .skeuo-table.is-compact thead tr + tr th {
+    background: var(--skeuo-sidebar-hover-bg);
+  }
+
+  .skeuo-table.is-compact thead tr:first-child th:last-child,
+  .skeuo-table.is-compact tbody td:last-child,
+  .skeuo-table.is-compact tfoot td:last-child {
     border-right: 0;
   }
 
