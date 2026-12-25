@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 152" role="img" aria-label="SUAP IFPB - Sistema Unificado de Administração Pública">
+  <defs>
+    
+    <linearGradient id="badgeBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#F6F7F7" />
+      <stop offset="100%" stop-color="#E2E5E6" />
+    </linearGradient>
+
+    
+    <linearGradient id="badgeBorder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="35%" stop-color="#D5D9DB" />
+      <stop offset="100%" stop-color="#B9BFC2" />
+    </linearGradient>
+
+    
+    <linearGradient id="redBlock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DE3B30" />
+      <stop offset="100%" stop-color="#AD1F18" />
+    </linearGradient>
+
+    
+    <linearGradient id="greenBlock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4FA955" />
+      <stop offset="100%" stop-color="#2E7D34" />
+    </linearGradient>
+
+    
+    <linearGradient id="ifpbPill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3BA65C" />
+      <stop offset="48%" stop-color="#228141" />
+      <stop offset="100%" stop-color="#14632F" />
+    </linearGradient>
+
+    
+    <linearGradient id="pillSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+    </linearGradient>
+
+    
+    <filter id="badgeShadow" x="-15%" y="-12%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#16221C" flood-opacity="0.22" />
+      <feDropShadow dx="0" dy="1" stdDeviation="0.8" flood-color="#16221C" flood-opacity="0.16" />
+    </filter>
+
+    
+    <filter id="pillShadow" x="-12%" y="-15%" width="124%" height="145%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#0B3319" flood-opacity="0.28" />
+    </filter>
+
+    
+    <filter id="blockDepth" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="0.7" stdDeviation="0.4" flood-color="#000000" flood-opacity="0.2" />
+    </filter>
+  </defs>
+
+  
+  <g id="suap-badge" filter="url(#badgeShadow)">
+    <rect x="14" y="16" width="114" height="114" rx="24" fill="url(#badgeBg)" stroke="url(#badgeBorder)" stroke-width="1.5" />
+    
+    <rect x="16" y="18" width="110" height="110" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1" />
+
+    
+    <g filter="url(#blockDepth)">
+      
+      <rect x="39" y="30" width="18" height="18" rx="1.8" fill="url(#redBlock)" />
+      <rect x="62" y="30" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+      <rect x="85" y="30" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+
+      
+      <rect x="39" y="53" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+      <rect x="62" y="53" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+
+      
+      <rect x="39" y="76" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+      <rect x="62" y="76" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+      <rect x="85" y="76" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+
+      
+      <rect x="39" y="99" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+      <rect x="62" y="99" width="18" height="18" rx="1.8" fill="url(#greenBlock)" />
+    </g>
+  </g>
+
+  
+  <text x="154" y="74" fill="#233034" font-family="&#39;Inter&#39;, &#39;Segoe UI&#39;, &#39;Helvetica Neue&#39;, Arial, sans-serif" font-size="74" font-weight="700" letter-spacing="-2.5">suap</text>
+
+  
+  <g id="ifpb-badge" filter="url(#pillShadow)">
+    <rect x="336" y="24" width="98" height="46" rx="12" fill="url(#ifpbPill)" stroke="#0E4A22" stroke-opacity="0.55" stroke-width="1" />
+    
+    <rect x="338" y="26" width="94" height="20" rx="10" fill="url(#pillSheen)" />
+    <text x="385" y="56" text-anchor="middle" fill="#FFFFFF" font-family="&#39;Inter&#39;, &#39;Segoe UI&#39;, &#39;Helvetica Neue&#39;, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="0.5">IFPB</text>
+  </g>
+
+  
+  <text x="156" y="120" fill="#5D686B" font-family="&#39;Inter&#39;, &#39;Segoe UI&#39;, &#39;Helvetica Neue&#39;, Arial, sans-serif" font-size="21.5" font-weight="500" letter-spacing="-0.2">Sistema Unificado de Administração Pública</text>
+</svg>

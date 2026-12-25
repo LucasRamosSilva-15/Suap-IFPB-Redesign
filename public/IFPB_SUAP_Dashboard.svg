@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 196" role="img" aria-label="Logo SUAP IFPB">
+  <defs>
+    
+    <linearGradient id="silverFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAFBFB" />
+      <stop offset="38%" stop-color="#EBEEEC" />
+      <stop offset="78%" stop-color="#CFD4D1" />
+      <stop offset="100%" stop-color="#BAC0BD" />
+    </linearGradient>
+
+    
+    <linearGradient id="silverFillTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#F1F3F2" />
+      <stop offset="100%" stop-color="#DCE0DE" />
+    </linearGradient>
+
+    
+    <linearGradient id="topRim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.18" />
+    </linearGradient>
+
+    
+    <filter id="embossShadow" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="3.2" stdDeviation="2.4" flood-color="#0B2218" flood-opacity="0.58" />
+      <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#071911" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  
+  <g id="ifpb-symbol" filter="url(#embossShadow)">
+    
+    <circle cx="32.5" cy="46.5" r="16.5" fill="url(#silverFillTop)" stroke="url(#topRim)" stroke-width="0.9" />
+    <rect x="55" y="30" width="32" height="32" rx="4" fill="url(#silverFillTop)" stroke="url(#topRim)" stroke-width="0.9" />
+    <rect x="93" y="30" width="32" height="32" rx="4" fill="url(#silverFillTop)" stroke="url(#topRim)" stroke-width="0.9" />
+
+    
+    <rect x="16" y="68" width="32" height="32" rx="4" fill="url(#silverFill)" stroke="url(#topRim)" stroke-width="0.9" />
+    <rect x="55" y="68" width="32" height="32" rx="4" fill="url(#silverFill)" stroke="url(#topRim)" stroke-width="0.9" />
+
+    
+    <rect x="16" y="106" width="32" height="32" rx="4" fill="url(#silverFill)" stroke="url(#topRim)" stroke-width="0.9" />
+    <rect x="55" y="106" width="32" height="32" rx="4" fill="url(#silverFill)" stroke="url(#topRim)" stroke-width="0.9" />
+    <rect x="93" y="106" width="32" height="32" rx="4" fill="url(#silverFill)" stroke="url(#topRim)" stroke-width="0.9" />
+
+    
+    <rect x="16" y="144" width="32" height="32" rx="4" fill="url(#silverFill)" stroke="url(#topRim)" stroke-width="0.9" />
+    <rect x="55" y="144" width="32" height="32" rx="4" fill="url(#silverFill)" stroke="url(#topRim)" stroke-width="0.9" />
+  </g>
+
+  
+  <g id="suap-wordmark" filter="url(#embossShadow)">
+    <text x="148" y="133" fill="url(#silverFill)" stroke="url(#topRim)" stroke-width="0.8" font-family="&#39;Ubuntu&#39;, &#39;Inter&#39;, &#39;Segoe UI&#39;, &#39;Helvetica Neue&#39;, Arial, sans-serif" font-size="136" font-weight="600" letter-spacing="-4.5">suap.</text>
+  </g>
+</svg>
