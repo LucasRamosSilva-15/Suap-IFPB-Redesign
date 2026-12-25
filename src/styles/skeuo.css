@@ -488,7 +488,8 @@
   }
 
   .skeuo-input,
-  .skeuo-select {
+  .skeuo-select,
+  .skeuo-textarea {
     height: 38px;
     width: 100%;
     padding: 0 12px;
@@ -504,6 +505,14 @@
       background 140ms ease,
       border-color 140ms ease,
       box-shadow 140ms ease;
+  }
+
+  .skeuo-textarea {
+    height: auto;
+    min-height: 92px;
+    padding: 10px 12px;
+    line-height: var(--skeuo-leading-body);
+    resize: none;
   }
 
   .skeuo-input.is-pill {
@@ -522,12 +531,14 @@
     background-size: 14px 14px, 100% 100%;
   }
 
-  .skeuo-input::placeholder {
+  .skeuo-input::placeholder,
+  .skeuo-textarea::placeholder {
     color: var(--ink-muted);
   }
 
   .skeuo-input:focus-visible,
-  .skeuo-select:focus-visible {
+  .skeuo-select:focus-visible,
+  .skeuo-textarea:focus-visible {
     background: var(--skeuo-well-focus-bg);
     border-color: var(--emerald-primary);
     box-shadow: var(--skeuo-shadow-input-focus);
@@ -565,6 +576,13 @@
     border: var(--skeuo-progress-track-border);
     box-shadow: var(--skeuo-progress-track-shadow);
     overflow: hidden;
+  }
+
+  .skeuo-progress-fill {
+    height: 100%;
+    border-radius: var(--skeuo-radius-pill);
+    background: var(--skeuo-grad-emerald-gel);
+    box-shadow: var(--skeuo-rim-specular-gel);
   }
 
   .skeuo-input-dark {
@@ -1276,6 +1294,102 @@
     border: var(--skeuo-card-inset-mint-border);
   }
 
+  .skeuo-card-inset.is-static:hover {
+    border-color: var(--skeuo-rim-outer-subtle);
+  }
+
+  .skeuo-unread-rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4px;
+    background: var(--skeuo-grad-emerald-gel);
+  }
+
+  .skeuo-dropzone {
+    border-radius: var(--skeuo-radius-lg);
+    background: var(--skeuo-well-bot);
+    border: 2px dashed var(--skeuo-chrome-border);
+    color: var(--ink-secondary);
+    transition: border-color 140ms ease, background 140ms ease;
+  }
+
+  .skeuo-dropzone:hover {
+    border-color: var(--emerald-primary);
+    background: var(--emerald-mint-tint);
+  }
+
+  .skeuo-band-emerald {
+    background: var(--skeuo-texture-brushed-green);
+    border-bottom: 1px solid var(--skeuo-emerald-dark-edge);
+    box-shadow: var(--skeuo-rim-specular-dark);
+    color: var(--ink-on-dark);
+  }
+
+  .skeuo-band-info {
+    background: var(--skeuo-grad-info);
+    border-bottom: 1px solid var(--skeuo-info-edge);
+    box-shadow: var(--skeuo-rim-specular-gel);
+    color: var(--ink-on-dark);
+  }
+
+  .skeuo-band-amber {
+    background: var(--skeuo-grad-warning);
+    border-bottom: 1px solid var(--skeuo-warning-edge);
+    box-shadow: var(--skeuo-rim-specular-gel);
+    color: var(--skeuo-warning-ink);
+  }
+
+  .skeuo-band-slate {
+    background: var(--skeuo-texture-footer);
+    border-bottom: 1px solid var(--skeuo-footer-edge);
+    box-shadow: var(--skeuo-rim-specular-dark);
+    color: var(--ink-on-dark);
+  }
+
+  .skeuo-dark-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: var(--skeuo-radius-sm);
+    background: var(--skeuo-gov-pill-bg);
+    border: 1px solid var(--skeuo-gov-pill-border);
+    box-shadow: var(--skeuo-gov-pill-shadow);
+    color: var(--ink-on-dark);
+    font-size: var(--skeuo-text-badge);
+    font-weight: 700;
+    text-shadow: var(--skeuo-letterpress-dark);
+  }
+
+  .skeuo-slot-cell {
+    border-radius: var(--skeuo-radius-sm);
+    padding: 8px 10px;
+    background: var(--skeuo-card-inset-bg);
+    border: var(--skeuo-rim-outer-subtle);
+    box-shadow: var(--skeuo-shadow-card-inset);
+    color: var(--ink-primary);
+  }
+
+  .skeuo-slot-cell.is-mint {
+    background: var(--skeuo-card-inset-mint-bg);
+    border: var(--skeuo-card-inset-mint-border);
+    color: var(--emerald-deep);
+  }
+
+  .skeuo-slot-cell.is-info {
+    background: var(--skeuo-chip-info-bg);
+    border: var(--skeuo-chip-info-border);
+    color: var(--skeuo-chip-info-text);
+  }
+
+  .skeuo-slot-cell.is-amber {
+    background: var(--skeuo-chip-amber-bg);
+    border: var(--skeuo-chip-amber-border);
+    color: var(--skeuo-chip-amber-text);
+  }
+
   .skeuo-card-inset:focus-visible {
     outline: none;
     box-shadow: var(--skeuo-shadow-focus-chrome);
@@ -1447,7 +1561,9 @@
     .skeuo-filter-pill,
     .skeuo-input,
     .skeuo-select,
+    .skeuo-textarea,
     .skeuo-input-dark,
+    .skeuo-dropzone,
     .skeuo-checkbox,
     .skeuo-gov-pill,
     .skeuo-helper-strip,

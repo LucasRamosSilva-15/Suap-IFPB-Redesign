@@ -29,16 +29,20 @@ import {
   BookOpen,
   GraduationCap,
   Award,
-  Calendar,
   Clock,
-  Printer,
   ShieldCheck,
-  Sparkles,
   FileCheck,
 } from 'lucide-react';
 
+interface DisciplinaResumo {
+  codigo?: string;
+  nome?: string;
+  [key: string]: unknown;
+}
+
 export default function EnsinoPage() {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<EnsinoSubmenuId>('turmas-virtuais');
 
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
@@ -46,7 +50,7 @@ export default function EnsinoPage() {
   const [isBoletimOpen, setIsBoletimOpen] = useState(false);
   const [isDeclaracaoOpen, setIsDeclaracaoOpen] = useState(false);
   const [isRequerimentoOpen, setIsRequerimentoOpen] = useState(false);
-  const [disciplinas, setDisciplinas] = useState<any[]>([]);
+  const [disciplinas, setDisciplinas] = useState<DisciplinaResumo[]>([]);
 
   useEffect(() => {
     getBoletimAluno('202410040002').then((res) => {
@@ -68,22 +72,19 @@ export default function EnsinoPage() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 flex">
+    <div className="relative min-h-screen skeuo-canvas-linen flex selection:bg-[var(--emerald-primary)] selection:text-white">
       <DashboardSidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed(!collapsed)}
         activeItem="ensino"
-        onSelectItem={(item) => {
-          if (item === 'inicio') window.location.href = '/dashboard';
-          if (item === 'administracao') window.location.href = '/dashboard/administracao';
-          if (item === 'atividades-estudantis') window.location.href = '/dashboard/atividades-estudantis';
-          if (item === 'central-servicos') window.location.href = '/dashboard/central-servicos';
-        }}
+        onSelectItem={() => {}}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
       <div
-        className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out ${
-          collapsed ? 'ml-20' : 'ml-64'
+        className={`flex-1 flex flex-col min-h-screen transition-[margin] motion-reduce:transition-none duration-300 ease-in-out ${
+          collapsed ? 'md:ml-20' : 'md:ml-64'
         }`}
       >
         <DashboardTopbar
@@ -91,6 +92,7 @@ export default function EnsinoPage() {
           onOpenNotifications={() => setIsNotificationsOpen(true)}
           unreadCount={3}
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
         <motion.main
@@ -99,70 +101,64 @@ export default function EnsinoPage() {
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"
         >
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-xs"
-          >
+          <div className="skeuo-card is-hero p-6 sm:p-7">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[#006633] text-white flex items-center justify-center shrink-0 shadow-md">
-                  <BookOpen className="w-6 h-6" />
+                <div className="skeuo-icon-chip is-lg is-emerald">
+                  <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#006633] bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
                       Módulo Acadêmico
                     </span>
-                    <span className="text-xs text-slate-400">•</span>
-                    <span className="text-xs text-slate-500 font-medium">Campus Campina Grande</span>
+                    <span className="text-xs text-[var(--ink-muted)]">•</span>
+                    <span className="text-xs text-[var(--ink-secondary)] font-medium">
+                      Campus Campina Grande
+                    </span>
                   </div>
-                  <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-0.5">
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light tracking-tight mt-1">
                     Ensino & Registro Acadêmico
                   </h1>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+              <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                <button
                   type="button"
                   onClick={() => setIsDeclaracaoOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#006633] hover:bg-[#084d29] text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+                  className="skeuo-btn-emerald text-xs font-bold"
                 >
                   <FileCheck className="w-3.5 h-3.5" />
                   <span>Declaração de Matrícula</span>
-                </motion.button>
+                </button>
 
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                <button
                   type="button"
                   onClick={() => setIsBoletimOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
+                  className="skeuo-btn-chrome text-xs"
                 >
-                  <Award className="w-3.5 h-3.5 text-slate-600" />
+                  <Award className="w-3.5 h-3.5 text-[var(--ink-secondary)]" />
                   <span>Boletim</span>
-                </motion.button>
+                </button>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <motion.div
               whileHover={{ y: -2 }}
-              className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex items-center gap-3.5"
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="skeuo-card p-4 sm:p-5 flex items-center gap-3.5"
             >
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#006633] flex items-center justify-center shrink-0 border border-emerald-200">
+              <div className="skeuo-icon-chip is-lg is-mint">
                 <Award className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-[10.5px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] skeuo-letterpress-light block">
                   CRE Acumulado
                 </span>
-                <span className="text-lg font-black text-[#006633] block">
+                <span className="text-lg font-extrabold text-[var(--emerald-primary)] skeuo-letterpress-light tabular-nums block">
                   81,71
                 </span>
               </div>
@@ -170,16 +166,17 @@ export default function EnsinoPage() {
 
             <motion.div
               whileHover={{ y: -2 }}
-              className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex items-center gap-3.5"
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="skeuo-card p-4 sm:p-5 flex items-center gap-3.5"
             >
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 border border-blue-200">
+              <div className="skeuo-icon-chip is-lg is-info">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-[10.5px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] skeuo-letterpress-light block">
                   Integralização
                 </span>
-                <span className="text-lg font-black text-slate-800 block">
+                <span className="text-lg font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light tabular-nums block">
                   37,6% (1.280h)
                 </span>
               </div>
@@ -187,16 +184,17 @@ export default function EnsinoPage() {
 
             <motion.div
               whileHover={{ y: -2 }}
-              className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex items-center gap-3.5"
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="skeuo-card p-4 sm:p-5 flex items-center gap-3.5"
             >
-              <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0 border border-teal-200">
+              <div className="skeuo-icon-chip is-lg is-mint">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-[10.5px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] skeuo-letterpress-light block">
                   Turmas Virtuais
                 </span>
-                <span className="text-lg font-black text-slate-800 block">
+                <span className="text-lg font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light tabular-nums block">
                   4 Ativas (2026.1)
                 </span>
               </div>
@@ -204,16 +202,17 @@ export default function EnsinoPage() {
 
             <motion.div
               whileHover={{ y: -2 }}
-              className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs flex items-center gap-3.5"
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="skeuo-card p-4 sm:p-5 flex items-center gap-3.5"
             >
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 border border-amber-200">
+              <div className="skeuo-icon-chip is-lg is-amber">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-[10.5px] font-bold text-[var(--ink-muted)] uppercase tracking-[0.06em] skeuo-letterpress-light block">
                   Frequência Média
                 </span>
-                <span className="text-lg font-black text-slate-800 block">
+                <span className="text-lg font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light tabular-nums block">
                   97,2%
                 </span>
               </div>
@@ -269,27 +268,18 @@ export default function EnsinoPage() {
                   </motion.div>
                 )}
 
-                {activeSection === 'estagios' && (
+                {(activeSection === 'estagios' || activeSection === 'jovem-aprendiz') && (
                   <motion.div
-                    key="estagios"
+                    key="estagios-afins"
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <EstagiosAfinsView activeTab="estagios" />
-                  </motion.div>
-                )}
-
-                {activeSection === 'jovem-aprendiz' && (
-                  <motion.div
-                    key="jovem-aprendiz"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <EstagiosAfinsView activeTab="jovem-aprendiz" />
+                    <EstagiosAfinsView
+                      activeTab={activeSection}
+                      onTabChange={(nextTab) => setActiveSection(nextTab)}
+                    />
                   </motion.div>
                 )}
 
@@ -333,22 +323,22 @@ export default function EnsinoPage() {
           </div>
         </motion.main>
 
-        <footer className="border-t border-slate-200 bg-white py-6 px-4 sm:px-8 text-xs text-slate-500 mt-auto">
+        <footer className="skeuo-footer py-6 px-4 sm:px-8 text-xs mt-auto">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#006633]" />
+            <div className="flex items-center gap-2 skeuo-letterpress-dark">
+              <ShieldCheck className="w-4 h-4 text-[var(--emerald-led)] shrink-0" />
               <span>
                 SUAP • Diretoria de Ensino (DEN) • Instituto Federal da Paraíba
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-slate-400">
+            <div className="flex items-center gap-3 text-[var(--skeuo-footer-ink-muted)] skeuo-letterpress-dark">
               <span>Portaria Normativa IFPB</span>
               <span>•</span>
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="hover:text-slate-800 text-[#006633] font-semibold cursor-pointer"
+                className="skeuo-aux-btn hover:text-white text-[var(--skeuo-footer-ink)] font-semibold cursor-pointer px-1"
               >
                 Topo da página ↑
               </button>
@@ -388,4 +378,3 @@ export default function EnsinoPage() {
     </div>
   );
 }
-

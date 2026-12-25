@@ -1,21 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  Mail,
   Search,
-  Filter,
   Send,
   CheckCircle2,
   Inbox,
-  AlertCircle,
-  Clock,
   User,
-  BookOpen,
   ArrowRight,
   X,
-  FileText,
   Paperclip,
 } from 'lucide-react';
 
@@ -40,7 +34,8 @@ const MOCK_MENSAGENS: MensagemItem[] = [
     cargo: 'Docente de Redes de Computadores',
     disciplina: 'Redes de Computadores II',
     assunto: 'Orientações para o Roteiro Prático de Laboratório (Cisco Packet Tracer)',
-    resumo: 'Prezados alunos, disponibilizei na turma virtual o guia prático para configuração de VLANs e roteamento inter-VLAN...',
+    resumo:
+      'Prezados alunos, disponibilizei na turma virtual o guia prático para configuração de VLANs e roteamento inter-VLAN...',
     conteudo: `Prezados alunos,
 
 Disponibilizei no ambiente virtual o guia prático detalhado para o laboratório de configuração de VLANs e roteamento inter-VLAN que realizaremos na próxima terça-feira no Lab 03.
@@ -60,7 +55,8 @@ DTI / IFPB Campus Campina Grande`,
     remetente: 'Coordenação de Curso - Profª. Mariana Albuquerque',
     cargo: 'Coordenadora do Curso Técnico em Informática',
     assunto: 'Aviso sobre o Cronograma de Matrículas e Ajustes de Turmas 2026.1',
-    resumo: 'Informamos a todos os discentes que o período de solicitação de ajuste e trancamento parcial de componentes encerra-se nesta sexta...',
+    resumo:
+      'Informamos a todos os discentes que o período de solicitação de ajuste e trancamento parcial de componentes encerra-se nesta sexta...',
     conteudo: `Prezados(as) discentes do Curso Técnico Integrado,
 
 Relembramos que o prazo improrrogável para solicitação de ajuste de matrícula e inclusão em componentes curriculares optativos se encerra nesta sexta-feira às 18:00 através da Central de Serviços.
@@ -80,7 +76,8 @@ IFPB - Campus Campina Grande`,
     cargo: 'Docente de Banco de Dados',
     disciplina: 'Banco de Dados Avançado',
     assunto: 'Feedback da Avaliação Prática de PostgreSQL e Índices',
-    resumo: 'As notas e comentários da 1ª avaliação teórica-prática de modelagem e consultas SQL foram lançadas no boletim...',
+    resumo:
+      'As notas e comentários da 1ª avaliação teórica-prática de modelagem e consultas SQL foram lançadas no boletim...',
     conteudo: `Olá pessoal,
 
 As notas referentes à Prova 1 (Consultas complexas, junções e plano de execução no PostgreSQL) já estão disponíveis na aba Boletim.
@@ -98,7 +95,8 @@ Prof. Roberto`,
     remetente: 'Secretaria Acadêmica (DAEST/CRA)',
     cargo: 'Controle Acadêmico IFPB',
     assunto: 'Convocação para Validação de Documentação de Renovação',
-    resumo: 'Consta pendência de envio do comprovante de residência atualizado para discentes com bolsa permanência ativa...',
+    resumo:
+      'Consta pendência de envio do comprovante de residência atualizado para discentes com bolsa permanência ativa...',
     conteudo: `Atenção alunos contemplados com programas de assistência estudantil:
 
 Solicitamos o comparecimento ao setor de Serviço Social munidos dos comprovantes listados na chamada institucional até o dia 10 deste mês para evitar suspensão do benefício.
@@ -111,14 +109,31 @@ Diretoria de Assistência Estudantil`,
   },
 ];
 
+type FiltroCategoria = 'todas' | 'nao-lidas' | 'turma' | 'coordenacao';
+
 export function CaixaMensagensView() {
   const [mensagens, setMensagens] = useState<MensagemItem[]>(MOCK_MENSAGENS);
   const [selectedMessage, setSelectedMessage] = useState<MensagemItem | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [filtroCategoria, setFiltroCategoria] = useState<'todas' | 'nao-lidas' | 'turma' | 'coordenacao'>('todas');
+  const [filtroCategoria, setFiltroCategoria] = useState<FiltroCategoria>('todas');
   const [isNovoModalOpen, setIsNovoModalOpen] = useState(false);
   const [novaMsg, setNovaMsg] = useState({ destinatario: '', assunto: '', mensagem: '' });
   const [alertaSucesso, setAlertaSucesso] = useState(false);
+
+  useEffect(() => {
+    if (!selectedMessage && !isNovoModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (isNovoModalOpen) {
+          setIsNovoModalOpen(false);
+        } else if (selectedMessage) {
+          setSelectedMessage(null);
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedMessage, isNovoModalOpen]);
 
   const toggleLida = (id: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
@@ -184,99 +199,99 @@ export function CaixaMensagensView() {
       <AnimatePresence>
         {alertaSucesso && (
           <motion.div
+            key="msg-success"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-sm font-medium flex items-center justify-between shadow-xs"
+            className="skeuo-alert-banner is-success items-center font-semibold"
           >
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-              <span>Sua mensagem foi transmitida com sucesso aos canais institucionais!</span>
-            </div>
+            <CheckCircle2 className="w-5 h-5 text-[var(--status-success)] shrink-0" />
+            <span>Sua mensagem foi transmitida com sucesso aos canais institucionais!</span>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="skeuo-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl md:text-2xl font-black text-slate-800 tracking-tight">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-lg sm:text-xl font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light tracking-tight">
               Caixa de Mensagens
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#006633] border border-emerald-200">
+            <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
               Ensino Oficial
             </span>
             {naoLidasCount > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-xs font-black bg-rose-500 text-white shadow-xs">
+              <span className="skeuo-alert-counter tabular-nums">
                 {naoLidasCount} nova{naoLidasCount > 1 ? 's' : ''}
               </span>
             )}
           </div>
-          <p className="text-xs md:text-sm text-slate-500 mt-1">
+          <p className="text-xs text-[var(--ink-secondary)] mt-1">
             Comunicados acadêmicos, avisos de turmas presenciais e correspondência institucional do IFPB
           </p>
         </div>
 
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+        <button
           type="button"
           onClick={() => setIsNovoModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#006633] hover:bg-[#084d29] text-white rounded-xl text-xs md:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+          className="skeuo-btn-emerald is-sm shrink-0 self-start md:self-auto"
         >
-          <Send className="w-4 h-4" />
+          <Send className="w-3.5 h-3.5" />
           <span>Escrever Mensagem</span>
-        </motion.button>
+        </button>
       </div>
 
-      <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100/80 rounded-xl w-full sm:w-auto overflow-x-auto [scrollbar-width:none]">
-          {[
-            { id: 'todas', label: 'Todas' },
-            { id: 'nao-lidas', label: `Não Lidas (${naoLidasCount})` },
-            { id: 'turma', label: 'Turmas' },
-            { id: 'coordenacao', label: 'Coordenação' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setFiltroCategoria(tab.id as any)}
-              className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                filtroCategoria === tab.id
-                  ? 'text-white'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {filtroCategoria === tab.id && (
-                <motion.div
-                  layoutId="activeFilterCaixaMensagens"
-                  className="absolute inset-0 bg-[#006633] rounded-lg z-0 shadow-xs"
-                  transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                />
-              )}
-              <span className="relative z-10">{tab.label}</span>
-            </button>
-          ))}
+      <div className="skeuo-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div role="tablist" className="flex flex-wrap items-center gap-2">
+          {(
+            [
+              { id: 'todas', label: 'Todas' },
+              { id: 'nao-lidas', label: 'Não Lidas', count: naoLidasCount },
+              { id: 'turma', label: 'Turmas' },
+              { id: 'coordenacao', label: 'Coordenação' },
+            ] as const
+          ).map((tab) => {
+            const isActive = filtroCategoria === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setFiltroCategoria(tab.id)}
+                className={`skeuo-tab-pill shrink-0 ${isActive ? 'is-active' : ''}`}
+              >
+                <span>{tab.label}</span>
+                {'count' in tab && typeof tab.count === 'number' && (
+                  <span className="skeuo-tab-counter">{tab.count}</span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+        <div className="relative w-full lg:w-72">
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar assunto ou docente..."
-            className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006633]/30 focus:border-[#006633] transition-all"
+            className="skeuo-input peer pl-9 pr-3"
           />
+          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors motion-reduce:transition-none" />
         </div>
       </div>
 
       <div className="space-y-3">
         {mensagensFiltradas.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-slate-200/80">
-            <Inbox className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-slate-700">Nenhuma mensagem encontrada</h3>
-            <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+          <div className="skeuo-card p-12 text-center">
+            <div className="skeuo-icon-chip is-lg mx-auto mb-3">
+              <Inbox className="w-5 h-5" />
+            </div>
+            <h3 className="text-sm font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
+              Nenhuma mensagem encontrada
+            </h3>
+            <p className="text-xs text-[var(--ink-muted)] mt-1 max-w-sm mx-auto">
               Nenhuma mensagem corresponde aos critérios de pesquisa ou filtros selecionados.
             </p>
           </div>
@@ -287,71 +302,93 @@ export function CaixaMensagensView() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.04 }}
-              onClick={() => handleOpenMessage(msg)}
-              className={`group bg-white rounded-2xl p-4 sm:p-5 border transition-all cursor-pointer relative overflow-hidden ${
-                !msg.lida
-                  ? 'border-emerald-300 shadow-md bg-emerald-50/20 hover:border-emerald-500'
-                  : 'border-slate-200/80 hover:border-slate-300 hover:shadow-xs'
-              }`}
             >
-              {!msg.lida && (
-                <div className="absolute top-0 left-0 w-1.5 h-full bg-[#006633]" />
-              )}
+              <div
+                className={`skeuo-card-inset relative overflow-hidden p-4 sm:p-5 ${
+                  !msg.lida ? 'is-mint' : ''
+                }`}
+              >
+                {!msg.lida && <span className="skeuo-unread-rail" aria-hidden="true" />}
 
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div className="flex items-start gap-3">
-                  <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-black text-xs ${
-                      !msg.lida
-                        ? 'bg-[#006633] text-white'
-                        : 'bg-slate-100 text-slate-600'
-                    }`}
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenMessage(msg)}
+                    className="flex items-start gap-3 text-left flex-1 min-w-0 group cursor-pointer"
                   >
-                    {msg.remetente.slice(0, 2).toUpperCase()}
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-sm text-slate-900 group-hover:text-[#006633] transition-colors">
-                        {msg.remetente}
-                      </span>
-                      {msg.disciplina && (
-                        <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-[#006633] border border-emerald-200">
-                          {msg.disciplina}
-                        </span>
-                      )}
-                      {msg.anexos && msg.anexos.length > 0 && (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
-                          <Paperclip className="w-3 h-3" />
-                          {msg.anexos.length} anexo{msg.anexos.length > 1 ? 's' : ''}
-                        </span>
-                      )}
+                    <div
+                      className={`w-10 h-10 text-xs shrink-0 ${
+                        !msg.lida
+                          ? 'skeuo-avatar-emerald'
+                          : 'skeuo-icon-chip is-lg font-bold'
+                      }`}
+                    >
+                      {msg.remetente.slice(0, 2).toUpperCase()}
                     </div>
 
-                    <h4 className={`text-sm ${!msg.lida ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}`}>
-                      {msg.assunto}
-                    </h4>
+                    <div className="space-y-1 min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-bold text-xs sm:text-sm text-[var(--ink-primary)] skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none">
+                          {msg.remetente}
+                        </span>
+                        {msg.disciplina && (
+                          <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
+                            {msg.disciplina}
+                          </span>
+                        )}
+                        {msg.anexos && msg.anexos.length > 0 && (
+                          <span className="skeuo-bevel-pill text-[10.5px] tabular-nums">
+                            <Paperclip className="w-3 h-3" />
+                            {msg.anexos.length} anexo{msg.anexos.length > 1 ? 's' : ''}
+                          </span>
+                        )}
+                      </div>
 
-                    <p className="text-xs text-slate-500 line-clamp-2 max-w-2xl">
-                      {msg.resumo}
-                    </p>
-                  </div>
-                </div>
+                      <h4
+                        className={`text-xs sm:text-sm leading-snug ${
+                          !msg.lida
+                            ? 'font-bold text-[var(--ink-primary)]'
+                            : 'font-semibold text-[var(--ink-secondary)]'
+                        }`}
+                      >
+                        {msg.assunto}
+                      </h4>
 
-                <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 text-xs text-slate-400 shrink-0">
-                  <span className="font-medium text-[11px]">{msg.data}</span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={(e) => toggleLida(msg.id, e)}
-                      title={msg.lida ? 'Marcar como não lida' : 'Marcar como lida'}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-[#006633] hover:bg-emerald-50 transition-colors"
-                    >
-                      <CheckCircle2
-                        className={`w-4 h-4 ${msg.lida ? 'text-slate-300' : 'text-[#006633]'}`}
-                      />
-                    </button>
-                    <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#006633] group-hover:translate-x-1 transition-all" />
+                      <p className="text-xs text-[var(--ink-secondary)] line-clamp-2 max-w-2xl">
+                        {msg.resumo}
+                      </p>
+                    </div>
+                  </button>
+
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2 text-xs shrink-0">
+                    <span className="font-medium text-[11px] text-[var(--ink-muted)] tabular-nums">
+                      {msg.data}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => toggleLida(msg.id, e)}
+                        title={msg.lida ? 'Marcar como não lida' : 'Marcar como lida'}
+                        aria-label={msg.lida ? 'Marcar como não lida' : 'Marcar como lida'}
+                        className="skeuo-icon-btn is-sm"
+                      >
+                        <CheckCircle2
+                          className={`w-3.5 h-3.5 ${
+                            msg.lida
+                              ? 'text-[var(--ink-muted)]'
+                              : 'text-[var(--emerald-primary)]'
+                          }`}
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenMessage(msg)}
+                        aria-label={`Abrir mensagem: ${msg.assunto}`}
+                        className="skeuo-icon-btn is-sm group"
+                      >
+                        <ArrowRight className="w-3.5 h-3.5 text-[var(--emerald-primary)] group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -362,62 +399,81 @@ export function CaixaMensagensView() {
 
       <AnimatePresence>
         {selectedMessage && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedMessage(null)}
+              className="fixed inset-0 skeuo-backdrop"
+            />
+
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedMessage.assunto}
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
-              className="bg-white rounded-3xl p-6 sm:p-7 max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-slate-200 shadow-2xl relative"
+              className="relative z-10 skeuo-floating-panel is-modal p-6 sm:p-7 max-w-2xl w-full max-h-[85vh] overflow-y-auto"
             >
-              <div className="flex items-start justify-between pb-4 border-b border-slate-100 mb-4">
+              <div className="flex items-start justify-between gap-3 pb-4">
                 <div>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#006633] border border-emerald-200">
+                  <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
                     {selectedMessage.categoria === 'coordenacao'
                       ? 'Coordenação do Curso'
                       : selectedMessage.categoria === 'turma'
                       ? 'Turma Presencial'
                       : 'Comunicado Geral'}
                   </span>
-                  <h2 className="text-lg font-bold text-slate-900 mt-2">
+                  <h2 className="text-lg font-bold text-[var(--ink-primary)] skeuo-letterpress-light mt-2">
                     {selectedMessage.assunto}
                   </h2>
-                  <div className="flex items-center gap-2 mt-1 text-xs text-slate-500">
-                    <User className="w-3.5 h-3.5 text-slate-400" />
-                    <span className="font-semibold text-slate-700">{selectedMessage.remetente}</span>
+                  <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-[var(--ink-muted)]">
+                    <User className="w-3.5 h-3.5 text-[var(--ink-secondary)]" />
+                    <span className="font-semibold text-[var(--ink-secondary)]">
+                      {selectedMessage.remetente}
+                    </span>
                     <span>•</span>
-                    <span>{selectedMessage.data}</span>
+                    <span className="tabular-nums">{selectedMessage.data}</span>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setSelectedMessage(null)}
-                  className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                  aria-label="Fechar mensagem"
+                  className="skeuo-icon-btn is-sm shrink-0"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4 text-[var(--ink-secondary)]" />
                 </button>
               </div>
 
-              <div className="text-sm text-slate-700 whitespace-pre-line leading-relaxed mb-6 font-sans">
+              <hr className="skeuo-divider-etched mb-4" />
+
+              <div className="text-sm text-[var(--ink-secondary)] whitespace-pre-line leading-relaxed mb-6">
                 {selectedMessage.conteudo}
               </div>
 
               {selectedMessage.anexos && selectedMessage.anexos.length > 0 && (
-                <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200">
-                  <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 flex items-center gap-2">
-                    <Paperclip className="w-3.5 h-3.5 text-slate-500" />
+                <div className="mb-6 p-4 skeuo-well space-y-2.5">
+                  <h4 className="text-[11px] font-bold text-[var(--ink-primary)] uppercase tracking-[0.06em] flex items-center gap-2">
+                    <Paperclip className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
                     Anexos Disponíveis ({selectedMessage.anexos.length})
                   </h4>
-                  <div className="space-y-1.5">
+                  <div className="space-y-2">
                     {selectedMessage.anexos.map((anexo, i) => (
                       <div
                         key={i}
-                        className="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200 text-xs"
+                        className="flex items-center justify-between p-2.5 skeuo-card-inset is-static text-xs"
                       >
-                        <span className="font-medium text-slate-800">{anexo}</span>
+                        <span className="font-mono font-medium text-[var(--ink-primary)]">
+                          {anexo}
+                        </span>
                         <button
                           type="button"
-                          className="text-[#006633] font-bold hover:underline"
+                          onClick={() => alert(`Baixando anexo ${anexo}`)}
+                          className="skeuo-btn-chrome is-sm"
                         >
                           Baixar
                         </button>
@@ -427,11 +483,13 @@ export function CaixaMensagensView() {
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+              <hr className="skeuo-divider-etched mb-4" />
+
+              <div className="flex items-center justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedMessage(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition-colors"
+                  className="skeuo-btn-ghost"
                 >
                   Fechar
                 </button>
@@ -446,7 +504,7 @@ export function CaixaMensagensView() {
                     });
                     setIsNovoModalOpen(true);
                   }}
-                  className="px-5 py-2 rounded-xl text-xs font-bold bg-[#006633] hover:bg-[#084d29] text-white shadow-xs transition-colors flex items-center gap-2"
+                  className="skeuo-btn-emerald"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Responder</span>
@@ -459,29 +517,43 @@ export function CaixaMensagensView() {
 
       <AnimatePresence>
         {isNovoModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsNovoModalOpen(false)}
+              className="fixed inset-0 skeuo-backdrop"
+            />
+
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Nova Mensagem Institucional"
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
-              className="bg-white rounded-3xl p-6 sm:p-7 max-w-lg w-full border border-slate-200 shadow-2xl relative"
+              className="relative z-10 skeuo-floating-panel is-modal p-6 sm:p-7 max-w-lg w-full max-h-[90vh] overflow-y-auto"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
-                <h3 className="text-base font-bold text-slate-900">
+              <div className="flex items-center justify-between pb-4">
+                <h3 className="text-base font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
                   Nova Mensagem Institucional
                 </h3>
                 <button
                   type="button"
                   onClick={() => setIsNovoModalOpen(false)}
-                  className="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                  aria-label="Fechar"
+                  className="skeuo-icon-btn is-sm shrink-0"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4 text-[var(--ink-secondary)]" />
                 </button>
               </div>
 
+              <hr className="skeuo-divider-etched mb-4" />
+
               <form onSubmit={handleEnviarMensagem} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-[var(--ink-secondary)] uppercase tracking-[0.06em] mb-1.5">
                     Destinatário (Docente ou Coordenação)
                   </label>
                   <input
@@ -492,12 +564,12 @@ export function CaixaMensagensView() {
                     onChange={(e) =>
                       setNovaMsg({ ...novaMsg, destinatario: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006633]/30 focus:border-[#006633]"
+                    className="skeuo-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-[var(--ink-secondary)] uppercase tracking-[0.06em] mb-1.5">
                     Assunto
                   </label>
                   <input
@@ -508,12 +580,12 @@ export function CaixaMensagensView() {
                     onChange={(e) =>
                       setNovaMsg({ ...novaMsg, assunto: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006633]/30 focus:border-[#006633]"
+                    className="skeuo-input"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-[var(--ink-secondary)] uppercase tracking-[0.06em] mb-1.5">
                     Mensagem
                   </label>
                   <textarea
@@ -524,21 +596,23 @@ export function CaixaMensagensView() {
                     onChange={(e) =>
                       setNovaMsg({ ...novaMsg, mensagem: e.target.value })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#006633]/30 focus:border-[#006633] resize-none"
+                    className="skeuo-textarea"
                   />
                 </div>
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                <hr className="skeuo-divider-etched" />
+
+                <div className="flex items-center justify-end gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setIsNovoModalOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+                    className="skeuo-btn-ghost"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2 rounded-xl text-xs font-bold bg-[#006633] hover:bg-[#084d29] text-white shadow-xs flex items-center gap-2"
+                    className="skeuo-btn-emerald"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Enviar Mensagem</span>
@@ -552,4 +626,3 @@ export function CaixaMensagensView() {
     </div>
   );
 }
-

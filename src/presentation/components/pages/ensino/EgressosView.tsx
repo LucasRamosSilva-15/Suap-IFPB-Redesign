@@ -1,17 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   GraduationCap,
   ClipboardList,
   CheckCircle2,
   Clock,
-  Search,
-  ExternalLink,
-  AlertCircle,
   FileText,
-  Info,
+  X,
 } from 'lucide-react';
 
 interface PesquisaEgresso {
@@ -34,7 +31,8 @@ const MOCK_PESQUISAS: PesquisaEgresso[] = [
     dataResposta: '18/09/2025 às 14:22',
     situacao: 'respondida',
     publicoAlvo: 'Discentes em fase final de curso e egressos recentes',
-    descricao: 'Levantamento da taxa de empregabilidade, ingresso no ensino superior e relevância dos conhecimentos técnicos adquiridos no Campus Campina Grande.',
+    descricao:
+      'Levantamento da taxa de empregabilidade, ingresso no ensino superior e relevância dos conhecimentos técnicos adquiridos no Campus Campina Grande.',
   },
   {
     id: 'pesq-2024',
@@ -44,7 +42,8 @@ const MOCK_PESQUISAS: PesquisaEgresso[] = [
     dataResposta: '04/10/2024 às 09:15',
     situacao: 'respondida',
     publicoAlvo: 'Todos os estudantes do ensino técnico integrado',
-    descricao: 'Instrumento do Ministério da Educação (MEC/SETEC) para mensurar a satisfação com a infraestrutura de laboratórios e corpo docente.',
+    descricao:
+      'Instrumento do Ministério da Educação (MEC/SETEC) para mensurar a satisfação com a infraestrutura de laboratórios e corpo docente.',
   },
   {
     id: 'pesq-2026',
@@ -53,7 +52,8 @@ const MOCK_PESQUISAS: PesquisaEgresso[] = [
     dataLimite: '15/12/2026',
     situacao: 'aguardando_conclusao',
     publicoAlvo: 'Formandos e concluintes do 4º ano',
-    descricao: 'Mapeamento de estágio obrigatório, contratações em empresas de TIC e fomento ao empreendedorismo tecnológico na Paraíba.',
+    descricao:
+      'Mapeamento de estágio obrigatório, contratações em empresas de TIC e fomento ao empreendedorismo tecnológico na Paraíba.',
   },
 ];
 
@@ -61,109 +61,126 @@ export function EgressosView() {
   const [pesquisas] = useState<PesquisaEgresso[]>(MOCK_PESQUISAS);
   const [selectedPesquisa, setSelectedPesquisa] = useState<PesquisaEgresso | null>(null);
 
+  useEffect(() => {
+    if (!selectedPesquisa) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedPesquisa(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPesquisa]);
+
   const respondidasCount = pesquisas.filter((p) => p.situacao === 'respondida').length;
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="skeuo-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-xl md:text-2xl font-black text-slate-800 tracking-tight">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-lg sm:text-xl font-extrabold text-[var(--ink-primary)] skeuo-letterpress-light tracking-tight">
               Pesquisas de Egresso Respondidas
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#006633] border border-emerald-200">
+            <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
               Egressos IFPB
             </span>
           </div>
-          <p className="text-xs md:text-sm text-slate-500 mt-1">
+          <p className="text-xs text-[var(--ink-secondary)] mt-1">
             Histórico de questionários de acompanhamento de trajetória e inserção profissional respondidos no SUAP
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="px-3 py-1.5 rounded-xl bg-emerald-50 text-[#006633] text-xs font-bold border border-emerald-200 flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="skeuo-badge-semantic text-[11px] tabular-nums">
+            <CheckCircle2 className="w-3.5 h-3.5" />
             {respondidasCount} pesquisa(s) concluída(s)
           </span>
         </div>
       </div>
 
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50/40 border border-emerald-200/80 shadow-2xs flex items-start gap-4">
-        <div className="w-10 h-10 rounded-xl bg-[#006633] text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+      <div className="skeuo-card-inset is-mint is-static p-5 flex items-start gap-4">
+        <div className="skeuo-icon-chip is-lg is-emerald mt-0.5">
           <GraduationCap className="w-5 h-5" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-sm font-bold text-slate-900">
+          <h3 className="text-sm font-bold text-[var(--ink-primary)] skeuo-letterpress-light">
             Programa Institucional de Acompanhamento de Egressos (PROEN/IFPB)
           </h3>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
             As pesquisas de egresso constituem ferramenta indispensável para aperfeiçoar os currículos dos cursos técnicos e superiores do IFPB. Os dados fornecidos são tratados com sigilo estatístico e contribuem diretamente para a expansão de parcerias com o setor produtivo.
           </p>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <ClipboardList className="w-4 h-4 text-[#006633]" />
-            Questionários e Formulários Institucionais
+      <div className="skeuo-card p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-[var(--ink-primary)] skeuo-letterpress-light flex items-center gap-2">
+            <span className="skeuo-icon-chip is-mint">
+              <ClipboardList className="w-3.5 h-3.5" />
+            </span>
+            <span>Questionários e Formulários Institucionais</span>
           </h2>
-          <span className="text-xs font-semibold text-slate-400">
+          <span className="text-xs font-semibold text-[var(--ink-muted)] tabular-nums">
             Total de {pesquisas.length} registros
           </span>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 font-bold border-b border-slate-200 uppercase tracking-wider">
+        <hr className="skeuo-divider-etched" />
+
+        <div className="skeuo-table-wrap">
+          <table className="skeuo-table min-w-[720px]">
+            <thead>
               <tr>
-                <th className="py-3.5 px-4">Pesquisa / Edição</th>
-                <th className="py-3.5 px-4">Público-Alvo</th>
-                <th className="py-3.5 px-4">Data da Resposta</th>
-                <th className="py-3.5 px-4">Situação</th>
-                <th className="py-3.5 px-4 text-right">Ação</th>
+                <th>Pesquisa / Edição</th>
+                <th>Público-Alvo</th>
+                <th>Data da Resposta</th>
+                <th>Situação</th>
+                <th className="text-right">Ação</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-medium">
+            <tbody>
               {pesquisas.map((item) => (
-                <tr key={item.id} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="py-4 px-4">
-                    <div className="font-bold text-slate-900 text-sm">{item.titulo}</div>
-                    <div className="text-[11px] text-slate-400 font-medium mt-0.5">
+                <tr key={item.id}>
+                  <td>
+                    <div className="font-bold text-[var(--ink-primary)] text-xs leading-snug">
+                      {item.titulo}
+                    </div>
+                    <div className="text-[11px] text-[var(--ink-muted)] font-medium mt-0.5 tabular-nums">
                       {item.edicao} • Limite: {item.dataLimite}
                     </div>
                   </td>
-                  <td className="py-4 px-4 text-slate-600 max-w-xs">
+                  <td className="text-[var(--ink-secondary)] max-w-xs">
                     {item.publicoAlvo}
                   </td>
-                  <td className="py-4 px-4">
+                  <td>
                     {item.dataResposta ? (
-                      <span className="text-slate-800 font-mono text-[11px]">
+                      <span className="text-[var(--ink-primary)] font-mono text-[11px] font-semibold tabular-nums">
                         {item.dataResposta}
                       </span>
                     ) : (
-                      <span className="text-slate-400 italic">Não respondida</span>
+                      <span className="text-[var(--ink-muted)] italic">Não respondida</span>
                     )}
                   </td>
-                  <td className="py-4 px-4">
+                  <td>
                     {item.situacao === 'respondida' && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-[#006633] border border-emerald-200">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span className="skeuo-badge-semantic text-[10.5px]">
+                        <CheckCircle2 className="w-3 h-3" />
                         Respondida
                       </span>
                     )}
                     {item.situacao === 'aguardando_conclusao' && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                        <Clock className="w-3.5 h-3.5 text-amber-600" />
+                      <span className="skeuo-badge-semantic is-warning text-[10.5px]">
+                        <Clock className="w-3 h-3" />
                         Aguardando Colação
                       </span>
                     )}
                   </td>
-                  <td className="py-4 px-4 text-right">
+                  <td className="text-right">
                     <button
                       type="button"
                       onClick={() => setSelectedPesquisa(item)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold text-[#006633] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer"
+                      className="skeuo-btn-chrome is-sm"
                     >
                       {item.situacao === 'respondida' ? 'Ver Comprovante' : 'Detalhes'}
                     </button>
@@ -177,54 +194,82 @@ export function EgressosView() {
 
       <AnimatePresence>
         {selectedPesquisa && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedPesquisa(null)}
+              className="fixed inset-0 skeuo-backdrop"
+            />
+
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedPesquisa.titulo}
               initial={{ scale: 0.95, opacity: 0, y: 15 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 15 }}
-              className="bg-white rounded-3xl p-6 sm:p-7 max-w-lg w-full border border-slate-200 shadow-2xl relative"
+              className="relative z-10 skeuo-floating-panel is-modal p-6 sm:p-7 max-w-lg w-full max-h-[90vh] overflow-y-auto"
             >
-              <div className="flex items-start justify-between pb-4 border-b border-slate-100 mb-4">
+              <div className="flex items-start justify-between gap-3 pb-4">
                 <div>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#006633]">
+                  <span className="skeuo-bevel-pill text-[var(--emerald-deep)] text-[10.5px]">
                     {selectedPesquisa.edicao}
                   </span>
-                  <h3 className="text-base font-bold text-slate-900 mt-2">
+                  <h3 className="text-base font-bold text-[var(--ink-primary)] skeuo-letterpress-light mt-2">
                     {selectedPesquisa.titulo}
                   </h3>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedPesquisa(null)}
+                  aria-label="Fechar"
+                  className="skeuo-icon-btn is-sm shrink-0"
+                >
+                  <X className="w-4 h-4 text-[var(--ink-secondary)]" />
+                </button>
               </div>
 
-              <div className="space-y-3 text-xs text-slate-600">
-                <p>{selectedPesquisa.descricao}</p>
+              <hr className="skeuo-divider-etched mb-4" />
 
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                  <div className="flex justify-between">
-                    <span className="font-semibold text-slate-500">Status da Resposta:</span>
-                    <span className="font-bold text-[#006633]">
+              <div className="space-y-3 text-xs text-[var(--ink-secondary)]">
+                <p className="leading-relaxed">{selectedPesquisa.descricao}</p>
+
+                <div className="skeuo-well p-3.5 space-y-2">
+                  <div className="flex justify-between gap-3">
+                    <span className="font-semibold text-[var(--ink-secondary)]">Status da Resposta:</span>
+                    <span className="font-bold text-[var(--emerald-primary)] text-right">
                       {selectedPesquisa.situacao === 'respondida'
                         ? 'Confirmada e Registrada no Banco de Dados'
                         : 'Disponível na Conclusão do Curso'}
                     </span>
                   </div>
                   {selectedPesquisa.dataResposta && (
-                    <div className="flex justify-between">
-                      <span className="font-semibold text-slate-500">Data e Hora de Envio:</span>
-                      <span className="font-mono text-slate-800">{selectedPesquisa.dataResposta}</span>
+                    <div className="flex justify-between gap-3">
+                      <span className="font-semibold text-[var(--ink-secondary)]">Data e Hora de Envio:</span>
+                      <span className="font-mono text-[var(--ink-primary)] font-semibold tabular-nums">
+                        {selectedPesquisa.dataResposta}
+                      </span>
                     </div>
                   )}
-                  <div className="flex justify-between">
-                    <span className="font-semibold text-slate-500">Matrícula do Respondente:</span>
-                    <span className="font-mono text-slate-800">202410040007</span>
+                  <div className="flex justify-between gap-3">
+                    <span className="font-semibold text-[var(--ink-secondary)]">Matrícula do Respondente:</span>
+                    <span className="font-mono text-[var(--ink-primary)] font-semibold tabular-nums">
+                      202410040007
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-5 border-t border-slate-100 mt-5">
+              <hr className="skeuo-divider-etched my-5" />
+
+              <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedPesquisa(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+                  className="skeuo-btn-ghost"
                 >
                   Fechar
                 </button>
@@ -232,7 +277,7 @@ export function EgressosView() {
                   <button
                     type="button"
                     onClick={() => setSelectedPesquisa(null)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold bg-[#006633] text-white hover:bg-[#084d29] flex items-center gap-1.5"
+                    className="skeuo-btn-emerald"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>Imprimir Comprovante</span>
@@ -246,4 +291,3 @@ export function EgressosView() {
     </div>
   );
 }
-
