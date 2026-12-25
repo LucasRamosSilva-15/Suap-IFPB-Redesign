@@ -90,7 +90,7 @@ export function QuickDocumentsCard({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <div className="skeuo-icon-chip is-mint group-hover:scale-105 transition-transform duration-150">
+                    <div className="skeuo-icon-chip is-mint group-hover:scale-105 transition-transform motion-reduce:transition-none duration-150">
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <span className="skeuo-bevel-pill text-[10px] px-2 py-0.5">
@@ -98,7 +98,7 @@ export function QuickDocumentsCard({
                     </span>
                   </div>
 
-                  <h4 className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mt-2.5 group-hover:text-[var(--emerald-primary)] transition-colors">
+                  <h4 className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light mt-2.5 group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none">
                     {doc.title}
                   </h4>
                   <p className="text-[11px] text-[var(--ink-secondary)] mt-0.5 leading-snug">
@@ -110,7 +110,7 @@ export function QuickDocumentsCard({
                   <hr className="skeuo-divider-etched mb-2" />
                   <div className="flex items-center justify-between text-[11px] font-bold text-[var(--emerald-primary)]">
                     <span>Visualizar & Baixar</span>
-                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none" />
                   </div>
                 </div>
               </button>

@@ -87,7 +87,7 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
   ];
 
   return (
-    <div className="w-full skeuo-floating-panel is-dark p-4 sm:p-5 overflow-hidden">
+    <div className="w-full skeuo-floating-panel is-dark p-4 sm:p-5">
       <div className="flex items-center gap-2.5 pb-3.5">
         <div className="skeuo-icon-chip is-emerald">
           <PieChart className="w-4 h-4" />
@@ -134,31 +134,34 @@ export function AdministracaoNavTree({ activeId, onSelect }: AdministracaoNavTre
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
+                    key={`${section.id}-panel`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="overflow-hidden pl-4 pr-1 pt-1 space-y-0.5"
+                    className="overflow-hidden"
                   >
-                    {section.items.map((item) => {
-                      const isActive = activeId === item.id;
+                    <div className="pl-4 pr-1 pt-1 pb-1.5 space-y-0.5">
+                      {section.items.map((item) => {
+                        const isActive = activeId === item.id;
 
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => onSelect(item.id)}
-                          className={`skeuo-submenu-item ${isActive ? 'is-active' : ''}`}
-                        >
-                          <div className="flex items-center gap-2.5">
-                            <span
-                              className={`skeuo-submenu-dot ${isActive ? 'is-active' : ''}`}
-                            />
-                            <span>{item.label}</span>
-                          </div>
-                        </button>
-                      );
-                    })}
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => onSelect(item.id)}
+                            className={`skeuo-submenu-item ${isActive ? 'is-active' : ''}`}
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span
+                                className={`skeuo-submenu-dot ${isActive ? 'is-active' : ''}`}
+                              />
+                              <span>{item.label}</span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>

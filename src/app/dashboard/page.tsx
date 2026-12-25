@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { motion, MotionConfig } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   DashboardSidebar,
   DashboardTopbar,
@@ -45,6 +45,7 @@ interface RequerimentoResumo {
 
 export default function DashboardPage() {
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeItem, setActiveItem] = useState('inicio');
 
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
@@ -92,18 +93,19 @@ export default function DashboardPage() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen skeuo-canvas-linen flex selection:bg-[var(--emerald-primary)] selection:text-white">
+    <div className="relative min-h-screen skeuo-canvas-linen flex selection:bg-[var(--emerald-primary)] selection:text-white">
       <DashboardSidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed(!collapsed)}
         activeItem={activeItem}
         onSelectItem={(item) => setActiveItem(item)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
       <div
-        className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ease-in-out ${
-          collapsed ? 'ml-20' : 'ml-64'
+        className={`flex-1 flex flex-col min-h-screen transition-[margin] motion-reduce:transition-none duration-300 ease-in-out ${
+          collapsed ? 'md:ml-20' : 'md:ml-64'
         }`}
       >
         <DashboardTopbar
@@ -111,6 +113,7 @@ export default function DashboardPage() {
           onOpenNotifications={() => setIsNotificationsOpen(true)}
           unreadCount={3}
           onOpenSearch={() => setIsCommandPaletteOpen(true)}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
         <motion.main
@@ -348,8 +351,7 @@ export default function DashboardPage() {
         isOpen={isNotificationsOpen}
         onClose={() => setIsNotificationsOpen(false)}
       />
-      </div>
-    </MotionConfig>
+    </div>
   );
 }
 

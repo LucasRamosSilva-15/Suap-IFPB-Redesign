@@ -23,7 +23,7 @@
   --ink-muted: #5E6963;
   --ink-on-dark: #FFFFFF;
   --ink-on-dark-muted: #E2F2E8;
-  --ink-on-dark-subtle: #A7CEB6;
+  --ink-on-dark-subtle: #C7E5D3;
   --bevel-highlight: rgba(255, 255, 255, 0.85);
   --bevel-groove: rgba(0, 0, 0, 0.14);
 
@@ -66,11 +66,12 @@
   --skeuo-well-error-bg: #FAF2F1;
   --skeuo-dark-well-bg: rgba(5, 28, 16, 0.65);
 
-  --skeuo-success-top: #26995B;
+  --skeuo-success-top: #1E7D4A;
   --skeuo-success-edge: #125732;
   --skeuo-warning-top: #ECA938;
   --skeuo-warning-edge: #9A630D;
-  --skeuo-info-top: #3B82CE;
+  --skeuo-warning-ink: #543203;
+  --skeuo-info-top: #2E6FB5;
   --skeuo-info-edge: #1D4D82;
   --skeuo-alert-top: #D54437;
   --skeuo-alert-bot: #9E251B;
@@ -256,6 +257,7 @@
   --skeuo-grad-alert-hover: linear-gradient(180deg, var(--skeuo-alert-hover-top) 0%, var(--skeuo-alert-hover-mid) 50%, var(--skeuo-alert-hover-bot) 100%);
   --skeuo-grad-alert-active: linear-gradient(180deg, var(--skeuo-alert-active-top) 0%, var(--skeuo-alert-active-bot) 100%);
   --skeuo-grad-specular-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.03) 100%);
+  --skeuo-grad-badge-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
   --skeuo-grad-etched-light: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.14) 50%, rgba(255, 255, 255, 0.92) 50%, rgba(255, 255, 255, 0.92) 100%);
   --skeuo-grad-etched-dark: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.55) 50%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.16) 100%);
   --skeuo-grad-led-pill: linear-gradient(180deg, var(--emerald-primary) 0%, var(--emerald-deep) 100%);
@@ -373,6 +375,12 @@
   --skeuo-cal-holiday-bg: linear-gradient(180deg, #FCEEEE 0%, #F6D8D6 100%);
   --skeuo-cal-holiday-border: 1px solid rgba(201, 56, 43, 0.34);
   --skeuo-cal-holiday-text: #8A1E15;
+  --skeuo-shadow-calendar-selected:
+    inset 0 1px 0 var(--bevel-highlight),
+    0 0 0 3px rgba(46, 158, 91, 0.28);
+  --skeuo-shadow-calendar-today-focus:
+    var(--skeuo-shadow-emerald-btn),
+    0 0 0 3px rgba(46, 158, 91, 0.34);
 
   --skeuo-card-inset-bg: linear-gradient(180deg, #FCFBFA 0%, #F3F1EB 100%);
   --skeuo-card-inset-mint-bg: linear-gradient(180deg, #F3FAF5 0%, #E6F3EB 100%);

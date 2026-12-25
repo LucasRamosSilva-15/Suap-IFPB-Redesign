@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Bell, CheckCircle2, Clock, FileText, GraduationCap, AlertCircle } from 'lucide-react';
+import { X, Bell, CheckCircle2, Clock, FileText, GraduationCap } from 'lucide-react';
 
 interface NotificationsDrawerProps {
   isOpen: boolean;
@@ -10,6 +10,16 @@ interface NotificationsDrawerProps {
 }
 
 export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
   const notifications = [
     {
       id: 1,
@@ -58,10 +68,13 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 transition-opacity"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50"
           />
 
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mural de Avisos e Notificações"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}

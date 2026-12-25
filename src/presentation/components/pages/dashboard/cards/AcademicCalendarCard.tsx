@@ -82,17 +82,17 @@ export function AcademicCalendarCard() {
 
         <div className="mt-4 pt-3 border-t border-[var(--bevel-groove)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-secondary)]">
           <div className="flex items-center gap-1.5">
-            <span className="skeuo-calendar-cell is-letivo w-3 h-3 text-[0px]" />
+            <span className="skeuo-calendar-swatch is-letivo" aria-hidden="true" />
             <span>Dia Letivo</span>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="skeuo-calendar-cell is-today w-3 h-3 text-[0px]" />
+            <span className="skeuo-calendar-swatch is-today" aria-hidden="true" />
             <span>Hoje (30)</span>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="skeuo-calendar-cell is-holiday w-3 h-3 text-[0px]" />
+            <span className="skeuo-calendar-swatch is-holiday" aria-hidden="true" />
             <span>Feriado</span>
           </div>
         </div>

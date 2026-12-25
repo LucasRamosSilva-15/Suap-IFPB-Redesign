@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'motion/react';
 import {
   GraduationCap,
   FileText,
@@ -22,12 +21,7 @@ export function DashboardHero({
   onOpenRequerimento,
 }: DashboardHeroProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="relative overflow-hidden skeuo-card is-hero p-6 sm:p-7"
-    >
+    <div className="relative overflow-hidden skeuo-card is-hero p-6 sm:p-7">
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -106,6 +100,6 @@ export function DashboardHero({
           </button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

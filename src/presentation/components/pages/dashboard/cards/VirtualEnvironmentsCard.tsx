@@ -117,13 +117,13 @@ export function VirtualEnvironmentsCard() {
 
               <div className="mt-3 px-2.5 py-2 skeuo-well text-[11px] text-[var(--ink-secondary)] space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[var(--ink-muted)]">Usuário:</span>
+                  <span className="text-[var(--ink-secondary)]">Usuário:</span>
                   <span className="font-mono font-semibold text-[var(--ink-primary)] tabular-nums">
                     20241014040001
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[var(--ink-muted)]">Autenticação:</span>
+                  <span className="text-[var(--ink-secondary)]">Autenticação:</span>
                   <span className="text-[var(--emerald-primary)] font-semibold">
                     Mesma senha do SUAP
                   </span>

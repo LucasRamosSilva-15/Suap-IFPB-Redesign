@@ -24,11 +24,26 @@ interface ProcessoItem {
 
 export function ProcessosEletronicosView({
   initialType = 'processos',
+  onTypeChange,
 }: {
   initialType?: 'processos' | 'processos-requerimentos';
+  onTypeChange?: (type: 'processos' | 'processos-requerimentos') => void;
 }) {
-  const [tab, setTab] = useState<'processos' | 'processos-requerimentos'>(initialType);
+  const [internalTab, setInternalTab] = useState<'processos' | 'processos-requerimentos'>(initialType);
+  const [prevInitialType, setPrevInitialType] = useState<'processos' | 'processos-requerimentos'>(initialType);
   const [searchTerm, setSearchTerm] = useState('');
+
+  if (initialType !== prevInitialType) {
+    setPrevInitialType(initialType);
+    setInternalTab(initialType);
+  }
+
+  const tab = onTypeChange ? initialType : internalTab;
+
+  const handleTabSelect = (nextTab: 'processos' | 'processos-requerimentos') => {
+    setInternalTab(nextTab);
+    onTypeChange?.(nextTab);
+  };
 
   const processos: ProcessoItem[] = [
     {
@@ -87,7 +102,7 @@ export function ProcessosEletronicosView({
   });
 
   return (
-    <div className="skeuo-card p-5 sm:p-7 space-y-5 overflow-hidden">
+    <div className="skeuo-card p-5 sm:p-7 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -108,7 +123,7 @@ export function ProcessosEletronicosView({
             type="button"
             role="tab"
             aria-selected={tab === 'processos'}
-            onClick={() => setTab('processos')}
+            onClick={() => handleTabSelect('processos')}
             className={`skeuo-segmented-tab ${tab === 'processos' ? 'is-active-emerald' : ''}`}
           >
             Processos
@@ -118,7 +133,7 @@ export function ProcessosEletronicosView({
             type="button"
             role="tab"
             aria-selected={tab === 'processos-requerimentos'}
-            onClick={() => setTab('processos-requerimentos')}
+            onClick={() => handleTabSelect('processos-requerimentos')}
             className={`skeuo-segmented-tab ${tab === 'processos-requerimentos' ? 'is-active-emerald' : ''}`}
           >
             Requerimentos
@@ -137,7 +152,7 @@ export function ProcessosEletronicosView({
             placeholder="Buscar por número do processo (NUP), assunto ou unidade..."
             className="skeuo-input peer pl-9 pr-3"
           />
-          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
+          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors motion-reduce:transition-none" />
         </div>
 
         <button
@@ -158,7 +173,7 @@ export function ProcessosEletronicosView({
           >
             <div className="space-y-1.5 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] transition-colors tabular-nums">
+                <span className="text-xs font-mono font-bold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none tabular-nums">
                   {item.numero}
                 </span>
 

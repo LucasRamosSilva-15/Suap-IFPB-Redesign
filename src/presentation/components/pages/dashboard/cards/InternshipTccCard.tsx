@@ -49,7 +49,7 @@ export function InternshipTccCard() {
               className="skeuo-aux-btn text-xs font-bold text-[var(--emerald-primary)] hover:underline cursor-pointer flex items-center gap-1 group shrink-0 px-1"
             >
               <span>Gerenciar</span>
-              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none" />
             </button>
           </div>
 
@@ -78,7 +78,7 @@ export function InternshipTccCard() {
               className="skeuo-aux-btn text-xs font-bold text-[var(--emerald-primary)] hover:underline cursor-pointer flex items-center gap-1 group shrink-0 px-1"
             >
               <span>Ver Vagas</span>
-              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none" />
             </button>
           </div>
 
@@ -102,7 +102,7 @@ export function InternshipTccCard() {
               className="skeuo-aux-btn text-xs font-bold text-[var(--emerald-primary)] hover:underline cursor-pointer flex items-center gap-1 group shrink-0 px-1"
             >
               <span>Calendário</span>
-              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform motion-reduce:transition-none" />
             </button>
           </div>
         </div>

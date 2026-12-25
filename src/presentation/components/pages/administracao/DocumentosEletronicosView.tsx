@@ -25,13 +25,30 @@ interface DocumentoEletronico {
   interessado: string;
 }
 
+type DocSubTab = 'cadastros' | 'dashboard' | 'documentos' | 'permissoes';
+
 export function DocumentosEletronicosView({
   initialSubTab = 'documentos',
+  onSubTabChange,
 }: {
-  initialSubTab?: 'cadastros' | 'dashboard' | 'documentos' | 'permissoes';
+  initialSubTab?: DocSubTab;
+  onSubTabChange?: (subTab: DocSubTab) => void;
 }) {
-  const [subTab, setSubTab] = useState<'cadastros' | 'dashboard' | 'documentos' | 'permissoes'>(initialSubTab);
+  const [internalSubTab, setInternalSubTab] = useState<DocSubTab>(initialSubTab);
+  const [prevInitialSubTab, setPrevInitialSubTab] = useState<DocSubTab>(initialSubTab);
   const [searchTerm, setSearchTerm] = useState('');
+
+  if (initialSubTab !== prevInitialSubTab) {
+    setPrevInitialSubTab(initialSubTab);
+    setInternalSubTab(initialSubTab);
+  }
+
+  const subTab = onSubTabChange ? initialSubTab : internalSubTab;
+
+  const handleSubTabSelect = (nextSubTab: DocSubTab) => {
+    setInternalSubTab(nextSubTab);
+    onSubTabChange?.(nextSubTab);
+  };
 
   const docs: DocumentoEletronico[] = [
     {
@@ -84,7 +101,7 @@ export function DocumentosEletronicosView({
   );
 
   return (
-    <div className="skeuo-card p-5 sm:p-7 space-y-5 overflow-hidden">
+    <div className="skeuo-card p-5 sm:p-7 space-y-5">
       <div className="space-y-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -117,7 +134,7 @@ export function DocumentosEletronicosView({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setSubTab(item.id)}
+                  onClick={() => handleSubTabSelect(item.id)}
                   className={`skeuo-tab-pill shrink-0 ${isActive ? 'is-active' : ''}`}
                 >
                   {item.label}
@@ -141,7 +158,7 @@ export function DocumentosEletronicosView({
                 placeholder="Buscar por número, tipo ou assunto..."
                 className="skeuo-input peer pl-9 pr-3"
               />
-              <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
+              <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors motion-reduce:transition-none" />
             </div>
 
             <button

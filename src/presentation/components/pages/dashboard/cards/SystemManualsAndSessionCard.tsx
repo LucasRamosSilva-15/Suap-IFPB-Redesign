@@ -53,11 +53,11 @@ export function SystemManualsAndSessionCard() {
             >
               <div className="flex items-center gap-2">
                 <FileText className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
-                <span className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] transition-colors">
+                <span className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none">
                   Diárias e Passagens
                 </span>
               </div>
-              <ExternalLink className="w-3 h-3 text-[var(--ink-muted)] group-hover:text-[var(--emerald-primary)] transition-colors" />
+              <ExternalLink className="w-3 h-3 text-[var(--ink-muted)] group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none" />
             </button>
 
             <button
@@ -67,11 +67,11 @@ export function SystemManualsAndSessionCard() {
             >
               <div className="flex items-center gap-2">
                 <BookOpen className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
-                <span className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] transition-colors">
+                <span className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none">
                   Guia do Estudante SUAP
                 </span>
               </div>
-              <ExternalLink className="w-3 h-3 text-[var(--ink-muted)] group-hover:text-[var(--emerald-primary)] transition-colors" />
+              <ExternalLink className="w-3 h-3 text-[var(--ink-muted)] group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none" />
             </button>
 
             <a
@@ -95,7 +95,7 @@ export function SystemManualsAndSessionCard() {
               <p className="text-[11px] text-[var(--ink-secondary)] mt-0.5">
                 Tempo restante após inatividade:
               </p>
-              <div className="mt-2 skeuo-well font-mono font-bold text-sm text-[var(--ink-primary)] py-1 px-3 inline-block tabular-nums">
+              <div className="mt-2 skeuo-well font-mono font-bold text-sm text-[var(--ink-primary)] py-1.5 px-3.5 inline-block tabular-nums">
                 {hours}h {mins}min
               </div>
             </div>
@@ -106,7 +106,7 @@ export function SystemManualsAndSessionCard() {
               disabled={isRenewing}
               className="skeuo-btn-chrome is-sm mt-3 w-full"
             >
-              <RefreshCw className={`w-3 h-3 text-[var(--ink-secondary)] ${isRenewing ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3 h-3 text-[var(--ink-secondary)] ${isRenewing ? 'animate-spin motion-reduce:animate-none' : ''}`} />
               <span>{isRenewing ? 'Renovando...' : 'Estender Sessão'}</span>
             </button>
           </div>

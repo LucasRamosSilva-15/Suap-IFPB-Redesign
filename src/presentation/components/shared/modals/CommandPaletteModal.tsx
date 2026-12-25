@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Search,
@@ -12,7 +13,6 @@ import {
   BookOpen,
   ArrowRight,
   ShieldCheck,
-  Building,
   User,
 } from 'lucide-react';
 
@@ -31,6 +31,7 @@ export function CommandPaletteModal({
   onOpenDeclaracao,
   onOpenRequerimento,
 }: CommandPaletteModalProps) {
+  const router = useRouter();
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -54,7 +55,7 @@ export function CommandPaletteModal({
       icon: User,
       action: () => {
         onClose();
-        window.location.href = '/dashboard/perfil';
+        router.push('/dashboard/perfil');
       },
     },
     {
@@ -154,10 +155,13 @@ export function CommandPaletteModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
           />
 
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Busca rápida no SUAP"
             initial={{ opacity: 0, scale: 0.96, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -10 }}

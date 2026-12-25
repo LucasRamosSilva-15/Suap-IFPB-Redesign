@@ -1,14 +1,24 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Send, Paperclip, FileText, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { X, Send, Paperclip, FileText, CheckCircle2, Loader2 } from 'lucide-react';
+
+interface NovoRequerimentoPayload {
+  id: string;
+  tipo: string;
+  assunto: string;
+  status: string;
+  dataCriacao: string;
+  setor: string;
+  resposta?: string;
+}
 
 interface NovoRequerimentoModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialType?: string;
-  onCreated?: (req: any) => void;
+  onCreated?: (req: NovoRequerimentoPayload) => void;
 }
 
 export function NovoRequerimentoModal({
@@ -24,6 +34,17 @@ export function NovoRequerimentoModal({
   const [anexoNome, setAnexoNome] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,10 +89,13 @@ export function NovoRequerimentoModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
           />
 
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Protocolar Requerimento Eletrônico"
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -103,7 +127,7 @@ export function NovoRequerimentoModal({
 
             {isSuccess ? (
               <div className="p-8 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-emerald-100 text-[#006633] flex items-center justify-center mx-auto animate-in zoom-in-75">
+                <div className="w-12 h-12 rounded-full bg-emerald-100 text-[#006633] flex items-center justify-center mx-auto animate-in zoom-in-75 motion-reduce:animate-none">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h4 className="text-base font-bold text-slate-900">
@@ -223,7 +247,7 @@ export function NovoRequerimentoModal({
                   >
                     {isLoading ? (
                       <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
                         <span>Protocolando...</span>
                       </>
                     ) : (

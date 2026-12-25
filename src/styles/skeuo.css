@@ -112,6 +112,12 @@
     font-size: var(--skeuo-text-badge);
   }
 
+  .skeuo-btn-emerald.is-sm {
+    height: 32px;
+    padding: 0 14px;
+    font-size: var(--skeuo-text-badge);
+  }
+
   .skeuo-btn-emerald {
     color: var(--ink-on-dark);
     text-shadow: var(--skeuo-letterpress-gel);
@@ -180,6 +186,10 @@
   .skeuo-icon-btn.is-sm {
     width: 32px;
     height: 32px;
+  }
+
+  .skeuo-icon-btn.is-round {
+    border-radius: var(--skeuo-radius-pill);
   }
 
   .skeuo-btn-chrome:hover:not(:disabled):not(.is-disabled),
@@ -490,15 +500,14 @@
     color: var(--ink-muted);
   }
 
-  .skeuo-input:focus,
-  .skeuo-input:focus-within,
-  .skeuo-select:focus {
+  .skeuo-input:focus-visible,
+  .skeuo-select:focus-visible {
     background: var(--skeuo-well-focus-bg);
     border-color: var(--emerald-primary);
     box-shadow: var(--skeuo-shadow-input-focus);
   }
 
-  .skeuo-select:focus {
+  .skeuo-select:focus-visible {
     background-image: var(--skeuo-select-chevron);
     background-repeat: no-repeat;
     background-position: right 10px center;
@@ -671,12 +680,14 @@
     right: 0;
     height: 50%;
     border-radius: var(--skeuo-radius-pill);
-    background: var(--skeuo-grad-specular-sheen);
+    background: var(--skeuo-grad-badge-sheen);
     pointer-events: none;
   }
 
   .skeuo-badge-semantic.is-warning,
   .skeuo-badge-semantic[data-variant="warning"] {
+    color: var(--skeuo-warning-ink);
+    text-shadow: var(--skeuo-letterpress-light);
     background: var(--skeuo-grad-warning);
     border-color: var(--skeuo-warning-edge);
   }
@@ -878,6 +889,11 @@
     background: var(--skeuo-sidebar-header-bg);
     border-bottom: 1px solid var(--skeuo-sidebar-seam);
     box-shadow: var(--skeuo-shadow-well-dark);
+  }
+
+  .skeuo-sidebar-header.is-footer {
+    border-top: 1px solid var(--skeuo-sidebar-seam);
+    border-bottom: 0;
   }
 
   .skeuo-sidebar-profile {
@@ -1244,12 +1260,43 @@
 
   .skeuo-calendar-cell.is-selected:not(.is-today) {
     border-color: var(--emerald-primary);
-    box-shadow: var(--skeuo-shadow-focus-chrome);
+    box-shadow: var(--skeuo-shadow-calendar-selected);
   }
 
   .skeuo-calendar-cell:focus-visible {
     outline: none;
     box-shadow: var(--skeuo-shadow-focus-emerald);
+  }
+
+  .skeuo-calendar-cell.is-today:focus-visible {
+    outline: none;
+    box-shadow: var(--skeuo-shadow-calendar-today-focus);
+  }
+
+  .skeuo-calendar-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: var(--skeuo-radius-xs);
+    flex-shrink: 0;
+  }
+
+  .skeuo-calendar-swatch.is-letivo {
+    background: var(--skeuo-cal-letivo-bg);
+    border: var(--skeuo-cal-letivo-border);
+    box-shadow: var(--skeuo-rim-specular);
+  }
+
+  .skeuo-calendar-swatch.is-today {
+    background: var(--skeuo-grad-emerald-gel);
+    border: 1px solid var(--skeuo-emerald-edge);
+    box-shadow: var(--skeuo-shadow-emerald-btn);
+  }
+
+  .skeuo-calendar-swatch.is-holiday {
+    background: var(--skeuo-cal-holiday-bg);
+    border: var(--skeuo-cal-holiday-border);
+    box-shadow: var(--skeuo-rim-specular);
   }
 
   .skeuo-chip-amber {

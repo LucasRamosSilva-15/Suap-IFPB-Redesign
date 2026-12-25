@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { motion, AnimatePresence, MotionConfig } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import {
   DashboardSidebar,
   DashboardTopbar,
@@ -34,8 +33,8 @@ interface DisciplinaResumo {
 }
 
 export default function AdministracaoPage() {
-  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<AdminSubmenuId>('boletins');
 
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
@@ -65,29 +64,28 @@ export default function AdministracaoPage() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen skeuo-canvas-linen flex selection:bg-[var(--emerald-primary)] selection:text-white">
-        <DashboardSidebar
-          collapsed={collapsed}
-          onToggleCollapse={() => setCollapsed(!collapsed)}
-          activeItem="administracao"
-          onSelectItem={(item) => {
-            if (item === 'inicio') router.push('/dashboard');
-            if (item === 'ensino') router.push('/dashboard/ensino');
-          }}
-        />
+    <div className="relative min-h-screen skeuo-canvas-linen flex selection:bg-[var(--emerald-primary)] selection:text-white">
+      <DashboardSidebar
+        collapsed={collapsed}
+        onToggleCollapse={() => setCollapsed(!collapsed)}
+        activeItem="administracao"
+        onSelectItem={() => {}}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+      />
 
-        <div
-          className={`flex-1 flex flex-col min-h-screen transition-[margin] duration-300 ease-in-out ${
-            collapsed ? 'ml-20' : 'ml-64'
-          }`}
-        >
-          <DashboardTopbar
-            collapsed={collapsed}
-            onOpenNotifications={() => setIsNotificationsOpen(true)}
-            unreadCount={3}
-            onOpenSearch={() => setIsCommandPaletteOpen(true)}
-          />
+      <div
+        className={`flex-1 flex flex-col min-h-screen transition-[margin] motion-reduce:transition-none duration-300 ease-in-out ${
+          collapsed ? 'md:ml-20' : 'md:ml-64'
+        }`}
+      >
+        <DashboardTopbar
+          collapsed={collapsed}
+          onOpenNotifications={() => setIsNotificationsOpen(true)}
+          unreadCount={3}
+          onOpenSearch={() => setIsCommandPaletteOpen(true)}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        />
 
           <motion.main
             initial={{ opacity: 0, y: 14 }}
@@ -166,7 +164,10 @@ export default function AdministracaoPage() {
                       exit={{ opacity: 0, y: -12 }}
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <BoletinsServicoView initialTab={activeSection} />
+                      <BoletinsServicoView
+                        initialTab={activeSection}
+                        onTabChange={(nextTab) => setActiveSection(nextTab)}
+                      />
                     </motion.div>
                   ) : activeSection === 'certificados-digitais' ? (
                     <motion.div
@@ -183,7 +184,7 @@ export default function AdministracaoPage() {
                     activeSection === 'docs-documentos' ||
                     activeSection === 'docs-permissoes' ? (
                     <motion.div
-                      key={`docs-view-${activeSection}`}
+                      key="docs-view"
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -12 }}
@@ -199,17 +200,31 @@ export default function AdministracaoPage() {
                             ? 'permissoes'
                             : 'documentos'
                         }
+                        onSubTabChange={(nextSubTab) => {
+                          setActiveSection(
+                            nextSubTab === 'cadastros'
+                              ? 'docs-cadastros'
+                              : nextSubTab === 'dashboard'
+                              ? 'docs-dashboard'
+                              : nextSubTab === 'permissoes'
+                              ? 'docs-permissoes'
+                              : 'docs-documentos'
+                          );
+                        }}
                       />
                     </motion.div>
                   ) : activeSection === 'processos' || activeSection === 'processos-requerimentos' ? (
                     <motion.div
-                      key={`processos-view-${activeSection}`}
+                      key="processos-view"
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -12 }}
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <ProcessosEletronicosView initialType={activeSection} />
+                      <ProcessosEletronicosView
+                        initialType={activeSection}
+                        onTypeChange={(nextType) => setActiveSection(nextType)}
+                      />
                     </motion.div>
                   ) : (
                     <motion.div
@@ -275,11 +290,10 @@ export default function AdministracaoPage() {
           onClose={() => setIsDeclaracaoOpen(false)}
         />
 
-        <NovoRequerimentoModal
-          isOpen={isRequerimentoOpen}
-          onClose={() => setIsRequerimentoOpen(false)}
-        />
-      </div>
-    </MotionConfig>
+      <NovoRequerimentoModal
+        isOpen={isRequerimentoOpen}
+        onClose={() => setIsRequerimentoOpen(false)}
+      />
+    </div>
   );
 }

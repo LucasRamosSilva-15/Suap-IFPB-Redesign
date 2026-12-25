@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Printer, ShieldCheck, QrCode } from 'lucide-react';
@@ -11,6 +11,17 @@ interface DeclaracaoMatriculaModalProps {
 }
 
 export function DeclaracaoMatriculaModal({ isOpen, onClose }: DeclaracaoMatriculaModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   const handlePrint = () => {
     window.print();
   };
@@ -26,10 +37,13 @@ export function DeclaracaoMatriculaModal({ isOpen, onClose }: DeclaracaoMatricul
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
           />
 
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Declaração de Matrícula"
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}

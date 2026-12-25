@@ -74,7 +74,7 @@ export function RequestsProcessesCard({
           <button
             type="button"
             onClick={() => onOpenNovoRequerimento()}
-            className="skeuo-btn-emerald h-8 px-3 text-xs shrink-0"
+            className="skeuo-btn-emerald is-sm shrink-0"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Novo Requerimento</span>
@@ -91,11 +91,11 @@ export function RequestsProcessesCard({
           >
             <div className="flex items-center gap-2 min-w-0">
               <span className="skeuo-icon-chip is-mint font-bold text-xs">+</span>
-              <span className="text-xs font-bold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] truncate transition-colors">
+              <span className="text-xs font-bold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] truncate transition-colors motion-reduce:transition-none">
                 Justificativa de Falta
               </span>
             </div>
-            <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:translate-x-0.5 group-hover:text-[var(--emerald-primary)] transition-all shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:translate-x-0.5 group-hover:text-[var(--emerald-primary)] transition-[transform,color] motion-reduce:transition-none shrink-0" />
           </button>
 
           <button
@@ -105,11 +105,11 @@ export function RequestsProcessesCard({
           >
             <div className="flex items-center gap-2 min-w-0">
               <span className="skeuo-icon-chip is-mint font-bold text-xs">+</span>
-              <span className="text-xs font-bold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] truncate transition-colors">
+              <span className="text-xs font-bold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] truncate transition-colors motion-reduce:transition-none">
                 Aproveitamento de Estudo
               </span>
             </div>
-            <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:translate-x-0.5 group-hover:text-[var(--emerald-primary)] transition-all shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:translate-x-0.5 group-hover:text-[var(--emerald-primary)] transition-[transform,color] motion-reduce:transition-none shrink-0" />
           </button>
         </div>
 

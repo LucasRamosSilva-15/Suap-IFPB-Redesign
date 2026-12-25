@@ -55,7 +55,7 @@ export function CertificadosDigitaisView() {
             disabled={isVerifying}
             className="skeuo-btn-chrome text-xs"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-[var(--ink-secondary)] ${isVerifying ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[var(--ink-secondary)] ${isVerifying ? 'animate-spin motion-reduce:animate-none' : ''}`} />
             <span>{isVerifying ? 'Verificando...' : 'Testar Assinatura'}</span>
           </button>
 

@@ -56,7 +56,7 @@ export function InstitutionalNewsCard() {
             className="skeuo-aux-btn text-xs font-semibold text-[var(--emerald-primary)] hover:underline flex items-center gap-1 group px-1 shrink-0"
           >
             <span>Ver Todas</span>
-            <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform motion-reduce:transition-none" />
           </a>
         </div>
 
@@ -79,7 +79,7 @@ export function InstitutionalNewsCard() {
                   {item.date}
                 </span>
               </div>
-              <h4 className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors line-clamp-2 leading-snug">
+              <h4 className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none line-clamp-2 leading-snug">
                 {item.title}
               </h4>
             </a>

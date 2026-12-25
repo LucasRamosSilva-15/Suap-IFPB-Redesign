@@ -21,9 +21,28 @@ interface BoletimItem {
   orgaoEmissor: string;
 }
 
-export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 'boletins' | 'boletins-programados' }) {
-  const [tab, setTab] = useState<'boletins' | 'boletins-programados'>(initialTab);
+export function BoletinsServicoView({
+  initialTab = 'boletins',
+  onTabChange,
+}: {
+  initialTab?: 'boletins' | 'boletins-programados';
+  onTabChange?: (tab: 'boletins' | 'boletins-programados') => void;
+}) {
+  const [internalTab, setInternalTab] = useState<'boletins' | 'boletins-programados'>(initialTab);
+  const [prevInitialTab, setPrevInitialTab] = useState(initialTab);
   const [searchTerm, setSearchTerm] = useState('');
+
+  if (initialTab !== prevInitialTab) {
+    setPrevInitialTab(initialTab);
+    setInternalTab(initialTab);
+  }
+
+  const tab = onTabChange ? initialTab : internalTab;
+
+  const handleTabSelect = (nextTab: 'boletins' | 'boletins-programados') => {
+    setInternalTab(nextTab);
+    onTabChange?.(nextTab);
+  };
 
   const boletins: BoletimItem[] = [
     {
@@ -90,7 +109,7 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
   });
 
   return (
-    <div className="skeuo-card p-5 sm:p-7 space-y-5 overflow-hidden">
+    <div className="skeuo-card p-5 sm:p-7 space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
@@ -111,7 +130,7 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
             type="button"
             role="tab"
             aria-selected={tab === 'boletins'}
-            onClick={() => setTab('boletins')}
+            onClick={() => handleTabSelect('boletins')}
             className={`skeuo-segmented-tab ${tab === 'boletins' ? 'is-active-emerald' : ''}`}
           >
             Boletins Publicados
@@ -121,7 +140,7 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
             type="button"
             role="tab"
             aria-selected={tab === 'boletins-programados'}
-            onClick={() => setTab('boletins-programados')}
+            onClick={() => handleTabSelect('boletins-programados')}
             className={`skeuo-segmented-tab ${tab === 'boletins-programados' ? 'is-active-emerald' : ''}`}
           >
             Boletins Programados
@@ -140,7 +159,7 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
             placeholder="Buscar por número, órgão emissor ou assunto do ato..."
             className="skeuo-input peer pl-9 pr-3"
           />
-          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors" />
+          <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] peer-focus:text-[var(--emerald-primary)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none transition-colors motion-reduce:transition-none" />
         </div>
 
         <div className="text-[var(--ink-muted)] text-xs tabular-nums">
@@ -156,7 +175,7 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
           >
             <div className="space-y-1.5 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors">
+                <span className="text-xs font-bold text-[var(--ink-primary)] skeuo-letterpress-light group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none">
                   {item.numero}
                 </span>
                 <span className="skeuo-badge-semantic text-[10px] px-2 py-0.5 tabular-nums">
@@ -197,7 +216,7 @@ export function BoletinsServicoView({ initialTab = 'boletins' }: { initialTab?: 
               <button
                 type="button"
                 onClick={() => alert(`Visualizando atos do ${item.numero}`)}
-                className="skeuo-btn-emerald h-8 px-3.5 text-xs"
+                className="skeuo-btn-emerald is-sm"
               >
                 <span>Ver Atos</span>
                 <ExternalLink className="w-3 h-3" />

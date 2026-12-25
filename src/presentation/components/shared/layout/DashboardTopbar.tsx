@@ -9,6 +9,7 @@ import {
   Calendar,
   LogOut,
   ExternalLink,
+  Menu,
 } from 'lucide-react';
 
 interface DashboardTopbarProps {
@@ -16,17 +17,31 @@ interface DashboardTopbarProps {
   onOpenNotifications: () => void;
   unreadCount?: number;
   onOpenSearch: () => void;
+  onOpenMobileMenu?: () => void;
 }
 
 export function DashboardTopbar({
   onOpenNotifications,
   unreadCount = 3,
   onOpenSearch,
+  onOpenMobileMenu,
 }: DashboardTopbarProps) {
   return (
     <header className="sticky top-0 z-30 w-full h-16 skeuo-topbar px-4 sm:px-8 flex items-center justify-between gap-3">
-      <div className="flex items-center gap-2.5">
-        <div className="hidden sm:inline-flex skeuo-bevel-pill text-[var(--emerald-deep)]">
+      <div className="flex items-center gap-2.5 min-w-0">
+        {onOpenMobileMenu && (
+          <button
+            type="button"
+            onClick={onOpenMobileMenu}
+            className="skeuo-icon-btn is-sm md:hidden shrink-0"
+            title="Abrir menu"
+            aria-label="Abrir menu"
+          >
+            <Menu className="w-4 h-4 text-[var(--ink-primary)]" />
+          </button>
+        )}
+
+        <div className="hidden xl:inline-flex skeuo-bevel-pill text-[var(--emerald-deep)]">
           <Building className="w-3.5 h-3.5 text-[var(--emerald-primary)]" />
           <span>IFPB • Campus João Pessoa</span>
         </div>
@@ -37,14 +52,14 @@ export function DashboardTopbar({
         </div>
       </div>
 
-      <div className="flex-1 max-w-md mx-3 hidden md:block">
+      <div className="flex-1 min-w-0 max-w-md mx-3 hidden md:block">
         <button
           type="button"
           onClick={onOpenSearch}
           className="skeuo-input is-pill flex items-center justify-between px-3.5 text-left cursor-pointer group"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:text-[var(--emerald-primary)] transition-colors shrink-0" />
+            <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] group-hover:text-[var(--emerald-primary)] transition-colors motion-reduce:transition-none shrink-0" />
             <span className="text-xs text-[var(--ink-muted)] truncate">
               Buscar turmas, notas, processos...
             </span>
@@ -104,7 +119,7 @@ export function DashboardTopbar({
             LR
           </div>
           <div className="hidden sm:flex flex-col text-left">
-            <span className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] skeuo-letterpress-light leading-tight transition-colors">
+            <span className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--emerald-primary)] skeuo-letterpress-light leading-tight transition-colors motion-reduce:transition-none">
               Lucas Ramos
             </span>
             <span className="text-[10px] text-[var(--ink-muted)] font-medium leading-none mt-0.5">

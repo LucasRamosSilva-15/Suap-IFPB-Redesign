@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Printer, Award, ShieldCheck } from 'lucide-react';
@@ -9,10 +9,21 @@ import { BoletimCompletoView } from '@/presentation/components/pages/perfil/view
 interface BoletimModalProps {
   isOpen: boolean;
   onClose: () => void;
-  disciplinas?: any[];
+  disciplinas?: unknown[];
 }
 
 export function BoletimModal({ isOpen, onClose }: BoletimModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   const handlePrint = () => {
     window.print();
   };
@@ -26,10 +37,13 @@ export function BoletimModal({ isOpen, onClose }: BoletimModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
           />
 
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Boletim Escolar Oficial"
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}

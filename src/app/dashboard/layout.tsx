@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DashboardMotionProvider } from '@/presentation/components/shared';
 
 export const metadata: Metadata = {
   title: 'SUAP IFPB • Painel do Estudante',
@@ -10,6 +11,10 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="min-h-screen skeuo-canvas-linen">{children}</div>;
+  return (
+    <DashboardMotionProvider>
+      <div className="min-h-screen skeuo-canvas-linen">{children}</div>
+    </DashboardMotionProvider>
+  );
 }
 
